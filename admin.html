@@ -57,6 +57,21 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
 .center{max-width:420px;margin:40px auto}
 .hide{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid #e6d7bb;border-radius:14px;padding:16px 18px}
+.kpi small{display:block;font:600 11px Cinzel,serif;letter-spacing:.12em;color:var(--gold-3);text-transform:uppercase;margin-bottom:6px}
+.kpi b{font:600 30px/1.1 "Cormorant Garamond",serif;color:var(--maroon)}
+.kpi.hl{background:linear-gradient(180deg,#5a1219,var(--maroon));border:0}.kpi.hl small{color:var(--gold-2)}.kpi.hl b{color:var(--ivory)}
+.kpi em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}.kpi.hl em{color:#e8d6b4}
+.neg{color:var(--bad)!important}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.settle{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14px}.settle .tot{font-weight:700;border-top:1px solid #e6d7bb;padding-top:6px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.demo{background:repeating-linear-gradient(45deg,#fbf1dc,#fbf1dc 12px,#f6e6c4 12px,#f6e6c4 24px);border:1px dashed var(--gold);color:var(--gold-3);text-align:center;padding:10px;border-radius:10px;margin-bottom:16px;font-weight:600}
+.inline{display:grid;grid-template-columns:130px 150px 1fr 110px 150px auto;gap:8px;align-items:end}
+.inline label{margin:0 0 4px}
+@media print{header,.tabs,.noprint,.demo{display:none!important}body{background:#fff}main{padding:0}.card,.kpi{break-inside:avoid;box-shadow:none}}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.split2{grid-template-columns:1fr}.inline{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.grid2{grid-template-columns:1fr}.detail dl{grid-template-columns:1fr}.hide-m{display:none}}
 </style>
 </head>
@@ -96,7 +111,9 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
       <button class="tab on" data-tab="tNoms">Nominations</button>
       <button class="tab" data-tab="tHon">Honorees</button>
       <button class="tab" data-tab="tEdit" id="tabEdit">+ New honoree</button>
+      <button class="tab" data-tab="tRep">Profit report</button>
     </div>
+    <div class="demo hide" id="demoBar">SAMPLE MODE: made-up data to show how the admin works. Nothing here is real, and nothing is saved.</div>
 
     <div id="tNoms">
       <div class="toolbar">
@@ -162,6 +179,43 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
         <div class="msg" id="mHon"></div>
       </form>
     </div>
+
+    <div id="tRep" class="hide">
+      <div class="toolbar">
+        <div><h2 style="margin:0">Monthly profit report</h2><div class="muted small" id="rSub"></div></div>
+        <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="month" id="rMonth" style="width:auto">
+          <button class="btn btn-line btn-sm" id="bCsv" type="button">Download CSV</button>
+          <button class="btn btn-gold btn-sm" type="button" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <div class="kpis" id="rKpis"></div>
+      <div class="split2">
+        <div class="card"><h2>Settlement</h2><div id="rSettle"></div>
+          <p class="muted small" style="margin-top:10px">Each partner gets their share of the profit, plus back whatever they personally spent on the business this month.</p></div>
+        <div class="card"><h2>Money in by package</h2><table><tbody id="rPk"></tbody></table></div>
+      </div>
+      <div class="card"><h2>Payments this month</h2><table><thead><tr><th>Paid</th><th>Ref</th><th>Honoree</th><th class="hide-m">Package</th><th class="num">₹</th></tr></thead><tbody id="rPay"></tbody></table></div>
+      <div class="card"><h2>Expenses this month</h2>
+        <form id="fExp" class="inline noprint" style="margin-bottom:14px">
+          <div><label for="eDate">Date</label><input type="date" id="eDate" required></div>
+          <div><label for="eCat">Category</label><select id="eCat"></select></div>
+          <div><label for="eDesc">What for</label><input id="eDesc" placeholder="e.g. 10 trophies, Gitanjali Awards"></div>
+          <div><label for="eAmt">₹ Amount</label><input id="eAmt" type="number" min="1" step="1" required></div>
+          <div><label for="eBy">Paid by</label><select id="eBy"></select></div>
+          <div><button class="btn btn-gold btn-sm" type="submit">Add</button></div>
+        </form>
+        <table><thead><tr><th>Date</th><th>Category</th><th class="hide-m">What for</th><th>Paid by</th><th class="num">₹</th><th class="noprint"></th></tr></thead><tbody id="rExp"></tbody></table>
+      </div>
+      <div class="card"><h2>All months</h2><table><thead><tr><th>Month</th><th class="num">Money in</th><th class="num">Expenses</th><th class="num">Profit</th><th class="num" id="hA">A</th><th class="num" id="hB">B</th></tr></thead><tbody id="rAll"></tbody></table></div>
+      <details class="card noprint"><summary style="cursor:pointer;font-weight:600;color:var(--maroon)">Partner names &amp; split</summary>
+        <form id="fSplit" class="grid2" style="margin-top:8px">
+          <div><label for="sAn">Partner A</label><input id="sAn" required></div><div><label for="sAp">Partner A %</label><input id="sAp" type="number" min="0" max="100" required></div>
+          <div><label for="sBn">Partner B</label><input id="sBn" required></div><div><label for="sBp">Partner B % (auto)</label><input id="sBp" type="number" readonly></div>
+          <div class="actions"><button class="btn btn-gold btn-sm" type="submit">Save split</button></div>
+        </form>
+      </details>
+    </div>
   </section>
 </main>
 
@@ -185,7 +239,9 @@ function busy(btn,on,label){btn.disabled=on;if(label)btn.textContent=label;}
 HONOURS.forEach(h=>$('hHonour').insertAdjacentHTML('beforeend',`<option>${h}</option>`));
 
 /* ---------- auth ---------- */
+const DEMO=new URLSearchParams(location.search).has('demo');
 async function boot(){
+  if(DEMO) return startDemo();
   const {data:{session}}=await sb.auth.getSession();
   if(!session){show('vLogin');$('who').innerHTML='';return;}
   const email=session.user.email;
@@ -193,7 +249,7 @@ async function boot(){
   const {data:isAdmin,error}=await sb.rpc('is_admin');
   if(error||!isAdmin){$('deniedEmail').textContent=email;show('vDenied');return;}
   show('vApp');
-  loadNoms(); loadHonorees();
+  loadNoms(); loadHonorees(); loadReportData();
 }
 async function signOut(){await sb.auth.signOut();location.reload();}
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')boot();if(ev==='PASSWORD_RECOVERY')setNewPassword();});
@@ -234,7 +290,8 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
 }));
 function openTab(id){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));
-  ['tNoms','tHon','tEdit'].forEach(x=>$(x).classList.toggle('hide',x!==id));
+  ['tNoms','tHon','tEdit','tRep'].forEach(x=>$(x).classList.toggle('hide',x!==id));
+  if(id==='tRep') drawReport();
   window.scrollTo(0,0);
 }
 
@@ -289,9 +346,10 @@ $('nBody').addEventListener('click',e=>{
 $('nBody').addEventListener('change',async e=>{
   const s=e.target.closest('[data-status]'); if(!s) return;
   const ref=s.dataset.status, status=s.value;
-  const {error}=await sb.from('nominations').update({status}).eq('ref',ref);
+  const {error}=DEMO?{}:await sb.from('nominations').update({status}).eq('ref',ref);
   if(error){alert('Could not update: '+error.message);s.value=NOMS.find(n=>n.ref===ref).status;return;}
-  NOMS.find(n=>n.ref===ref).status=status;
+  const nn=NOMS.find(n=>n.ref===ref); nn.status=status;
+  if(status==='paid'||status==='approved'){ if(!nn.paid_at) nn.paid_at=new Date().toISOString(); } else nn.paid_at=null;
   const pill=s.closest('tr').previousElementSibling.querySelector('.pill'); pill.className='pill '+status; pill.textContent=status;
 });
 
@@ -387,6 +445,7 @@ async function upload(file){
 }
 $('hPhotoFile').addEventListener('change',async e=>{
   const f=e.target.files[0]; if(!f) return;
+  if(DEMO) return say('mHon','Sample mode: uploads are off.','info');
   say('mHon','Uploading photo…','info');
   try{$('hPhoto').value=await upload(f);drawPhoto();say('mHon','Photo uploaded. Press Save to keep it.','ok');}
   catch(x){say('mHon','Photo upload failed: '+x.message,'err');}
@@ -412,6 +471,7 @@ $('fHon').addEventListener('submit',async e=>{
   };
   for(const k of ['photo_url','video_url']) if(rec[k]&&!/^https:\/\//i.test(rec[k])) return say('mHon','Links must start with https://','err');
   if(rec.nomination_ref&&NOMS.length&&!NOMS.some(n=>n.ref===rec.nomination_ref)) return say('mHon','No nomination has the ref '+rec.nomination_ref+'. Clear that field or fix it.','err');
+  if(DEMO) return say('mHon','Sample mode: nothing is saved. Sign in to add real honorees.','info');
   busy($('bSave'),true,'Saving…');
   let res;
   if(EDITING){ const {id,...rest}=rec; res=await sb.from('issued').update(rest).eq('id',EDITING).select(); }
@@ -430,6 +490,118 @@ $('bCopy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(profileUrl(EDITING));$('bCopy').textContent='Copied ✓';setTimeout(()=>$('bCopy').textContent='Copy QR link',1500);}
   catch(_){prompt('Copy this link:',profileUrl(EDITING));}
 });
+
+/* ---------- profit report ---------- */
+const EXP_CATS=["Trophies & medals","Certificate printing","Courier","Bhagavad-gītā copies","Instagram / ads","Feature film","Samāroh / venue","Website & tools","Other"];
+let EXP=[], SPLIT={a_name:'Partner A',a_pct:60,b_name:'Partner B',b_pct:40};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const monthKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');};   // local (IST) month
+const monthName=k=>new Date(k+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+const paidRows=()=>NOMS.filter(n=>n.status==='paid'||n.status==='approved');
+EXP_CATS.forEach(c=>$('eCat').insertAdjacentHTML('beforeend',`<option>${c}</option>`));
+$('rMonth').value=monthKey(new Date()); $('eDate').value=new Date().toISOString().slice(0,10);
+
+async function loadReportData(){
+  const [e,st]=await Promise.all([sb.from('expenses').select('*').order('spent_on',{ascending:false}), sb.from('settings').select('value').eq('key','split').maybeSingle()]);
+  if(!e.error) EXP=e.data; if(st.data) SPLIT=st.data.value;
+  fillSplitForm(); if(!$('tRep').classList.contains('hide')) drawReport();
+}
+function fillSplitForm(){
+  $('sAn').value=SPLIT.a_name; $('sAp').value=SPLIT.a_pct; $('sBn').value=SPLIT.b_name; $('sBp').value=100-SPLIT.a_pct;
+  $('eBy').innerHTML=[SPLIT.a_name,SPLIT.b_name,'Business account'].map(x=>`<option>${esc(x)}</option>`).join('');
+  $('hA').textContent=SPLIT.a_name.split(' ')[0]+' '+SPLIT.a_pct+'%'; $('hB').textContent=SPLIT.b_name.split(' ')[0]+' '+(100-SPLIT.a_pct)+'%';
+}
+$('sAp').addEventListener('input',()=>{$('sBp').value=100-(+$('sAp').value||0);});
+$('fSplit').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v={a_name:$('sAn').value.trim(),a_pct:Math.max(0,Math.min(100,+$('sAp').value)),b_name:$('sBn').value.trim()}; v.b_pct=100-v.a_pct;
+  if(!DEMO){const {error}=await sb.from('settings').upsert({key:'split',value:v}); if(error) return alert('Could not save: '+error.message);}
+  SPLIT=v; fillSplitForm(); drawReport();
+});
+function monthFigures(k){
+  const pay=paidRows().filter(n=>monthKey(n.paid_at||n.created_at)===k);
+  const exp=EXP.filter(x=>String(x.spent_on).slice(0,7)===k);
+  const inn=pay.reduce((a,n)=>a+(+n.amount||0),0), out=exp.reduce((a,x)=>a+(+x.amount||0),0), profit=inn-out;
+  return {pay,exp,inn,out,profit,a:profit*SPLIT.a_pct/100,b:profit*(100-SPLIT.a_pct)/100};
+}
+function drawReport(){
+  const k=$('rMonth').value||monthKey(new Date()), f=monthFigures(k), bp=100-SPLIT.a_pct;
+  $('rSub').textContent=monthName(k)+' · '+f.pay.length+' paid honour'+(f.pay.length===1?'':'s');
+  const neg=v=>v<0?' neg':'';
+  $('rKpis').innerHTML=`
+    <div class="kpi"><small>Money in</small><b>${inr(f.inn)}</b><em>${f.pay.length} payment(s)</em></div>
+    <div class="kpi"><small>Expenses</small><b>${inr(f.out)}</b><em>${f.exp.length} item(s)</em></div>
+    <div class="kpi hl"><small>Profit</small><b class="${neg(f.profit)}">${inr(f.profit)}</b><em>${f.inn?Math.round(f.profit/f.inn*100):0}% margin</em></div>
+    <div class="kpi"><small>${esc(SPLIT.a_name)} · ${SPLIT.a_pct}%</small><b class="${neg(f.a)}">${inr(f.a)}</b><em>share of profit</em></div>
+    <div class="kpi"><small>${esc(SPLIT.b_name)} · ${bp}%</small><b class="${neg(f.b)}">${inr(f.b)}</b><em>share of profit</em></div>`;
+  const spent=who=>f.exp.filter(x=>x.paid_by===who).reduce((a,x)=>a+x.amount,0);
+  const sa=spent(SPLIT.a_name), sbb=spent(SPLIT.b_name);
+  $('rSettle').innerHTML=`<div class="settle">
+    <span>${esc(SPLIT.a_name)}: ${SPLIT.a_pct}% of profit</span><span class="num">${inr(f.a)}</span>
+    <span>+ money they spent on the business</span><span class="num">${inr(sa)}</span>
+    <span class="tot">Pay ${esc(SPLIT.a_name)}</span><span class="num tot">${inr(f.a+sa)}</span>
+    <span style="margin-top:10px">${esc(SPLIT.b_name)}: ${bp}% of profit</span><span class="num" style="margin-top:10px">${inr(f.b)}</span>
+    <span>+ money they spent on the business</span><span class="num">${inr(sbb)}</span>
+    <span class="tot">Pay ${esc(SPLIT.b_name)}</span><span class="num tot">${inr(f.b+sbb)}</span></div>`;
+  const byPk={}; f.pay.forEach(n=>{const key=n.package+(n.add_film?' + film':'');byPk[key]=byPk[key]||{c:0,s:0};byPk[key].c++;byPk[key].s+=+n.amount;});
+  $('rPk').innerHTML=Object.keys(byPk).length?Object.entries(byPk).sort((a,b)=>b[1].s-a[1].s).map(([k2,v])=>`<tr><td>${esc(k2)}</td><td class="muted">× ${v.c}</td><td class="num"><b>${inr(v.s)}</b></td></tr>`).join(''):'<tr><td class="muted">No payments this month yet.</td></tr>';
+  $('rPay').innerHTML=f.pay.length?f.pay.sort((a,b)=>new Date(a.paid_at||a.created_at)-new Date(b.paid_at||b.created_at)).map(n=>`<tr><td>${new Date(n.paid_at||n.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</td><td>${esc(n.ref)}</td><td>${esc(n.name)}</td><td class="hide-m">${esc(n.package)}${n.add_film?' + film':''}</td><td class="num">${inr(n.amount)}</td></tr>`).join('')+`<tr><td colspan="4"><b>Total</b></td><td class="num"><b>${inr(f.inn)}</b></td></tr>`:'<tr><td colspan="5" class="muted">No payments this month yet. Mark a nomination "paid" in the Nominations tab.</td></tr>';
+  $('rExp').innerHTML=f.exp.length?f.exp.map(x=>`<tr><td>${new Date(x.spent_on+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</td><td>${esc(x.category)}</td><td class="hide-m">${esc(x.description||'')}</td><td>${esc(x.paid_by)}</td><td class="num">${inr(x.amount)}</td><td class="noprint"><button class="btn btn-link btn-sm" style="color:var(--bad)" data-del="${x.id}">Remove</button></td></tr>`).join('')+`<tr><td colspan="4"><b>Total</b></td><td class="num"><b>${inr(f.out)}</b></td><td></td></tr>`:'<tr><td colspan="6" class="muted">No expenses added for this month.</td></tr>';
+  const months=[...new Set([...paidRows().map(n=>monthKey(n.paid_at||n.created_at)),...EXP.map(x=>String(x.spent_on).slice(0,7)),k])].sort().reverse();
+  $('rAll').innerHTML=months.map(m=>{const g=monthFigures(m);return `<tr${m===k?' style="background:#fdf7ea"':''}><td>${monthName(m)}</td><td class="num">${inr(g.inn)}</td><td class="num">${inr(g.out)}</td><td class="num${neg(g.profit)}"><b>${inr(g.profit)}</b></td><td class="num">${inr(g.a)}</td><td class="num">${inr(g.b)}</td></tr>`;}).join('');
+}
+$('rMonth').addEventListener('change',drawReport);
+$('fExp').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const row={spent_on:$('eDate').value,category:$('eCat').value,description:$('eDesc').value.trim()||null,amount:Math.round(+$('eAmt').value),paid_by:$('eBy').value};
+  if(!(row.amount>0)) return;
+  if(DEMO){row.id=Date.now();EXP.unshift(row);}
+  else{const {data,error}=await sb.from('expenses').insert(row).select().single(); if(error) return alert('Could not add: '+error.message); EXP.unshift(data);}
+  $('eDesc').value='';$('eAmt').value=''; $('rMonth').value=row.spent_on.slice(0,7); drawReport();
+});
+$('rExp').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]'); if(!b||!confirm('Remove this expense?')) return;
+  const id=+b.dataset.del;
+  if(!DEMO){const {error}=await sb.from('expenses').delete().eq('id',id); if(error) return alert('Could not remove: '+error.message);}
+  EXP=EXP.filter(x=>x.id!==id); drawReport();
+});
+$('bCsv').addEventListener('click',()=>{
+  const k=$('rMonth').value, f=monthFigures(k), q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[['Pratibha Samman profit report',monthName(k)],[],['Type','Date','Ref / Category','Name / Description','Package / Paid by','Amount (INR)'],
+    ...f.pay.map(n=>['Payment',(n.paid_at||n.created_at).slice(0,10),n.ref,n.name,n.package,n.amount]),
+    ...f.exp.map(x=>['Expense',x.spent_on,x.category,x.description,x.paid_by,-x.amount]),[],
+    ['Money in','','','','',f.inn],['Expenses','','','','',-f.out],['Profit','','','','',f.profit],
+    [SPLIT.a_name+' '+SPLIT.a_pct+'%','','','','',Math.round(f.a)],[SPLIT.b_name+' '+(100-SPLIT.a_pct)+'%','','','','',Math.round(f.b)]];
+  const blob=new Blob(['\ufeff'+lines.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`pratibha-samman-report-${k}.csv`; a.click();
+});
+
+/* ---------- sample mode (?demo) ---------- */
+function startDemo(){
+  $('demoBar').classList.remove('hide'); $('who').innerHTML='<span>Sample mode</span>'; show('vApp');
+  const now=new Date(), y=now.getFullYear(), m=now.getMonth();
+  const d=(dd,mo=m)=>new Date(y,mo,dd,11,30).toISOString();
+  const P=[['E-Certificate',499],['Hardbound',1499],['Feature Film',1999],['Trophy',2999],['Sammān Samāroh',4999]];
+  const people=[['Smt.','Sarojini Das','School teacher','Cuttack, Odisha','Vidyā Gaurava Award',3,'paid'],['Dr.','Bikash Nayak','Rural physician','Koraput, Odisha','Ārogya Sevā Award',4,'approved'],
+    ['Shri','Manoj Pattnaik','Runs a free kitchen','Puri, Odisha','Annadāna Ratna Award',3,'approved'],['Ms.','Ananya Mishra','Odissi dancer','Bhubaneswar, Odisha','Kalā Bhūṣaṇa Award',2,'paid'],
+    ['Mr.','Rohit Sahu','Founder, solar startup','Sambalpur, Odisha','Dharma Udyamī Award',1,'approved'],['Smt.','Kamala Behera','Self-help group leader','Balasore, Odisha','Nārī Śakti Award',0,'paid'],
+    ['Shri','Gopal Rath','Retired headmaster, 40 yrs','Berhampur, Odisha','Jīvana Gaurava Award',3,'approved'],['Ms.','Priya Jena','Animal rescue volunteer','Bhubaneswar, Odisha','Prakṛti Rakṣaka Award',0,'new'],
+    ['Mr.','Subrat Das','Youth kīrtana leader','Rourkela, Odisha','Bhakti Pracāraka Award',1,'new'],['Dr.','Lipika Mohanty','Author & columnist','Cuttack, Odisha','Jñāna Dīpa Award',2,'declined']];
+  NOMS=people.map((p,i)=>({ref:'BPS'+(0xA1B2C3+i*7919).toString(16).toUpperCase().slice(-6),title:p[0],name:p[1],profession:p[2],city:p[3],category:p[4],package:P[p[5]][0],amount:P[p[5]][1]+(i===2?1499:0),add_film:i===2,
+    status:p[6],created_at:d(2+i*2),paid_at:['paid','approved'].includes(p[6])?d(3+i*2):null,phone:'98XXXXXX'+(10+i),email:'sample'+i+'@example.com',nominating:i%3?'Myself':'Someone else',nominator_name:i%3?null:'A. Friend',
+    story:'Sample story: what they did, for whom, and for how long. This text is made up for the demo.'}));
+  NOMS.push(...[['Smt.','Rekha Panda','Anganwadi worker','Jajpur, Odisha','Sevā Ratna Award',1],['Mr.','Arjun Swain','Under-30 coder','Bhubaneswar, Odisha','Yuva Pratibhā Award',0],['Shri','Hari Sethi','Organic farmer','Kendrapara, Odisha','Prakṛti Rakṣaka Award',3]]
+    .map((p,i)=>({ref:'BPS0'+(77+i)+'D1E',title:p[0],name:p[1],profession:p[2],city:p[3],category:p[4],package:P[p[5]][0],amount:P[p[5]][1],add_film:false,status:'approved',created_at:d(10+i*5,m-1),paid_at:d(11+i*5,m-1),phone:'98XXXXXX9'+i,email:'old'+i+'@example.com',nominating:'Myself',story:'Sample story.'})));
+  NOMS.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  HON=NOMS.filter(n=>n.status==='approved').map((n,i)=>({id:'BPS-27-'+String(i+1).padStart(4,'0'),name:n.name,honour:n.category,year:'2027',profession:n.profession,city:n.city,citation:n.story,photo_url:null,video_url:null,gallery:[],nomination_ref:n.ref,published:true}));
+  EXP=[[2,'Trophies & medals','10 lotus arch trophies, Gitanjali Awards','Tukaram Prabhujī',6500],[4,'Certificate printing','20 hardbound folders, Behura Print','Risabh',1800],
+    [6,'Instagram / ads','Launch week boost','Tukaram Prabhujī',2000],[9,'Bhagavad-gītā copies','5 copies','Business account',1250],[12,'Courier','3 parcels','Risabh',360]]
+    .map((e,i)=>({id:i+1,spent_on:new Date(y,m,e[0]).toLocaleDateString('en-CA'),category:e[1],description:e[2],paid_by:e[3],amount:e[4]}));
+  EXP.push({id:99,spent_on:new Date(y,m-1,15).toLocaleDateString('en-CA'),category:'Trophies & medals',description:'2 trophies',paid_by:'Tukaram Prabhujī',amount:1300});
+  SPLIT={a_name:'Tukaram Prabhujī',a_pct:60,b_name:'Risabh',b_pct:40};
+  fillSplitForm(); drawNoms(); drawHonorees();
+  const t=new URLSearchParams(location.search).get('tab'); if(t) openTab(t);
+}
 
 boot();
 </script>
