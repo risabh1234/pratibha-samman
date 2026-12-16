@@ -361,7 +361,8 @@ $('nBody').addEventListener('change',async e=>{
   if(error){alert('Could not update: '+error.message);s.value=NOMS.find(n=>n.ref===ref).status;return;}
   const nn=NOMS.find(n=>n.ref===ref); nn.status=status;
   if(status==='paid'||status==='approved'){ if(!nn.paid_at) nn.paid_at=new Date().toISOString(); } else nn.paid_at=null;
-  const pill=s.closest('tr').previousElementSibling.querySelector('.pill'); pill.className='pill '+status; pill.textContent=status;
+  const pill=s.closest('tr').previousElementSibling.querySelector('.pill'); pill.className='pill '+status; pill.textContent=SSHORT[status]||status;
+  if(status==='paid'&&!DEMO){ await loadNoms(); await loadHonorees(); }   // the database issues the certificate itself
 });
 
 /* select a nomination: open WhatsApp with the congratulations + payment link, and mark it "selected" */
@@ -369,7 +370,7 @@ const waNum=p=>String(p||'').replace(/\D/g,'').replace(/^0+/,'').replace(/^(\d{1
 async function selectAndSend(ref){
   const n=NOMS.find(x=>x.ref===ref); if(!n) return;
   const who=(n.title&&n.title!=='—'?n.title+' ':'')+n.name;
-  const msg=`Namaste ${who} 🙏\n\nCongratulations! You have been selected for the *${n.category}* 2027 by the Bhaktivedanta Awards.\n\nYour package: ${n.package}${n.add_film?' + Feature Film':''} (₹${Number(n.amount).toLocaleString('en-IN')}).\nComplete your honour here: ${SITE}?pay=${encodeURIComponent(n.ref)}\n\nOnce the payment is received, we prepare your honour and feature your profile on our Honorees page.\n\nWith respect,\nTeam Bhaktivedanta Awards`;
+  const msg=`Namaste ${who} 🙏\n\nCongratulations! You have been selected for the *${n.category}* 2027 by the Bhaktivedanta Awards.\n\nYour package: ${n.package}${n.add_film?' + Feature Film':''} (₹${Number(n.amount).toLocaleString('en-IN')}).\nYour personal link: ${SITE}?pay=${encodeURIComponent(n.ref)}\nPay there by UPI. As soon as the payment is confirmed, the same link shows your certificate, ready to download, and your official honoree page goes live.\n\nWith respect,\nTeam Bhaktivedanta Awards`;
   const to=n.nominating!=='Myself'&&n.nominator_phone?n.nominator_phone:n.phone;
   window.open(`https://wa.me/${waNum(to)}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   if(n.status==='new'){

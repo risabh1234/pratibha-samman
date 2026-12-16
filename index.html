@@ -248,7 +248,7 @@ section{padding:clamp(88px,11vw,148px) 0;position:relative;background:radial-gra
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 
 /* verify */
-.verify figure img{width:100%;height:auto;border-radius:4px;transform:rotate(-2.5deg);box-shadow:0 0 0 6px rgba(246,227,166,.92),0 60px 100px -30px rgba(0,0,0,.9)}
+.verify figure img{width:100%;height:auto;border-radius:4px;box-shadow:0 0 0 6px rgba(246,227,166,.92),0 60px 100px -30px rgba(0,0,0,.9)}
 .vbox{display:flex;gap:10px;max-width:470px}
 .vbox input{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--hair-2);color:var(--ivory);border-radius:999px;padding:15px 22px;font:500 15px Inter,sans-serif;letter-spacing:.08em;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
 .vbox input::placeholder{color:#8f7b66}
@@ -468,7 +468,6 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
   .progress li{font-size:11px}
   .fnav .btn{min-width:0;flex:1}
   .assure{flex-direction:column;align-items:center;gap:10px}
-  .verify figure img{transform:rotate(-1.5deg)}
   footer .cols{grid-template-columns:1fr}
   #chat-fab{right:16px;bottom:16px}
 }
@@ -523,7 +522,7 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
         <a href="#nominate" class="btn btn-gold" id="heroCta">Nominate someone inspiring</a>
         <a href="#honorees" class="link" id="heroHonLink">Meet our honorees</a>
       </div>
-      <div class="trust"><span>Free to nominate</span><span>Pay only if selected</span><span>QR-verified</span></div>
+      <div class="trust"><span>Free to nominate</span><span>Honours from ₹499</span><span>Pay only if selected</span></div>
     </div>
     <figure class="portrait">
       <div class="halo" aria-hidden="true"></div>
@@ -618,8 +617,8 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
       </article>
       <article class="pk">
         <h3>Sammān Samāroh</h3><div class="price">₹4,999</div>
-        <p class="sub">Honoured on stage in your city, with a 2-minute address.</p>
-        <details><summary>What's included</summary><ul><li>Everything in Trophy</li><li>Felicitation at a Sunday community programme</li><li>Event photographs</li><li>Date fixed with you on WhatsApp</li></ul></details>
+        <p class="sub">Honoured on stage at our Samāroh in <span class="samCity">Bhubaneswar</span>, with a 2-minute address.</p>
+        <details><summary>What's included</summary><ul><li>Everything in Trophy</li><li>Felicitation on stage in <span class="samCity">Bhubaneswar</span></li><li>Event photographs</li><li>Date fixed with you on WhatsApp</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="Sammān Samāroh">Choose<span class="sr"> Sammān Samāroh</span></a>
       </article>
     </div>
@@ -718,6 +717,10 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
               <label class="check" id="filmAdd"><input type="checkbox" name="addFilm" value="yes"> Add a Feature Film (+₹1,499)</label>
             </div>
           </div>
+          <div class="row one" id="samRow" hidden>
+            <div><label for="samarohCity">Samāroh city</label><select id="samarohCity" name="samarohCity"></select>
+            <div class="form-note">We confirm the date with you on WhatsApp.</div></div>
+          </div>
           <div class="row one" id="addrRow">
             <div><label for="address">Delivery address with PIN</label><textarea id="address" name="address" style="min-height:84px" autocomplete="street-address"></textarea></div>
           </div>
@@ -799,10 +802,11 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
       <details><summary>Can I nominate someone else?</summary><p>Absolutely. That's our favourite kind of nomination. Choose “Someone else” in the first step and tell us their story.</p></details>
       <details><summary>How do people know a certificate is genuine?</summary><p>Each certificate has a unique ID and QR code. Anyone can scan it or enter the ID in the Verify section to open the honoree's official page.</p></details>
       <div id="faqMore" hidden>
+        <details><summary>Where is the Sammān Samāroh held?</summary><p>The 2027 Samāroh is held in <span class="samCity">Bhubaneswar</span>, at a Sunday community programme. New cities are announced on our Instagram. Choose the city in the form, and we fix the date with you on WhatsApp.</p></details>
         <details><summary>Is every nomination accepted?</summary><p>No. Honorees are selected on merit. Since you pay only after selection, nobody pays for a nomination that isn't accepted.</p></details>
         <details><summary>Where will my name appear?</summary><p>Every honoree gets an official profile page on this website, which their certificate's QR code opens, and appears on our Honorees page.</p></details>
         <details><summary>Is this a government award?</summary><p>No. The Bhaktivedanta Awards is an independent initiative and does not claim recognition or endorsement from any government body.</p></details>
-        <details><summary>When will the honour arrive?</summary><p>The e-certificate arrives within 48 hours of payment. Hardbound and Trophy honours ship by courier in 7–12 working days, with tracking on WhatsApp.</p></details>
+        <details><summary>When will the honour arrive?</summary><p>The e-certificate is ready the moment your payment is confirmed: it appears on your personal link, ready to download. Hardbound and Trophy honours ship by courier in 7–12 working days, with tracking on WhatsApp.</p></details>
         <details><summary>Do you ship outside India?</summary><p>E-certificates work anywhere. For physical honours abroad, message us on WhatsApp for a shipping quote.</p></details>
       </div>
     </div>
@@ -862,7 +866,8 @@ const CONFIG = {
   WHATSAPP: "916370507337",          // ← WhatsApp number, country code, no +
   EMAIL: "",                         // ← contact email (empty = Email link hidden)
   INSTAGRAM: "https://www.instagram.com/pratibha.samman/",
-  INITIATIVE_LINE: "",               // ← e.g. "An initiative of <your centre's registered name>, Bhubaneswar",
+  INITIATIVE_LINE: "",
+  SAMAROH_CITIES: ["Bhubaneswar"],   // ← cities where the Sammān Samāroh is held; shown on the site and in the form               // ← e.g. "An initiative of <your centre's registered name>, Bhubaneswar",
   /* Database (Supabase). The publishable key is safe to be public: the database only allows
      submit_nomination() and verify_certificate(); the tables themselves are locked. */
   SUPABASE_URL: "https://nygsftbcfhwblcfuucdx.supabase.co",
@@ -896,6 +901,9 @@ AWARDS.forEach(([ab,n,d],i)=>{
   sel.insertAdjacentHTML('beforeend',`<option>${n}</option>`);
 });
 document.getElementById('yr').textContent = new Date().getFullYear();
+const SAM=CONFIG.SAMAROH_CITIES&&CONFIG.SAMAROH_CITIES.length?CONFIG.SAMAROH_CITIES:['Bhubaneswar'];
+document.querySelectorAll('.samCity').forEach(e=>e.textContent=SAM.length>1?SAM.slice(0,-1).join(', ')+' or '+SAM[SAM.length-1]:SAM[0]);
+document.getElementById('samarohCity').innerHTML=SAM.map(c=>`<option>${c}</option>`).join('')+'<option>Another city (we will discuss on WhatsApp)</option>';
 document.getElementById('initLine').textContent = CONFIG.INITIATIVE_LINE;
 const wa = (t)=>`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t)}`;
 document.getElementById('ftWa').href = wa("Namaste! I'd like to know more about the Bhaktivedanta Awards.");
@@ -913,6 +921,7 @@ document.querySelectorAll('input[name=nominating]').forEach(r=>r.addEventListene
 function toggleAddr(){
   const p=document.querySelector('input[name=package]:checked').value;
   document.getElementById('addrRow').style.display = (p==='E-Certificate'||p==='Feature Film')?'none':'grid';
+  document.getElementById('samRow').hidden = p!=='Sammān Samāroh';
 }
 document.querySelectorAll('input[name=package]').forEach(r=>r.addEventListener('change',toggleAddr));
 toggleAddr();
@@ -962,15 +971,23 @@ async function openPay(ref){
   document.querySelector('#nominate .sec-head p').textContent='Thank you for your patience. Here are your payment details.';
   document.getElementById('nominate').scrollIntoView();
   let r=null;
-  if(DEMO) r={ref:'BVA7K2Q9X',name:'Dr. Ananya Mishra',category:'Bhaktivedanta Vidyā Gaurav Sammān',package:'Trophy',amount:2999};
-  else try{ const rows=await rpc('payment_info',{p_ref:ref}); r=rows&&rows[0]; }catch(_){}
-  if(!r){
-    document.getElementById('payH').textContent='Link not active';
-    document.getElementById('payWho').textContent='This payment link is not active yet, or the payment is already done. Please message us on WhatsApp and we will help right away.';
-    ['refId','payAmt','qr','upiNote','upiLink'].forEach(i=>document.getElementById(i).style.display='none');
-    pay.querySelectorAll('p').forEach(p=>{if(/^(Reference ID|Amount to pay)$/.test(p.textContent))p.style.display='none';});
-    document.querySelector('#pay .form-note').style.display='none';
-    const w=document.getElementById('waLink'); w.textContent='Message us on WhatsApp'; w.href=wa('Namaste! My payment link '+ref+' is not opening.'); return;
+  if(DEMO) r={ref:'BVA7K2Q9X',name:'Dr. Ananya Mishra',category:'Bhaktivedanta Vidyā Gaurav Sammān',package:'Trophy',amount:2999,status:/ready/.test(ref)?'approved':'selected',cert_id:/ready/.test(ref)?'SAMPLE-1':null};
+  else try{ const rows=await rpc('order_status',{p_ref:ref}); r=rows&&rows[0]; }catch(_){}
+  if(r&&r.status!=='selected'){
+    // paid: the honour is ready, no one had to lift a finger
+    document.querySelector('#nominate .sec-head .eyebrow').textContent='Your honour';
+    document.querySelector('#nominate .sec-head h2').textContent='Your honour is ready';
+    document.querySelector('#nominate .sec-head p').textContent='Thank you. Your payment is confirmed.';
+    document.getElementById('payH').textContent='Congratulations, '+r.name;
+    document.getElementById('payWho').innerHTML=`Honoured with the <b>${esc(r.category)}</b>.<br>Package: ${esc(r.package)}`;
+    document.getElementById('refId').textContent=r.cert_id||r.ref;
+    ['payAmt','qr','upiNote','upiLink'].forEach(i=>document.getElementById(i).style.display='none');
+    pay.querySelectorAll('p').forEach(p=>{if(/^(Amount to pay)$/.test(p.textContent))p.style.display='none';if(p.textContent==='Reference ID')p.textContent='Certificate ID';});
+    const box=pay.querySelector('.btns'); box.innerHTML='';
+    if(r.cert_id){ box.insertAdjacentHTML('beforeend',`<a class="btn btn-gold" href="certificate.html?id=${encodeURIComponent(r.cert_id)}" target="_blank" rel="noopener">Download your certificate</a><a class="btn btn-maroon" href="?id=${encodeURIComponent(r.cert_id)}${DEMO?'&demo':''}">Your official page</a>`); }
+    if(r.video_url) box.insertAdjacentHTML('beforeend',`<a class="btn btn-maroon" href="${esc(r.video_url)}" target="_blank" rel="noopener">Watch your film</a>`);
+    document.querySelector('#pay .form-note').textContent=/Trophy|Hardbound|Samāroh/.test(r.package)?'Your physical honour is being prepared. We share the courier tracking on WhatsApp.':'Share your official page with family and friends. Its QR code is on your certificate.';
+    return;
   }
   const amt=r.amount, noUpi=!CONFIG.UPI_ID;
   document.getElementById('payWho').innerHTML=`<b>${esc(r.name)}</b> has been selected for the <b>${esc(r.category)}</b>.<br>Package: ${esc(r.package)}`;
@@ -1015,7 +1032,7 @@ function renderProfile(id,r){
     ${r.citation?`<div class="pf-card"><h2>Citation</h2><p>${esc(r.citation)}</p></div>`:''}
     ${vid?`<div class="pf-card"><h2>Feature film</h2><div class="pf-video">${yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="Feature film" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<video src="${esc(vid)}" controls preload="metadata" playsinline></video>`}</div></div>`:''}
     ${gal.length?`<div class="pf-card"><h2>Moments</h2><div class="pf-gallery">${gal.map(g=>`<img src="${esc(g)}" alt="" loading="lazy">`).join('')}</div></div>`:''}
-    <div class="pf-actions">${HON.length?`<a class="btn btn-ghost" href="?honorees" onclick="event.preventDefault();openAll()">← All honorees</a>`:''}<a class="btn btn-gold" href="./#nominate" onclick="closeProfile(event,'#nominate')">Nominate someone inspiring</a></div>
+    <div class="pf-actions">${HON.length?`<a class="btn btn-ghost" href="?honorees" onclick="event.preventDefault();openAll()">← All honorees</a>`:''}<a class="btn btn-ghost" href="certificate.html?id=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">View certificate</a><a class="btn btn-gold" href="./#nominate" onclick="closeProfile(event,'#nominate')">Nominate someone inspiring</a></div>
     <p class="pf-foot">This page is the official record of certificate <b>${esc(r.id)}</b>. A genuine Bhaktivedanta Awards certificate's QR code always opens a page like this on our own website.</p>`;
 }
 async function openProfile(id){
@@ -1146,7 +1163,7 @@ if(QS.get('pay')) openPay(QS.get('pay'));
 
 /* chat assistant: AI first (Supabase function "chat"), polished quick answers when the AI is off */
 const KB=[
-  {k:/sam[aā]roh|stage|event|ceremony|felicit|function|मंच|समारोह/i, a:"The Sammān Samāroh (₹4,999) is our most personal honour. You are honoured on stage at a Sunday community programme in your city and invited to speak for two minutes about your work. It includes the trophy, certificate, a Bhagavad-gītā and event photos, and we fix the date with you on WhatsApp."},
+  {k:/sam[aā]roh|stage|event|ceremony|felicit|function|मंच|समारोह/i, a:"The Sammān Samāroh (₹4,999) is our most personal honour. You are honoured on stage at a Sunday community programme in Bhubaneswar and invited to speak for two minutes about your work. It includes the trophy, certificate, a Bhagavad-gītā and event photos, and we fix the date with you on WhatsApp."},
   {k:/film|video|reel|movie|फिल्म|वीडियो/i, a:"The Feature Film (₹1,999) is a 2 to 3 minute film on your life and work, scripted by our team from your story and ready in 5 to 7 days. It is yours to share anywhere. You can also add a film to any other package for ₹1,499."},
   {k:/price|cost|fee|charge|kitna|kitne|rate|package|plan|paisa|पैसे|कितना|शुल्क/i, a:"Nominating is free. If you are selected, you choose how your honour arrives:\n• E-Certificate, ₹499: verifiable e-certificate and e-letter\n• Hardbound, ₹1,499: hardbound certificate and award letter, couriered\n• Feature Film, ₹1,999: a short film on your work\n• Trophy, ₹2,999: lotus trophy, medal and a Bhagavad-gītā at home\n• Sammān Samāroh, ₹4,999: honoured on stage in your city\nWould you like help choosing?"},
   {k:/paid|free|genuine|real|fake|scam|fraud|legit|trust|government|govt|niti|sarkari|recogni|सरकार|असली/i, a:"A fair question. Nominating is completely free. Every story is read by a real person, and only if you are selected do you pay for the package you chose. The Bhaktivedanta Awards are an independent recognition, not a government award, and every certificate carries a QR code that anyone can verify on this website."},
