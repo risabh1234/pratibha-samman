@@ -264,6 +264,7 @@ section{padding:clamp(88px,11vw,148px) 0;position:relative;background:radial-gra
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:translateY(-3px) rotate(45deg);transition:transform var(--t-base) var(--ease-out)}
 .faq details[open] summary:after{transform:translateY(2px) rotate(-135deg)}
+.faq details.closing summary:after{transform:translateY(-3px) rotate(45deg)}
 .faq details p{padding:0 2px 26px;line-height:1.75;max-width:700px}
 .faq-more{text-align:center;margin-top:30px}
 @media (hover:hover){.faq summary:hover{color:var(--gold-hi)}}
@@ -616,7 +617,7 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
         <a href="#nominate" class="btn btn-gold" data-pick="Trophy">Choose<span class="sr"> Trophy</span></a>
       </article>
       <article class="pk">
-        <h3>Sammān Samāroh</h3><div class="price">₹4,999</div>
+        <h3>Sammān Samāroh</h3><div class="price">₹9,999</div>
         <p class="sub">Honoured on stage in the city of your choice, with a 2-minute address.</p>
         <details><summary>What's included</summary><ul><li>Honoured on stage in the city of your choice</li><li>Felicitation at an event programme, before the gathering</li><li>A 2-minute address to the audience</li><li>Lotus Arch trophy, medal and hardbound certificate</li><li>A copy of the Bhagavad-gītā</li><li>Event photographs for your socials</li><li>Date fixed with you on WhatsApp</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="Sammān Samāroh">Choose<span class="sr"> Sammān Samāroh</span></a>
@@ -712,14 +713,14 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
                 <label><input type="radio" name="package" value="Hardbound" data-amt="1499"><span>Hardbound<b>₹1,499</b></span></label>
                 <label><input type="radio" name="package" value="Feature Film" data-amt="1999"><span>Feature Film<b>₹1,999</b></span></label>
                 <label><input type="radio" name="package" value="Trophy" data-amt="2999" checked><span>Trophy<b>₹2,999</b></span></label>
-                <label><input type="radio" name="package" value="Sammān Samāroh" data-amt="4999"><span>Samāroh<b>₹4,999</b></span></label>
+                <label><input type="radio" name="package" value="Sammān Samāroh" data-amt="9999"><span>Samāroh<b>₹9,999</b></span></label>
               </div>
               <label class="check" id="filmAdd"><input type="checkbox" name="addFilm" value="yes"> Add a Feature Film (+₹1,499)</label>
             </div>
           </div>
           <div class="row one" id="samRow" hidden>
-            <div><label for="samarohCity">City for your Samāroh</label><input id="samarohCity" name="samarohCity" list="samCities" placeholder="Any city, e.g. Bhubaneswar, Delhi, Kolkata"><datalist id="samCities"></datalist>
-            <div class="form-note">We confirm the date with you on WhatsApp.</div></div>
+            <div><label for="samarohCity">City for your Samāroh</label><input id="samarohCity" name="samarohCity" list="samCities" placeholder="Search any city in India or the world" autocomplete="off"><datalist id="samCities"></datalist>
+            <div class="form-note">Choose from 500+ cities, or type your own. We confirm the date with you on WhatsApp.</div></div>
           </div>
           <div class="row one" id="addrRow">
             <div><label for="address">Delivery address with PIN</label><textarea id="address" name="address" style="min-height:84px" autocomplete="street-address"></textarea></div>
@@ -867,7 +868,6 @@ const CONFIG = {
   EMAIL: "",                         // ← contact email (empty = Email link hidden)
   INSTAGRAM: "https://www.instagram.com/pratibha.samman/",
   INITIATIVE_LINE: "",
-  SAMAROH_CITIES: ["Bhubaneswar","Cuttack","Puri","Kolkata","Delhi","Mumbai","Bengaluru","Hyderabad","Pune","Chennai"],   // ← suggestions only: honorees can type any city               // ← e.g. "An initiative of <your centre's registered name>, Bhubaneswar",
   /* Database (Supabase). The publishable key is safe to be public: the database only allows
      submit_nomination() and verify_certificate(); the tables themselves are locked. */
   SUPABASE_URL: "https://nygsftbcfhwblcfuucdx.supabase.co",
@@ -901,9 +901,10 @@ AWARDS.forEach(([ab,n,d],i)=>{
   sel.insertAdjacentHTML('beforeend',`<option>${n}</option>`);
 });
 document.getElementById('yr').textContent = new Date().getFullYear();
-const SAM=CONFIG.SAMAROH_CITIES&&CONFIG.SAMAROH_CITIES.length?CONFIG.SAMAROH_CITIES:['Bhubaneswar'];
-document.querySelectorAll('.samCity').forEach(e=>e.textContent=SAM.length>1?SAM.slice(0,-1).join(', ')+' or '+SAM[SAM.length-1]:SAM[0]);
-document.getElementById('samCities').innerHTML=SAM.map(c=>`<option value="${c}">`).join('');
+function loadCities(){ if(window._cities) return; window._cities=1;
+  const t=document.createElement('script'); t.src='cities.js';
+  t.onload=()=>{ document.getElementById('samCities').innerHTML=(window.SAM_CITIES||[]).map(c=>`<option value="${c}">`).join(''); };
+  document.head.appendChild(t); }
 document.getElementById('initLine').textContent = CONFIG.INITIATIVE_LINE;
 const wa = (t)=>`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t)}`;
 document.getElementById('ftWa').href = wa("Namaste! I'd like to know more about the Bhaktivedanta Awards.");
@@ -922,6 +923,7 @@ function toggleAddr(){
   const p=document.querySelector('input[name=package]:checked').value;
   document.getElementById('addrRow').style.display = (p==='E-Certificate'||p==='Feature Film')?'none':'grid';
   document.getElementById('samRow').hidden = p!=='Sammān Samāroh';
+  if(p==='Sammān Samāroh') loadCities();
 }
 document.querySelectorAll('input[name=package]').forEach(r=>r.addEventListener('change',toggleAddr));
 toggleAddr();
@@ -1070,6 +1072,21 @@ document.getElementById('vform').addEventListener('submit',e=>{
 /* while someone is filling the form, the chat button steps aside (focus at the moment of commitment) */
 (()=>{if(!('IntersectionObserver' in window))return;const card=document.querySelector('#nominate .form-card');
   new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('in-form',e.isIntersecting)),{threshold:.15}).observe(card);})();
+/* accordions: height and content glide open and closed (ease-out in, ease-in-out out) */
+(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.faq details, .pk details').forEach(d=>{const sm=d.querySelector('summary');let an=null;
+    sm.addEventListener('click',e=>{ if(reduce) return; e.preventDefault(); const body=[...d.children].filter(c=>c!==sm);
+      const from=d.offsetHeight; if(an){an.cancel();an=null;} d.style.overflow='hidden';
+      if(!d.open){ d.open=true; const to=d.offsetHeight;
+        an=d.animate({height:[from+'px',to+'px']},{duration:520,easing:'cubic-bezier(.16,1,.3,1)'});
+        body.forEach(c=>c.animate({opacity:[0,1],transform:['translateY(-8px)','none']},{duration:560,easing:'cubic-bezier(.16,1,.3,1)'}));
+      } else { const to=sm.offsetHeight+(d.offsetHeight-d.clientHeight); d.classList.add('closing');
+        body.forEach(c=>c.animate({opacity:[1,0]},{duration:220,easing:'ease-out',fill:'forwards'}));
+        an=d.animate({height:[from+'px',to+'px']},{duration:380,easing:'cubic-bezier(.65,0,.35,1)'});
+        an.onfinish=()=>{ d.open=false; d.classList.remove('closing'); body.forEach(c=>c.getAnimations().forEach(x=>x.cancel())); };
+      }
+      an.addEventListener('finish',()=>{d.style.overflow='';an=null;});
+    });});})();
 /* mobile menu */
 (()=>{const b=document.getElementById('menuBtn'),m=document.getElementById('navlinks');
   b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
@@ -1163,9 +1180,9 @@ if(QS.get('pay')) openPay(QS.get('pay'));
 
 /* chat assistant: AI first (Supabase function "chat"), polished quick answers when the AI is off */
 const KB=[
-  {k:/sam[aā]roh|stage|event|ceremony|felicit|function|मंच|समारोह/i, a:"The Sammān Samāroh (₹4,999) is our most personal honour, held in the city of your choice. You are felicitated on stage at an event programme and give a 2-minute address to the gathering. It includes the Lotus Arch trophy, medal, hardbound certificate, a Bhagavad-gītā and event photographs. We fix the date with you on WhatsApp."},
+  {k:/sam[aā]roh|stage|event|ceremony|felicit|function|मंच|समारोह/i, a:"The Sammān Samāroh (₹9,999) is our most personal honour, held in the city of your choice. You are felicitated on stage at an event programme and give a 2-minute address to the gathering. It includes the Lotus Arch trophy, medal, hardbound certificate, a Bhagavad-gītā and event photographs. We fix the date with you on WhatsApp."},
   {k:/film|video|reel|movie|फिल्म|वीडियो/i, a:"The Feature Film (₹1,999) is a 2 to 3 minute film on your life and work, scripted by our team from your story and ready in 5 to 7 days. It is yours to share anywhere. You can also add a film to any other package for ₹1,499."},
-  {k:/price|cost|fee|charge|kitna|kitne|rate|package|plan|paisa|पैसे|कितना|शुल्क/i, a:"Nominating is free. If you are selected, you choose how your honour arrives:\n• E-Certificate, ₹499: verifiable e-certificate and e-letter\n• Hardbound, ₹1,499: hardbound certificate and award letter, couriered\n• Feature Film, ₹1,999: a short film on your work\n• Trophy, ₹2,999: lotus trophy, medal and a Bhagavad-gītā at home\n• Sammān Samāroh, ₹4,999: honoured on stage in your city\nWould you like help choosing?"},
+  {k:/price|cost|fee|charge|kitna|kitne|rate|package|plan|paisa|पैसे|कितना|शुल्क/i, a:"Nominating is free. If you are selected, you choose how your honour arrives:\n• E-Certificate, ₹499: verifiable e-certificate and e-letter\n• Hardbound, ₹1,499: hardbound certificate and award letter, couriered\n• Feature Film, ₹1,999: a short film on your work\n• Trophy, ₹2,999: lotus trophy, medal and a Bhagavad-gītā at home\n• Sammān Samāroh, ₹9,999: honoured on stage in your city\nWould you like help choosing?"},
   {k:/paid|free|genuine|real|fake|scam|fraud|legit|trust|government|govt|niti|sarkari|recogni|सरकार|असली/i, a:"A fair question. Nominating is completely free. Every story is read by a real person, and only if you are selected do you pay for the package you chose. The Bhaktivedanta Awards are an independent recognition, not a government award, and every certificate carries a QR code that anyone can verify on this website."},
   {k:/teacher|teach|shikshak|professor|tutor|lecturer|principal|scholar|writer|author|शिक्षक|अध्यापक/i, a:"For a teacher, the Bhaktivedanta Vidyā Gaurav Sammān is the natural fit. It honours teachers, professors, scholars and writers who spread knowledge and values. If they have taught for decades, the Vibhūti Sammān for a lifetime of contribution may suit them too. Nominating is free, so tap “Nominate now” and tell us their story."},
   {k:/doctor|nurse|ngo|social work|volunteer|seva|sevak|feed|food|health|डॉक्टर|सेवा/i, a:"That sounds like the Bhaktivedanta Sevā Ratna Puraskār, our honour for social workers, volunteers, NGO leaders and people who feed, heal and serve communities. Nominating is free and takes about three minutes."},
