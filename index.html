@@ -210,6 +210,39 @@ footer a:hover{color:var(--gold-2)}
   .form-card{padding:24px}
   .grid-awards,.steps,.grid-why{grid-template-columns:1fr}
 }
+
+/* ===== honoree profile (opened by certificate QR: ?id=BPS-27-0001) ===== */
+#profile{position:fixed;inset:0;z-index:80;overflow-y:auto;display:none;
+  background:radial-gradient(1200px 700px at 50% -10%,#7a1d26 0%,var(--maroon) 45%,#240609 100%);color:var(--ivory)}
+#profile.open{display:block}
+body.pf-open{overflow:hidden}
+.pf-top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:18px 22px}
+.pf-top .brand b{font-size:13px}
+.pf-close{background:none;border:1px solid rgba(232,200,119,.5);color:var(--gold-2);border-radius:999px;padding:8px 16px;font:500 13px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.pf{max-width:980px;margin:0 auto;padding:10px 22px 70px;text-align:center}
+.pf-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(31,122,69,.18);border:1px solid #3fae6e;color:#bff0cf;
+  border-radius:999px;padding:7px 16px;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px}
+.pf-badge.bad{background:rgba(163,36,28,.2);border-color:#e0594d;color:#ffd2cc}
+.pf-arch{width:min(300px,72vw);aspect-ratio:3/4;margin:0 auto 26px;border-radius:999px 999px 18px 18px;padding:6px;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 50%,var(--gold-3));box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.pf-arch>div{width:100%;height:100%;border-radius:999px 999px 13px 13px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#8d2a33,#3a0a0f);display:flex;align-items:center;justify-content:center}
+.pf-arch img{width:100%;height:100%;object-fit:cover}
+.pf-arch svg{width:55%;height:55%}
+.pf-honour{font-family:Cinzel,serif;letter-spacing:.2em;font-size:13px;color:var(--gold-2);text-transform:uppercase;margin-bottom:10px}
+.pf h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(40px,7vw,64px);line-height:1.02;margin-bottom:10px}
+.pf-meta{color:#e3cfae;font-size:16px;margin-bottom:6px}
+.pf-year{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold-2);font-size:20px;margin-bottom:34px}
+.pf-card{background:var(--ivory);color:var(--ink);border-radius:var(--radius);padding:30px 28px;text-align:left;margin:0 auto 26px;max-width:760px;
+  box-shadow:0 18px 50px rgba(0,0,0,.35);border-top:4px solid var(--gold)}
+.pf-card h2{font-family:Cinzel,serif;letter-spacing:.16em;font-size:13px;color:var(--gold-3);margin-bottom:12px;text-transform:uppercase}
+.pf-card p{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.5;white-space:pre-line}
+.pf-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.pf-video iframe,.pf-video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pf-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pf-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.pf-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0 26px}
+.pf-foot{font-size:13px;color:#cdb795;max-width:620px;margin:0 auto;line-height:1.6}
+.pf-loading{padding:120px 0;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--gold-2)}
 </style>
 </head>
 <body>
@@ -2862,6 +2895,14 @@ var qrcode = function() {
 }));
 
 function makeQR(el,text,size){var q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(text)));q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});var s=el.querySelector('svg');s.style.width=size+'px';s.style.height=size+'px';s.style.display='block';}</script>
+<div id="profile" role="dialog" aria-modal="true" aria-label="Honoree profile">
+  <div class="pf-top">
+    <a class="brand" href="./" onclick="closeProfile(event)"><svg><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>PRATIBHĀ SAMMĀN</small></span></a>
+    <a class="pf-close" href="./" onclick="closeProfile(event)">Visit the Sammān ›</a>
+  </div>
+  <div class="pf" id="pfBody"></div>
+</div>
+
 <script>
 /* ===================== CONFIG — EDIT THESE ===================== */
 const CONFIG = {
@@ -2976,19 +3017,59 @@ document.getElementById('nomForm').addEventListener('submit', async e=>{
 
 /* verify */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('vform').addEventListener('submit',async e=>{
+/* ---- honoree profile ---- */
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||'')?u:'';
+function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/);return m?m[1]:'';}
+async function fetchProfile(id){const rows=await rpc('honoree_profile',{cert_id:id});return rows&&rows[0];}
+function renderProfile(id,r){
+  const b=document.getElementById('pfBody');
+  if(!r){
+    b.innerHTML=`<div class="pf-badge bad">✕ No certificate found</div>
+      <h1 style="font-size:clamp(32px,5vw,46px)">This ID is not in our records</h1>
+      <p class="pf-meta" style="max-width:560px;margin:14px auto 30px">No Bhaktivedanta Pratibhā Sammān certificate has the ID <b>${esc(id)}</b>.
+      If someone showed you a certificate with this ID, it is not genuine. Please check the ID, or ask us on WhatsApp.</p>
+      <div class="pf-actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa('Namaste! Please confirm certificate ID '+id)}">Ask on WhatsApp</a></div>`;
+    return;
+  }
+  const photo=safeUrl(r.photo_url), vid=safeUrl(r.video_url), yt=ytId(vid);
+  const gal=(Array.isArray(r.gallery)?r.gallery:[]).map(safeUrl).filter(Boolean);
+  const meta=[r.profession,r.city].filter(Boolean).map(esc).join(' · ');
+  document.title=`${r.name} — ${r.honour} ${r.year} · Bhaktivedanta Pratibhā Sammān`;
+  b.innerHTML=`<div class="pf-badge">✓ Verified certificate · ${esc(r.id)}</div>
+    <div class="pf-arch"><div>${photo?`<img src="${esc(photo)}" alt="${esc(r.name)}">`:'<svg><use href="#lotus"/></svg>'}</div></div>
+    <div class="pf-honour">${esc(r.honour)}</div>
+    <h1>${esc(r.name)}</h1>
+    ${meta?`<div class="pf-meta">${meta}</div>`:''}
+    <div class="pf-year">Bhaktivedanta Pratibhā Sammān ${esc(r.year)}</div>
+    ${r.citation?`<div class="pf-card"><h2>Citation</h2><p>${esc(r.citation)}</p></div>`:''}
+    ${vid?`<div class="pf-card"><h2>Feature film</h2><div class="pf-video">${yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="Feature film" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<video src="${esc(vid)}" controls preload="metadata" playsinline></video>`}</div></div>`:''}
+    ${gal.length?`<div class="pf-card"><h2>Moments</h2><div class="pf-gallery">${gal.map(g=>`<img src="${esc(g)}" alt="" loading="lazy">`).join('')}</div></div>`:''}
+    <div class="pf-actions"><a class="btn btn-gold" href="./#nominate" onclick="closeProfile(event,'#nominate')">Nominate someone inspiring</a></div>
+    <p class="pf-foot">This page is the official record of certificate <b>${esc(r.id)}</b>. A genuine Sammān certificate's QR code always opens a page like this on our own website.</p>`;
+}
+async function openProfile(id){
+  id=String(id||'').trim().toUpperCase(); if(!id) return;
+  const el=document.getElementById('profile'); el.classList.add('open'); document.body.classList.add('pf-open'); el.scrollTop=0;
+  document.getElementById('pfBody').innerHTML='<div class="pf-loading">Opening the record…</div>';
+  if(new URLSearchParams(location.search).get('id')!==id) history.pushState({pf:id},'','?id='+encodeURIComponent(id));
+  try{ renderProfile(id, await fetchProfile(id)); }
+  catch(x){ document.getElementById('pfBody').innerHTML='<div class="pf-loading">Could not open the record right now. Please try again in a minute.</div>'; }
+}
+function closeProfile(e,hash){
+  if(e) e.preventDefault();
+  document.getElementById('profile').classList.remove('open'); document.body.classList.remove('pf-open');
+  history.pushState({},'',location.pathname+(hash||'')); document.title='Bhaktivedanta Pratibhā Sammān — Honouring Talent & Service';
+  if(hash) document.querySelector(hash).scrollIntoView();
+}
+window.addEventListener('popstate',()=>{const q=new URLSearchParams(location.search).get('id'); if(q) openProfile(q); else {document.getElementById('profile').classList.remove('open');document.body.classList.remove('pf-open');}});
+document.getElementById('vform').addEventListener('submit',e=>{
   e.preventDefault();
   const id=document.getElementById('vid').value.trim().toUpperCase(), out=document.getElementById('vresult');
   if(!id){out.textContent='Enter a certificate ID.';return;}
-  out.textContent='Checking…';
-  let r=null;
-  try{ const rows=await rpc('verify_certificate',{cert_id:id}); r=rows&&rows[0]; }
-  catch(x){ out.innerHTML=`<strong style="color:#a3241c">Could not check right now.</strong> Please try again in a minute.`; return; }
-  out.innerHTML = r ? `<strong style="color:#1f7a45">✓ Verified.</strong> ${esc(r.name)} — ${esc(r.honour)}, ${esc(r.year)}.`
-                    : `<strong style="color:#a3241c">Not found.</strong> Check the ID, or message us on WhatsApp to confirm.`;
+  out.textContent=''; openProfile(id);
 });
 const qid=new URLSearchParams(location.search).get('id');
-if(qid){document.getElementById('vid').value=qid;setTimeout(()=>{document.getElementById('vform').requestSubmit();document.getElementById('verify').scrollIntoView();},300);}
+if(qid) openProfile(qid);
 
 /* chat assistant */
 const KB=[
