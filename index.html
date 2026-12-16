@@ -286,7 +286,7 @@ section{padding:clamp(88px,11vw,148px) 0;position:relative;background:radial-gra
 .faq details[open] summary:after{transform:translateY(2px) rotate(-135deg)}
 .faq details.closing summary:after{transform:translateY(-3px) rotate(45deg)}
 .faq details p{padding:0 2px 26px;line-height:1.75;max-width:700px}
-.faq-more{text-align:center;margin-top:30px}
+.faq-more{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 @media (hover:hover){.faq summary:hover{color:var(--gold-hi)}}
 
 /* footer */
@@ -372,8 +372,8 @@ body.pf-open{overflow:hidden}
 #chat{padding:0;position:fixed;right:22px;bottom:88px;z-index:61;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100dvh - 120px));display:flex;flex-direction:column;overflow:hidden;
   background:#fbf8f2;border:1px solid rgba(154,111,34,.22);border-radius:18px;box-shadow:0 40px 90px -20px rgba(29,5,8,.45),0 2px 6px rgba(29,5,8,.08);
   opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);transform-origin:bottom right;
-  transition:opacity 320ms cubic-bezier(.16,1,.3,1),transform 420ms cubic-bezier(.16,1,.3,1),visibility 0s linear 420ms}
-#chat.open{opacity:1;visibility:visible;transform:none;transition:opacity 320ms cubic-bezier(.16,1,.3,1),transform 420ms cubic-bezier(.16,1,.3,1),visibility 0s}
+  transition:opacity 180ms cubic-bezier(.16,1,.3,1),transform 240ms cubic-bezier(.16,1,.3,1),visibility 0s linear 240ms}
+#chat.open{opacity:1;visibility:visible;transform:none;transition:opacity 180ms cubic-bezier(.16,1,.3,1),transform 240ms cubic-bezier(.16,1,.3,1),visibility 0s}
 .cx-h{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;border-bottom:1px solid rgba(154,111,34,.14);background:#fffdf9}
 .cx-h>div{flex:1;min-width:0}
 .cx-h b{display:block;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;color:var(--maroon);line-height:1.1}
@@ -394,7 +394,11 @@ body.pf-open{overflow:hidden}
 .cx-s button{border:1px solid rgba(154,111,34,.25);background:#fffdf9;color:var(--ink);border-radius:12px;padding:11px 14px;font:500 13.5px Inter,sans-serif;text-align:left;cursor:pointer;transition:border-color 200ms,background-color 200ms,transform 260ms cubic-bezier(.16,1,.3,1)}
 .cx-s button:active{transform:scale(.98);transition-duration:40ms}
 @media (hover:hover){.cx-s button:hover{border-color:var(--gold);background:#fff}}
-.cx-m{animation:cxIn 360ms cubic-bezier(.16,1,.3,1)}
+.cx-m{animation:cxIn 160ms cubic-bezier(.16,1,.3,1)}
+.cx-c{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 4px 38px;animation:cxIn 160ms cubic-bezier(.16,1,.3,1)}
+.cx-c button{border:1px solid rgba(154,111,34,.3);background:#fffdf9;color:var(--maroon);border-radius:999px;padding:6px 12px;font:500 12.5px Inter,sans-serif;cursor:pointer;transition:border-color 150ms,background-color 150ms}
+.cx-c button:hover{border-color:rgba(154,111,34,.6);background:#fff}
+.cx-c button:active{transform:scale(.97);transition-duration:40ms}
 @keyframes cxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .cx-m.me{align-self:flex-end;max-width:82%;background:#efe4d1;color:var(--ink);padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
 .cx-m.bot{display:flex;gap:10px;align-items:flex-start;max-width:100%}
@@ -438,12 +442,12 @@ body.pf-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.cx-av.think svg{animation:none}}
 
 #chat{color-scheme:light}
-/* chat button: appears once the hero has passed, so it never covers the main button */
+/* chat button: always there, from the first second (like Intercom / Zendesk launchers) */
 #chat-fab{width:56px;height:56px;border:0;background:radial-gradient(circle at 50% 36%,#7e1f29,#2a070a 70%);
   box-shadow:inset 0 0 0 1.5px #d6a84c,inset 0 0 0 3px rgba(28,4,7,.9),0 14px 34px rgba(0,0,0,.45);
-  opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;transition:opacity var(--t-base) var(--ease-out),transform var(--t-base) var(--ease-out)}
-body.past-hero #chat-fab{opacity:1;transform:none;pointer-events:auto}
-body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scale(.96);pointer-events:none}
+  transition:opacity var(--t-base) var(--ease-out),transform var(--t-base) var(--ease-out);animation:fabIn 420ms var(--ease-out) 250ms both}
+@keyframes fabIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#chat-fab{animation:none}}
 #chat-fab svg{width:34px;height:34px;transition:transform 600ms var(--ease-out)}
 @media (hover:hover){#chat-fab:hover svg{transform:rotate(45deg)}.hc:hover{transform:translateY(-4px)}}
 
@@ -527,6 +531,7 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
       <a href="#how">How it works</a>
       <a href="#verify">Verify</a>
       <a href="#faq">Questions</a>
+      <a href="#chat" data-open-chat>Ask us</a>
       <a href="#nominate" class="btn btn-sm">Nominate</a>
     </div>
     <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
@@ -542,6 +547,7 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
       <div class="ctas">
         <a href="#nominate" class="btn btn-gold" id="heroCta">Nominate someone inspiring</a>
         <a href="#honorees" class="link" id="heroHonLink">Meet our honorees</a>
+        <a href="#chat" class="link" data-open-chat>Ask a question</a>
       </div>
       <div class="trust"><span>Free to nominate</span><span>Honours from ₹499</span><span>Pay only if selected</span></div>
     </div>
@@ -831,7 +837,7 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
         <details><summary>Do you ship outside India?</summary><p>E-certificates work anywhere. For physical honours abroad, message us on WhatsApp for a shipping quote.</p></details>
       </div>
     </div>
-    <div class="faq-more"><button type="button" class="btn btn-ghost btn-sm" id="faqMoreBtn" aria-expanded="false" aria-controls="faqMore">More questions</button></div>
+    <div class="faq-more"><button type="button" class="btn btn-ghost btn-sm" id="faqMoreBtn" aria-expanded="false" aria-controls="faqMore">More questions</button><button type="button" class="btn btn-ghost btn-sm" data-open-chat>Ask our assistant</button></div>
   </div>
 </section>
 
@@ -843,7 +849,7 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
         <p>Honouring talent and service, in the spirit of Śrīla Prabhupāda.</p><p id="initLine" style="margin-top:8px"></p>
       </div>
       <div><h3>Explore</h3><a href="#awards">The honours</a><a href="#packages">Packages</a><a href="#nominate">Nominate</a><a href="#verify">Verify a certificate</a></div>
-      <div><h3>Contact</h3><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp us</a><a id="ftMail" href="#">hello@bhaktivedantaawards.com</a><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a></div>
+      <div><h3>Contact</h3><a href="#chat" data-open-chat>Chat with us</a><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp us</a><a id="ftMail" href="#">hello@bhaktivedantaawards.com</a><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a></div>
     </div>
     <div class="disclaimer">The Bhaktivedanta Awards is an independent, paid recognition programme. It is not a government award and is not affiliated with or endorsed by any government body, religious institution or publisher. Śrīla Prabhupāda's name is used respectfully to honour his example. © <span id="yr"></span> Bhaktivedanta Awards.</div>
   </div>
@@ -1226,9 +1232,9 @@ const chatEl=document.getElementById('chat'), body=document.getElementById('chat
 const cin=document.getElementById('chatIn'), csend=document.getElementById('chatSend');
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHAT_URL=`${CONFIG.SUPABASE_URL}/functions/v1/chat`;
-let aiOn=true, busyChat=false; const chatHist=JSON.parse(sessionStorage.getItem('chatHist')||'[]');
+let aiOn=null, pinged=null, busyChat=false; const chatHist=JSON.parse(sessionStorage.getItem('chatHist')||'[]');
 document.getElementById('chatHuman').href=wa("Namaste! I have a question about the Bhaktivedanta Awards.");
-const scrollDown=()=>body.scrollTo({top:body.scrollHeight,behavior:REDUCE?'auto':'smooth'});
+const scrollDown=()=>{body.scrollTop=body.scrollHeight;};
 function fmt(t){ // safe: escape, then light formatting (bullets, line breaks)
   const lines=esc(t).split('\n'); let html='',list=false;
   for(const l of lines){ const m=l.match(/^\s*(?:•|-|\*)\s+(.*)/);
@@ -1238,20 +1244,41 @@ function fmt(t){ // safe: escape, then light formatting (bullets, line breaks)
 }
 function bubble(who){const d=document.createElement('div');d.className='cx-m '+who;body.appendChild(d);return d;}
 function sayUser(t){const d=bubble('me');d.textContent=t;scrollDown();}
-async function sayBot(t,{instant=false}={}){
+function sayBot(t){            // answers appear at once, with a soft 160 ms fade (CSS cxIn)
   const d=bubble('bot'); d.innerHTML='<span class="cx-av sm"><svg><use href="#ai-spark"/></svg></span><div class="cx-t"></div>';
-  const box=d.lastChild;
-  if(instant||REDUCE){box.innerHTML=fmt(t);scrollDown();return d;}
-  const words=t.split(/(\s+)/); let out='';
-  for(let i=0;i<words.length;i+=2){ out+=words[i]+(words[i+1]||''); box.innerHTML=fmt(out)+'<span class="cx-caret"></span>';
-    if(i%6===0) body.scrollTop=body.scrollHeight; await new Promise(r=>setTimeout(r,i<40?16:9)); }
-  box.innerHTML=fmt(t); scrollDown(); return d;
+  d.lastChild.innerHTML=fmt(t); scrollDown(); return d;
 }
 function waButton(after){const a=document.createElement('a');a.className='cx-wa';a.target='_blank';a.rel='noopener';a.href=wa("Namaste! I have a question about the Bhaktivedanta Awards.");a.innerHTML='Continue on WhatsApp <span aria-hidden="true">›</span>';(after||body).appendChild(a);scrollDown();}
+function chips(after,list){ if(!list||!list.length) return; const c=document.createElement('div'); c.className='cx-c';
+  list.slice(0,3).forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{c.remove(); if(/^start a nomination$/i.test(x)){closeChat();location.hash='nominate';} else if(/^talk to a person$/i.test(x)){window.open(wa("Namaste! I have a question about the Bhaktivedanta Awards."),'_blank','noopener');} else answer(x);};c.appendChild(b);});
+  after.after(c); scrollDown(); requestAnimationFrame(scrollDown); }
 function quick(q){
-  if(/person|human|talk|call|whatsapp|agent|baat|बात/i.test(q)) return {a:"Of course. Our team is happy to help you personally on WhatsApp.",wa:true};
+  if(window.BVA_KB) return window.BVA_KB.reply(q);
+  if(/person|human|talk|call|whatsapp|agent|baat|बात/i.test(q)) return {a:"Of course. Our team is happy to help you personally on WhatsApp.",wa:true,score:9};
   const hit=KB.find(x=>x.k.test(q));
-  return hit?{a:hit.a}:{a:"That's a good question, and I'd rather not guess. Our team can answer it properly on WhatsApp, usually within minutes.",wa:true};
+  return hit?{a:hit.a,score:5}:{a:"That's a good question, and I'd rather not guess. Our team can answer it properly on WhatsApp, usually within minutes.",wa:true,score:0};
+}
+function loadKB(){ if(window._kb) return; window._kb=1; loadCities();
+  const t=document.createElement('script'); t.src='chat-kb.js'; document.head.appendChild(t); }
+function ping(){ if(pinged) return pinged;      // wakes the AI function early and learns whether AI is switched on
+  pinged=fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_KEY},body:'{"ping":true}'})
+    .then(r=>r.json()).then(d=>{aiOn=!!d.ai;}).catch(()=>{aiOn=false;}); return pinged; }
+async function streamAI(t){                     // AI reply, painted word by word as it is written
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),20000);
+  const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_KEY},body:JSON.stringify({messages:chatHist}),signal:ctl.signal});
+  if(!(r.headers.get('content-type')||'').includes('ndjson')){ clearTimeout(timer); const d=await r.json().catch(()=>({})); if(d.reason==='not_configured') aiOn=false; return d.reply?{reply:d.reply,handoff:!!d.handoff}:null; }
+  let el=null, box=null, text='', handoff=false, raf=0;
+  const paint=()=>{raf=0; if(box){box.innerHTML=fmt(text)+'<span class="cx-caret"></span>'; body.scrollTop=body.scrollHeight;}};
+  const rd=r.body.getReader(), dec=new TextDecoder(); let buf='';
+  for(;;){ const {value,done}=await rd.read(); if(done) break; buf+=dec.decode(value,{stream:true}); let i;
+    while((i=buf.indexOf('\n'))>=0){ const line=buf.slice(0,i); buf=buf.slice(i+1); if(!line) continue; let o; try{o=JSON.parse(line);}catch(_){continue;}
+      if(o.t){ if(!el){ t.remove(); el=bubble('bot'); el.innerHTML='<span class="cx-av sm"><svg><use href="#ai-spark"/></svg></span><div class="cx-t"></div>'; box=el.lastChild; } text+=o.t; if(!raf) raf=requestAnimationFrame(paint); }
+      if(o.refusal){ text=o.reply; handoff=true; }
+    } }
+  clearTimeout(timer); if(raf) cancelAnimationFrame(raf);
+  if(!text.trim()) return null;
+  if(!el) el=sayBot(text); else { box.innerHTML=fmt(text); scrollDown(); }
+  return {reply:text, handoff, el};
 }
 function remember(role,content){chatHist.push({role,content});while(chatHist.length>24)chatHist.shift();sessionStorage.setItem('chatHist',JSON.stringify(chatHist));}
 function welcome(){
@@ -1263,27 +1290,35 @@ function welcome(){
 }
 async function answer(q){
   q=q.trim(); if(!q||busyChat) return; busyChat=true; csend.disabled=true;
-  const w=body.querySelector('.cx-w'); if(w){w.classList.add('gone');setTimeout(()=>w.remove(),250);}
+  body.querySelectorAll('.cx-c').forEach(c=>c.remove());
+  const w=body.querySelector('.cx-w'); if(w) w.remove();
   sayUser(q); remember('user',q);
-  const t=document.createElement('div');t.className='cx-m bot';t.innerHTML='<span class="cx-av sm think"><svg><use href="#ai-spark"/></svg></span><div class="cx-typing"><i></i><i></i><i></i></div>';body.appendChild(t);scrollDown();
-  let reply=null, handoff=false;
-  if(aiOn){ try{
-    const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),25000);
-    const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_KEY},body:JSON.stringify({messages:chatHist}),signal:ctl.signal});
-    clearTimeout(timer); const d=await r.json().catch(()=>({}));
-    if(d.reply){reply=d.reply;handoff=!!d.handoff;} else if(d.fallback&&d.reason==='not_configured') aiOn=false;
-  }catch(_){} }
-  if(!reply){ await new Promise(r=>setTimeout(r,450)); const k=quick(q); reply=k.a; handoff=!!k.wa; }
-  t.remove(); const m=await sayBot(reply); remember('assistant',reply); if(handoff) waButton(m);
+  const k=quick(q);
+  if(aiOn===null&&pinged) await Promise.race([pinged,new Promise(r=>setTimeout(r,700))]);
+  // the built-in brain answers at once when it is sure; the AI (when switched on) takes the open-ended questions
+  const local=!aiOn || (k.score||0)>=6 || STARTERS.includes(q) || k.wa&&/person|human|whatsapp|call|baat/i.test(q);
+  let reply=k.a, handoff=!!k.wa, m=null;
+  if(!local){
+    const t=document.createElement('div');t.className='cx-m bot';t.innerHTML='<span class="cx-av sm think"><svg><use href="#ai-spark"/></svg></span><div class="cx-typing"><i></i><i></i><i></i></div>';body.appendChild(t);scrollDown();
+    let res=null; try{res=await streamAI(t);}catch(_){} t.remove();
+    if(res){reply=res.reply;handoff=res.handoff;m=res.el;}
+  }
+  if(!m) m=sayBot(reply);
+  remember('assistant',reply); if(handoff) waButton(m); if(local) chips(m,k.chips);
   busyChat=false; csend.disabled=!cin.value.trim(); if(matchMedia('(hover:hover)').matches) cin.focus();
 }
-function openChat(){chatEl.classList.add('open');chatEl.setAttribute('aria-hidden','false');fab.setAttribute('aria-expanded','true');document.body.classList.add('chat-open');
-  if(!body.childElementCount){ if(chatHist.length) chatHist.forEach(m=>{ if(m.role==='user'){const d=bubble('me');d.textContent=m.content;} else sayBot(m.content,{instant:true}); }); else welcome(); }
+function openChat(){loadKB();ping();chatEl.classList.add('open');chatEl.setAttribute('aria-hidden','false');fab.setAttribute('aria-expanded','true');document.body.classList.add('chat-open');
+  if(!body.childElementCount){ if(chatHist.length) chatHist.forEach(m=>{ if(m.role==='user'){const d=bubble('me');d.textContent=m.content;} else sayBot(m.content); }); else welcome(); }
   setTimeout(()=>{scrollDown(); if(matchMedia('(hover:hover)').matches) cin.focus();},60);}
 function closeChat(){chatEl.classList.remove('open');chatEl.setAttribute('aria-hidden','true');fab.setAttribute('aria-expanded','false');document.body.classList.remove('chat-open');fab.focus({preventScroll:true});}
 fab.onclick=()=>chatEl.classList.contains('open')?closeChat():openChat();
+['pointerenter','touchstart','focus'].forEach(e=>fab.addEventListener(e,()=>{loadKB();ping();},{once:true,passive:true}));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open-chat]'); if(!a) return; e.preventDefault();
+  const nl=document.getElementById('navlinks'); if(nl&&nl.classList.contains('open')) document.getElementById('menuBtn').click(); openChat();});
+const chatFromHash=()=>{ if(location.hash==='#chat'){ history.replaceState(null,'',location.pathname+location.search); openChat(); } };
+addEventListener('hashchange',chatFromHash); chatFromHash();
 document.getElementById('chat-x').onclick=closeChat;
-document.getElementById('chat-new').onclick=()=>{chatHist.length=0;sessionStorage.removeItem('chatHist');welcome();cin.focus();};
+document.getElementById('chat-new').onclick=()=>{chatHist.length=0;sessionStorage.removeItem('chatHist');if(window.BVA_KB)BVA_KB.reset();welcome();cin.focus();};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&chatEl.classList.contains('open'))closeChat();});
 cin.addEventListener('input',()=>{cin.style.height='auto';cin.style.height=Math.min(cin.scrollHeight,120)+'px';csend.disabled=busyChat||!cin.value.trim();});
 cin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();document.getElementById('chatForm').requestSubmit();}});
