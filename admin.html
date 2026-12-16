@@ -77,6 +77,20 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
 @media print{header,.tabs,.noprint,.demo{display:none!important}body{background:#fff}main{padding:0}.card,.kpi{break-inside:avoid;box-shadow:none}}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.split2{grid-template-columns:1fr}.inline{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.grid2{grid-template-columns:1fr}.detail dl{grid-template-columns:1fr}.hide-m{display:none}}
+.wa{display:grid;grid-template-columns:320px 1fr;gap:14px}
+.wa-list{padding:6px;max-height:70vh;overflow:auto}
+.wa-item{padding:10px 12px;border-radius:8px;cursor:pointer;border-bottom:1px solid #f0e3c9}
+.wa-item:hover,.wa-item.on{background:#fbf1dc}
+.wa-item b{display:block}.wa-item span{font-size:12.5px;color:#7a5f55;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f9d55;margin-left:6px}
+.wa-thread{display:flex;flex-direction:column;min-height:420px}
+.wa-body{flex:1;overflow:auto;max-height:56vh;padding:10px 4px;display:flex;flex-direction:column;gap:8px}
+.wa-m{max-width:78%;padding:8px 12px;border-radius:12px;font-size:14px;white-space:pre-wrap;line-height:1.45}
+.wa-m.in{background:#fff;border:1px solid #ecdcbf;align-self:flex-start}
+.wa-m.out{background:#dcf5e3;align-self:flex-end}
+.wa-m small{display:block;font-size:11px;color:#8a7466;margin-top:4px}
+.wa-form{display:flex;gap:8px;margin-top:10px}.wa-form textarea{flex:1}
+@media(max-width:720px){.wa{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -116,6 +130,7 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
       <button class="tab" data-tab="tHon">Honorees</button>
       <button class="tab" data-tab="tEdit" id="tabEdit">+ New honoree</button>
       <button class="tab" data-tab="tRep">Profit report</button>
+      <button class="tab" data-tab="tWa" id="tabWa">WhatsApp</button>
     </div>
     <div class="demo hide" id="demoBar">SAMPLE MODE: made-up data to show how the admin works. Nothing here is real, and nothing is saved.</div>
 
@@ -184,6 +199,18 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
         </div>
         <div class="msg" id="mHon"></div>
       </form>
+    </div>
+
+    <div id="tWa" class="hide">
+      <div class="toolbar"><div><h2 style="margin:0">WhatsApp inbox</h2><div class="muted small" id="waSub">Messages to the Bhaktivedanta Awards number</div></div>
+        <button class="btn btn-line btn-sm" type="button" id="waRefresh">Refresh</button></div>
+      <div class="msg" id="waMsg"></div>
+      <div class="wa">
+        <div class="card wa-list" id="waList"><p class="muted">No messages yet.</p></div>
+        <div class="card wa-thread"><div id="waHead" class="muted">Choose a conversation</div><div id="waBody" class="wa-body"></div>
+          <form id="waForm" class="wa-form"><textarea id="waText" rows="2" placeholder="Type a reply…"></textarea><button class="btn btn-gold btn-sm" type="submit">Send</button></form>
+          <div class="muted small" id="waNote"></div></div>
+      </div>
     </div>
 
     <div id="tRep" class="hide">
@@ -257,7 +284,7 @@ async function boot(){
   const {data:isAdmin,error}=await sb.rpc('is_admin');
   if(error||!isAdmin){$('deniedEmail').textContent=email;show('vDenied');return;}
   show('vApp');
-  loadNoms(); loadHonorees(); loadReportData();
+  loadNoms(); loadHonorees(); loadReportData(); waStatus();
 }
 async function signOut(){await sb.auth.signOut();location.reload();}
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')boot();if(ev==='PASSWORD_RECOVERY')setNewPassword();});
@@ -298,7 +325,7 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
 }));
 function openTab(id){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));
-  ['tNoms','tHon','tEdit','tRep'].forEach(x=>$(x).classList.toggle('hide',x!==id));
+  ['tNoms','tHon','tEdit','tRep','tWa'].forEach(x=>$(x).classList.toggle('hide',x!==id));
   if(id==='tRep') drawReport();
   window.scrollTo(0,0);
 }
@@ -372,13 +399,48 @@ async function selectAndSend(ref){
   const who=(n.title&&n.title!=='—'?n.title+' ':'')+n.name;
   const msg=`Namaste ${who} 🙏\n\nCongratulations! You have been selected for the *${n.category}* 2027 by the Bhaktivedanta Awards.\n\nYour package: ${n.package}${n.add_film?' + Feature Film':''} (₹${Number(n.amount).toLocaleString('en-IN')}).\nYour personal link: ${SITE}?pay=${encodeURIComponent(n.ref)}\nPay there by UPI. As soon as the payment is confirmed, the same link shows your certificate, ready to download, and your official honoree page goes live.\n\nWith respect,\nTeam Bhaktivedanta Awards`;
   const to=n.nominating!=='Myself'&&n.nominator_phone?n.nominator_phone:n.phone;
-  window.open(`https://wa.me/${waNum(to)}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+  let sent=false;
+  if(WA_ON&&!DEMO){ // official number: approved template, sent automatically
+    const j=await waCall({action:'send',to:waNum(to),template:'bva_selected',ref:n.ref,preview:msg,
+      params:[who,n.category,n.package+(n.add_film?' + Feature Film':''),Number(n.amount).toLocaleString('en-IN'),SITE+'?pay='+encodeURIComponent(n.ref)]});
+    sent=!!j.ok; if(!sent) alert('Automatic WhatsApp failed ('+(j.error||'error')+'). Opening WhatsApp instead.');
+  }
+  if(!sent) window.open(`https://wa.me/${waNum(to)}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   if(n.status==='new'){
     const {error}=DEMO?{}:await sb.from('nominations').update({status:'selected'}).eq('ref',ref);
     if(error) return alert('WhatsApp opened, but the status could not be saved: '+error.message);
     n.status='selected'; drawNoms();
   }
 }
+
+/* ---------- WhatsApp inbox (Meta Cloud API via the 'whatsapp' function) ---------- */
+const WA_FN=SUPABASE_URL+'/functions/v1/whatsapp'; let WA=[], WA_SEL=null, WA_ON=false, waTimer=null;
+async function waCall(body){const {data:{session}}=await sb.auth.getSession();
+  const r=await fetch(WA_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+(session?session.access_token:'')},body:JSON.stringify(body)});
+  return r.json().catch(()=>({ok:false,error:'HTTP '+r.status}));}
+async function waStatus(){ if(DEMO) return; const j=await waCall({action:'status'}); WA_ON=!!j.configured;
+  $('waSub').textContent=WA_ON?'Connected · messages to the Bhaktivedanta Awards number':'Not connected yet: add the Meta secrets in Supabase, then this inbox goes live.'; }
+async function loadWa(){ if(DEMO) return drawWa();
+  const {data,error}=await sb.from('wa_messages').select('*').order('created_at',{ascending:true}).limit(2000);
+  if(error){say('waMsg','Could not load messages: '+error.message,'err');return;} WA=data; drawWa(); }
+function drawWa(){ const by={}; WA.forEach(m=>{(by[m.phone]=by[m.phone]||[]).push(m);});
+  const convs=Object.entries(by).map(([ph,ms])=>({ph,ms,last:ms[ms.length-1],name:(ms.find(m=>m.name)||{}).name})).sort((a,b)=>new Date(b.last.created_at)-new Date(a.last.created_at));
+  $('waList').innerHTML=convs.length?convs.map(c=>`<div class="wa-item${c.ph===WA_SEL?' on':''}" data-ph="${esc(c.ph)}"><b>${esc(c.name||'+'+c.ph)}${c.last.direction==='in'?'<i class="wa-dot"></i>':''}</b><span>${esc(c.last.body||'')}</span></div>`).join(''):'<p class="muted">No messages yet.</p>';
+  if(WA_SEL){ const ms=by[WA_SEL]||[]; const nm=(ms.find(m=>m.name)||{}).name;
+    $('waHead').innerHTML=`<b>${esc(nm||'')}</b> <span class="muted">+${esc(WA_SEL)}</span>`;
+    $('waBody').innerHTML=ms.map(m=>`<div class="wa-m ${m.direction}">${esc(m.body||'')}<small>${new Date(m.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}${m.direction==='out'&&m.status?' · '+esc(m.status):''}</small></div>`).join('');
+    $('waBody').scrollTop=$('waBody').scrollHeight;
+    const lastIn=[...ms].reverse().find(m=>m.direction==='in'); const open=lastIn&&(Date.now()-new Date(lastIn.created_at))<24*3600e3;
+    $('waNote').textContent=open?'Free reply window is open (24 hours from their last message).':'The 24-hour window is closed: WhatsApp only allows approved templates until they write again.';
+    $('waText').disabled=!open; }
+}
+$('waList').addEventListener('click',e=>{const it=e.target.closest('.wa-item');if(it){WA_SEL=it.dataset.ph;drawWa();}});
+$('waRefresh').addEventListener('click',loadWa);
+$('waForm').addEventListener('submit',async e=>{e.preventDefault();const text=$('waText').value.trim();if(!text||!WA_SEL)return;
+  if(DEMO){say('waMsg','Sample mode: nothing is sent.','info');return;}
+  const j=await waCall({action:'send',to:WA_SEL,text}); if(!j.ok){say('waMsg','Not sent: '+(j.error||'unknown error'),'err');return;}
+  $('waText').value=''; hush('waMsg'); loadWa();});
+document.querySelector('[data-tab="tWa"]').addEventListener('click',()=>{loadWa();clearInterval(waTimer);waTimer=setInterval(()=>{if(!$('tWa').classList.contains('hide'))loadWa();},15000);});
 
 /* ---------- honorees ---------- */
 let HON=[];
@@ -607,6 +669,11 @@ $('bCsv').addEventListener('click',()=>{
 
 /* ---------- sample mode (?demo) ---------- */
 function startDemo(){
+  const ago=h=>new Date(Date.now()-h*3600e3).toISOString();
+  WA=[{phone:'919876500011',name:'Sarojini Das',direction:'in',body:'Namaste, I saw your post. Can I nominate my school headmaster?',created_at:ago(5)},
+      {phone:'919876500011',direction:'out',body:'Namaste 🙏 Yes, of course. Nominating is free: https://risabh1234.github.io/pratibha-samman/#nominate',status:'read',created_at:ago(4.8)},
+      {phone:'919876500011',name:'Sarojini Das',direction:'in',body:'Done! Thank you 🙏',created_at:ago(4.5)},
+      {phone:'919437700022',name:'Bikash Nayak',direction:'out',body:'Congratulations! You have been selected for the Bhaktivedanta Sevā Ratna Puraskār…',kind:'template:bva_selected',status:'delivered',created_at:ago(30)}];
   $('demoBar').classList.remove('hide'); $('who').innerHTML='<span>Sample mode</span>'; show('vApp');
   const now=new Date(), y=now.getFullYear(), m=now.getMonth();
   const d=(dd,mo=m)=>new Date(y,mo,dd,11,30).toISOString();

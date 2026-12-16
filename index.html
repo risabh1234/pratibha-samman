@@ -960,6 +960,7 @@ document.getElementById('nomForm').addEventListener('submit', async e=>{
   document.getElementById('doneRef').textContent=ref;
   document.getElementById('donePkg').textContent=`${data.package} (₹${Number(amt).toLocaleString('en-IN')})`;
   document.getElementById('doneWa').href=wa(`Namaste! Nomination ref ${ref}\nHonoree: ${data.title} ${data.name}\nHonour: ${data.category}\nPackage: ${data.package}\nCity: ${data.city}\n\nSharing the honoree's photo here.`);
+  if(!DEMO&&!/-W$/.test(ref)) fetch(`${CONFIG.SUPABASE_URL}/functions/v1/whatsapp`,{method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_KEY},body:JSON.stringify({action:'notify_received',ref})}).catch(()=>{});   // official WhatsApp confirmation, once connected
   f.style.display='none'; document.getElementById('done').style.display='block';
   document.getElementById('done').closest('.form-card').scrollIntoView({behavior:'smooth',block:'start'});
 });
