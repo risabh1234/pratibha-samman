@@ -617,8 +617,8 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
       </article>
       <article class="pk">
         <h3>Sammān Samāroh</h3><div class="price">₹4,999</div>
-        <p class="sub">Honoured on stage at our Samāroh in <span class="samCity">Bhubaneswar</span>, with a 2-minute address.</p>
-        <details><summary>What's included</summary><ul><li>Everything in Trophy</li><li>Felicitation on stage in <span class="samCity">Bhubaneswar</span></li><li>Event photographs</li><li>Date fixed with you on WhatsApp</li></ul></details>
+        <p class="sub">Honoured on stage in the city of your choice, with a 2-minute address.</p>
+        <details><summary>What's included</summary><ul><li>Honoured on stage in the city of your choice</li><li>Felicitation at an event programme, before the gathering</li><li>A 2-minute address to the audience</li><li>Lotus Arch trophy, medal and hardbound certificate</li><li>A copy of the Bhagavad-gītā</li><li>Event photographs for your socials</li><li>Date fixed with you on WhatsApp</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="Sammān Samāroh">Choose<span class="sr"> Sammān Samāroh</span></a>
       </article>
     </div>
@@ -718,7 +718,7 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
             </div>
           </div>
           <div class="row one" id="samRow" hidden>
-            <div><label for="samarohCity">Samāroh city</label><select id="samarohCity" name="samarohCity"></select>
+            <div><label for="samarohCity">City for your Samāroh</label><input id="samarohCity" name="samarohCity" list="samCities" placeholder="Any city, e.g. Bhubaneswar, Delhi, Kolkata"><datalist id="samCities"></datalist>
             <div class="form-note">We confirm the date with you on WhatsApp.</div></div>
           </div>
           <div class="row one" id="addrRow">
@@ -802,7 +802,7 @@ body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scal
       <details><summary>Can I nominate someone else?</summary><p>Absolutely. That's our favourite kind of nomination. Choose “Someone else” in the first step and tell us their story.</p></details>
       <details><summary>How do people know a certificate is genuine?</summary><p>Each certificate has a unique ID and QR code. Anyone can scan it or enter the ID in the Verify section to open the honoree's official page.</p></details>
       <div id="faqMore" hidden>
-        <details><summary>Where is the Sammān Samāroh held?</summary><p>The 2027 Samāroh is held in <span class="samCity">Bhubaneswar</span>, at a Sunday community programme. New cities are announced on our Instagram. Choose the city in the form, and we fix the date with you on WhatsApp.</p></details>
+        <details><summary>Where is the Sammān Samāroh held?</summary><p>In the city of your choice. Type your city in the form; we arrange the felicitation at an event programme there and fix the date with you on WhatsApp.</p></details>
         <details><summary>Is every nomination accepted?</summary><p>No. Honorees are selected on merit. Since you pay only after selection, nobody pays for a nomination that isn't accepted.</p></details>
         <details><summary>Where will my name appear?</summary><p>Every honoree gets an official profile page on this website, which their certificate's QR code opens, and appears on our Honorees page.</p></details>
         <details><summary>Is this a government award?</summary><p>No. The Bhaktivedanta Awards is an independent initiative and does not claim recognition or endorsement from any government body.</p></details>
@@ -867,7 +867,7 @@ const CONFIG = {
   EMAIL: "",                         // ← contact email (empty = Email link hidden)
   INSTAGRAM: "https://www.instagram.com/pratibha.samman/",
   INITIATIVE_LINE: "",
-  SAMAROH_CITIES: ["Bhubaneswar"],   // ← cities where the Sammān Samāroh is held; shown on the site and in the form               // ← e.g. "An initiative of <your centre's registered name>, Bhubaneswar",
+  SAMAROH_CITIES: ["Bhubaneswar","Cuttack","Puri","Kolkata","Delhi","Mumbai","Bengaluru","Hyderabad","Pune","Chennai"],   // ← suggestions only: honorees can type any city               // ← e.g. "An initiative of <your centre's registered name>, Bhubaneswar",
   /* Database (Supabase). The publishable key is safe to be public: the database only allows
      submit_nomination() and verify_certificate(); the tables themselves are locked. */
   SUPABASE_URL: "https://nygsftbcfhwblcfuucdx.supabase.co",
@@ -903,7 +903,7 @@ AWARDS.forEach(([ab,n,d],i)=>{
 document.getElementById('yr').textContent = new Date().getFullYear();
 const SAM=CONFIG.SAMAROH_CITIES&&CONFIG.SAMAROH_CITIES.length?CONFIG.SAMAROH_CITIES:['Bhubaneswar'];
 document.querySelectorAll('.samCity').forEach(e=>e.textContent=SAM.length>1?SAM.slice(0,-1).join(', ')+' or '+SAM[SAM.length-1]:SAM[0]);
-document.getElementById('samarohCity').innerHTML=SAM.map(c=>`<option>${c}</option>`).join('')+'<option>Another city (we will discuss on WhatsApp)</option>';
+document.getElementById('samCities').innerHTML=SAM.map(c=>`<option value="${c}">`).join('');
 document.getElementById('initLine').textContent = CONFIG.INITIATIVE_LINE;
 const wa = (t)=>`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t)}`;
 document.getElementById('ftWa').href = wa("Namaste! I'd like to know more about the Bhaktivedanta Awards.");
@@ -1163,7 +1163,7 @@ if(QS.get('pay')) openPay(QS.get('pay'));
 
 /* chat assistant: AI first (Supabase function "chat"), polished quick answers when the AI is off */
 const KB=[
-  {k:/sam[aā]roh|stage|event|ceremony|felicit|function|मंच|समारोह/i, a:"The Sammān Samāroh (₹4,999) is our most personal honour. You are honoured on stage at a Sunday community programme in Bhubaneswar and invited to speak for two minutes about your work. It includes the trophy, certificate, a Bhagavad-gītā and event photos, and we fix the date with you on WhatsApp."},
+  {k:/sam[aā]roh|stage|event|ceremony|felicit|function|मंच|समारोह/i, a:"The Sammān Samāroh (₹4,999) is our most personal honour, held in the city of your choice. You are felicitated on stage at an event programme and give a 2-minute address to the gathering. It includes the Lotus Arch trophy, medal, hardbound certificate, a Bhagavad-gītā and event photographs. We fix the date with you on WhatsApp."},
   {k:/film|video|reel|movie|फिल्म|वीडियो/i, a:"The Feature Film (₹1,999) is a 2 to 3 minute film on your life and work, scripted by our team from your story and ready in 5 to 7 days. It is yours to share anywhere. You can also add a film to any other package for ₹1,499."},
   {k:/price|cost|fee|charge|kitna|kitne|rate|package|plan|paisa|पैसे|कितना|शुल्क/i, a:"Nominating is free. If you are selected, you choose how your honour arrives:\n• E-Certificate, ₹499: verifiable e-certificate and e-letter\n• Hardbound, ₹1,499: hardbound certificate and award letter, couriered\n• Feature Film, ₹1,999: a short film on your work\n• Trophy, ₹2,999: lotus trophy, medal and a Bhagavad-gītā at home\n• Sammān Samāroh, ₹4,999: honoured on stage in your city\nWould you like help choosing?"},
   {k:/paid|free|genuine|real|fake|scam|fraud|legit|trust|government|govt|niti|sarkari|recogni|सरकार|असली/i, a:"A fair question. Nominating is completely free. Every story is read by a real person, and only if you are selected do you pay for the package you chose. The Bhaktivedanta Awards are an independent recognition, not a government award, and every certificate carries a QR code that anyone can verify on this website."},
