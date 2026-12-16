@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhaktivedanta Pratibhā Sammān — Honouring Talent &amp; Service</title>
-<meta name="description" content="The Bhaktivedanta Pratibhā Sammān honours teachers, sevaks, artists, healers and builders whose work serves others — in the spirit of Śrīla Prabhupāda.">
+<title>Bhaktivedanta Awards — Honouring Talent &amp; Service</title>
+<meta name="description" content="The Bhaktivedanta Awards honours teachers, sevaks, artists, healers and builders whose work serves others — in the spirit of Śrīla Prabhupāda.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -88,7 +88,36 @@ section{padding:88px 0}
 .story p{color:#4b3530;margin-bottom:14px;font-size:17px}
 
 /* awards */
-.grid-awards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-awards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+/* honoree strip */
+.honorees{background:linear-gradient(180deg,#2a070a 0%,var(--maroon) 100%);color:var(--ivory);padding:64px 0 70px;overflow:hidden}
+.honorees .sec-head{margin-bottom:34px}.honorees .sec-head h2{color:var(--ivory)}.honorees .sec-head .eyebrow{color:var(--gold-2)}.honorees .sec-head p{color:#e3cfae}
+.marquee{position:relative;overflow:hidden;padding:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee+.marquee{margin-top:18px}
+.track{display:flex;gap:22px;width:max-content;animation:mq var(--dur,45s) linear infinite}
+.marquee.rev .track{animation-direction:reverse}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 11px))}}
+.hc{display:block;width:210px;flex:none;text-decoration:none;color:inherit;text-align:center;cursor:pointer;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.hc:hover{transform:translateY(-4px)}
+.hc-ph{aspect-ratio:3/4;border-radius:999px 999px 14px 14px;padding:4px;background:linear-gradient(160deg,var(--gold-2),var(--gold-3));box-shadow:0 12px 28px rgba(0,0,0,.35);margin-bottom:12px}
+.hc-ph>div{width:100%;height:100%;border-radius:999px 999px 11px 11px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#8d2a33,#3a0a0f);display:flex;align-items:center;justify-content:center}
+.hc-ph img{width:100%;height:100%;object-fit:cover}
+.hc-ph .ini{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:600;color:var(--gold-2)}
+.hc b{display:block;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.15;color:var(--ivory)}
+.hc span{display:block;font-family:Cinzel,serif;font-size:10.5px;letter-spacing:.12em;color:var(--gold-2);margin:6px 0 3px;text-transform:uppercase;line-height:1.4}
+.hc small{color:#cdb795;font-size:12.5px}
+.hon-more{text-align:center;margin-top:34px}
+.demo-bar{background:#f6c343;color:#3a2400;text-align:center;font:600 13px Inter,sans-serif;padding:8px 12px;position:relative;z-index:90}
+/* all honorees page */
+.ah-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 34px;max-width:760px}
+.ah-tools input,.ah-tools select{background:rgba(255,255,255,.08);border:1px solid rgba(232,200,119,.45);color:var(--ivory);border-radius:999px;padding:11px 18px;font:15px Inter,sans-serif;min-width:0}
+.ah-tools input{flex:1 1 260px}.ah-tools option{color:#1d0a0c}
+.ah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 18px;text-align:center}
+@media (max-width:600px){.ah-grid{grid-template-columns:1fr 1fr;gap:22px 14px}.ah-grid .hc-ph .ini{font-size:42px}.ah-grid .hc b{font-size:18px}.hc{width:170px}.hc-ph .ini{font-size:50px}.honorees .sec-head{margin-bottom:24px}}
+.ah-grid .hc{width:auto}
+.ah-count{color:#cdb795;font-size:14px;margin:-20px 0 26px}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.track{animation:none!important}}
 .award{background:#fff;border:1px solid #ecdcbf;border-radius:var(--radius);padding:22px 20px;transition:transform .2s, box-shadow .2s;position:relative;overflow:hidden}
 .award:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(74,15,20,.10)}
 .award .ic{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,var(--gold-2),var(--gold));display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--maroon);font-family:Cinzel,serif;font-weight:700;font-size:15px}
@@ -148,7 +177,12 @@ textarea{min-height:120px;resize:vertical}
 .seg b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px}
 .form-note{font-size:13px;color:var(--muted);margin-top:6px}
 .err{color:#a3241c;font-size:14px;margin-top:10px;display:none}
-.pay{display:none;text-align:center}
+.pay,.done{display:none;text-align:center}
+.done h3{font-family:"Cormorant Garamond",serif;font-size:36px;color:var(--maroon)}
+.done .ref{font-family:Cinzel,serif;letter-spacing:.12em;background:#fbf1dc;border:1px dashed var(--gold);display:inline-block;padding:8px 16px;border-radius:8px;margin:10px 0 18px}
+.done ol{text-align:left;max-width:460px;margin:8px auto 20px;padding-left:22px;color:#4b3530}
+.done ol li{margin:8px 0}
+.free{display:inline-block;background:#e9f6ee;color:#1f7a45;border:1px solid #9fd6b4;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin:4px 0 14px}
 .pay h3{font-family:"Cormorant Garamond",serif;font-size:36px;color:var(--maroon)}
 .pay .ref{font-family:Cinzel,serif;letter-spacing:.12em;background:#fbf1dc;border:1px dashed var(--gold);display:inline-block;padding:8px 16px;border-radius:8px;margin:10px 0 18px}
 .pay .amt{font-family:"Cormorant Garamond",serif;font-size:48px;font-weight:700;color:var(--maroon)}
@@ -231,7 +265,7 @@ footer a:hover{color:var(--gold-2)}
   .portrait figcaption{font-size:15px;margin-top:10px}
 }
 
-/* ===== honoree profile (opened by certificate QR: ?id=BPS-27-0001) ===== */
+/* ===== honoree profile (opened by certificate QR: ?id=BVA-27-0001) ===== */
 #profile{position:fixed;inset:0;z-index:80;overflow-y:auto;display:none;
   background:radial-gradient(1200px 700px at 50% -10%,#7a1d26 0%,var(--maroon) 45%,#240609 100%);color:var(--ivory)}
 #profile.open{display:block}
@@ -308,9 +342,9 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
 
 <nav>
   <div class="wrap">
-    <a href="#top" class="brand" aria-label="Bhaktivedanta Pratibhā Sammān home">
+    <a href="#top" class="brand" aria-label="Bhaktivedanta Awards home">
       <svg><use href="#lotus"/></svg>
-      <span><b>BHAKTIVEDANTA</b><small>PRATIBHĀ SAMMĀN</small></span>
+      <span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span>
     </a>
     <div class="navlinks" id="navlinks">
       <a href="#awards">Awards</a>
@@ -329,12 +363,13 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
     <div>
       <div class="eyebrow">NOMINATIONS OPEN · 2027 HONOURS</div>
       <h1>For a life given<br>in <em class="gold-text">service.</em></h1>
-      <p class="lead">The Bhaktivedanta Pratibhā Sammān honours the teachers, sevaks, artists, healers and builders whose work quietly lifts others — in the spirit of Śrīla Prabhupāda, who crossed the ocean at sixty-nine with nothing but faith and a trunk of books.</p>
+      <p class="lead">The Bhaktivedanta Awards honours the teachers, sevaks, artists, healers and builders whose work quietly lifts others — in the spirit of Śrīla Prabhupāda, who crossed the ocean at sixty-nine with nothing but faith and a trunk of books.</p>
       <div class="ctas">
         <a href="#nominate" class="btn btn-gold">Nominate yourself or someone inspiring</a>
-        <a href="#packages" class="btn btn-ghost">See honours &amp; packages</a>
+        <a href="#honorees" class="btn btn-ghost" id="heroHonLink">Meet our honorees</a>
       </div>
       <div class="trust">
+        <span><i></i>Free to nominate · pay only if selected</span>
         <span><i></i>Every nomination personally reviewed</span>
         <span><i></i>QR-verifiable certificates</span>
         <span><i></i>Delivered across India</span>
@@ -351,9 +386,23 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
   </div>
 </header>
 
+<section class="honorees" id="honorees" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="divider">✦</div>
+      <div class="eyebrow caps">Our Honorees</div>
+      <h2>Honoured by the Bhaktivedanta Awards</h2>
+      <p>Every person here was nominated, reviewed and selected. Tap a portrait to read their story.</p>
+    </div>
+  </div>
+  <div class="marquee" id="mq1" aria-label="Featured honorees"><div class="track" id="track1"></div></div>
+  <div class="marquee rev" id="mq2" aria-label="More honorees" hidden><div class="track" id="track2"></div></div>
+  <div class="hon-more"><a href="?honorees" class="btn btn-ghost" id="allHonBtn">View all honorees →</a></div>
+</section>
+
 <section class="story">
   <div class="wrap">
-    <blockquote>Śrīla Prabhupāda gave the world his talent in full — and asked nothing for himself. This sammān honours people who live the same way.</blockquote>
+    <blockquote>Śrīla Prabhupāda gave the world his talent in full — and asked nothing for himself. The Bhaktivedanta Awards honour people who live the same way.</blockquote>
     <div>
       <p>Most awards celebrate fame. These honour <strong>sevā</strong> — the teacher who stays late, the volunteer who feeds a whole street, the artist keeping a tradition alive, the founder who builds with integrity.</p>
       <p>Every honoree is reviewed by our team, receives a certificate with a unique, scannable verification ID, and has their story shared with our community — so the recognition carries real meaning.</p>
@@ -367,8 +416,8 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
     <div class="sec-head">
       <div class="divider">✦</div>
       <div class="eyebrow caps">The Honours</div>
-      <h2>Twelve honours, one ideal</h2>
-      <p>Choose the honour closest to the work you — or your nominee — have given your life to.</p>
+      <h2>Six honours, one ideal</h2>
+      <p>Choose the honour closest to the work you — or your nominee — have given your life to. Our team confirms the final honour on selection.</p>
     </div>
     <div class="grid-awards" id="awardGrid"></div>
   </div>
@@ -380,7 +429,7 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
       <div class="divider">✦</div>
       <div class="eyebrow caps">Honour Packages</div>
       <h2>Choose how your honour arrives</h2>
-      <p>A transparent, one-time recognition fee that covers your certificate, keepsakes, Gītā and shipping. No hidden charges.</p>
+      <p>Nominating is free. If you are selected, you pay a one-time recognition fee for the package you chose. It covers the certificate, keepsakes, Gītā and shipping, with no hidden charges.</p>
     </div>
     <div class="grid-pk">
       <div class="pk">
@@ -391,7 +440,7 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
           <li>Personalised e-certificate (PDF, print-ready)</li>
           <li>Unique verification ID + QR code</li>
           <li>E-letter of recognition</li>
-          <li>Name on the Sammān Honour Roll</li>
+          <li>Name and story on our Honorees page</li>
         </ul>
         <a href="#nominate" class="btn btn-ghost" data-pick="E-Certificate">Choose E-Certificate</a>
       </div>
@@ -425,8 +474,8 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
         <div class="price">₹2,999</div>
         <div class="sub">Everything in Hardbound, plus</div>
         <ul>
-          <li>Lotus-arch Sammān trophy with name plate</li>
-          <li>Sammān medal with ribbon</li>
+          <li>Lotus-arch Bhaktivedanta Awards trophy with name plate</li>
+          <li>Award medal with ribbon</li>
           <li><strong>Bhagavad-gītā</strong> with your trophy</li>
           <li>Home delivery across India</li>
         </ul>
@@ -446,7 +495,7 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
       </div>
     </div>
     <p class="fine" style="margin-top:26px;font-size:15px;color:#e8c877">Add a Feature Film to any package for ₹1,499 more.</p>
-    <p class="fine">This is a paid recognition programme. The fee covers production and delivery of your honour. Physical items ship in 7–12 working days across India.</p>
+    <p class="fine">This is a paid recognition programme, and you pay only after you are selected. The fee covers production and delivery of your honour. Physical items ship in 7–12 working days across India.</p>
   </div>
 </section>
 
@@ -458,10 +507,10 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
       <h2>Four steps to your honour</h2>
     </div>
     <div class="steps">
-      <div class="step"><h3>Nominate</h3><p>Fill the short form below — for yourself or someone whose sevā inspires you. Share their story in a few lines.</p></div>
-      <div class="step"><h3>Pay the fee</h3><p>Pay securely by UPI and send the screenshot with a photo on WhatsApp. You get a reference ID instantly.</p></div>
-      <div class="step"><h3>We review</h3><p>Our team reads every story within 24 hours. If something doesn't fit, we refund the fee in full.</p></div>
-      <div class="step"><h3>Receive</h3><p>E-certificate within 48 hours; physical honours by courier in 7–12 working days, with tracking.</p></div>
+      <div class="step"><h3>Nominate, free</h3><p>Fill the short form below for yourself or someone whose work inspires you. Nothing to pay. You get a reference ID instantly.</p></div>
+      <div class="step"><h3>We review</h3><p>A real person reads every story within 24 hours and selects the honorees on merit.</p></div>
+      <div class="step"><h3>If selected, pay</h3><p>We congratulate you on WhatsApp with a secure payment link for the package you chose. Pay by any UPI app.</p></div>
+      <div class="step"><h3>Receive &amp; be featured</h3><p>E-certificate within 48 hours of payment; physical honours couriered in 7–12 working days. Your profile goes on our Honorees page.</p></div>
     </div>
   </div>
 </section>
@@ -470,7 +519,7 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
   <div class="wrap">
     <div class="sec-head">
       <div class="divider">✦</div>
-      <div class="eyebrow caps">Why this Sammān</div>
+      <div class="eyebrow caps">Why these awards</div>
       <h2>Recognition you can stand behind</h2>
     </div>
     <div class="grid-why">
@@ -484,7 +533,7 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
       </div>
       <div class="w">
         <svg viewBox="0 0 48 48" fill="none" stroke="#9a6f22" stroke-width="2.4"><circle cx="24" cy="18" r="8"/><path d="M10 42c2-8 8-12 14-12s12 4 14 12"/></svg>
-        <h3>Every story is read</h3><p>A real person reviews each nomination. Stories that don't reflect service are declined and refunded.</p>
+        <h3>Selected on merit</h3><p>A real person reviews each nomination. You pay only after you are selected, never before.</p>
       </div>
       <div class="w">
         <svg viewBox="0 0 48 48" fill="none" stroke="#9a6f22" stroke-width="2.4"><path d="M24 6l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/></svg>
@@ -500,7 +549,7 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
       <div class="divider">✦</div>
       <div class="eyebrow caps">Nomination Form</div>
       <h2>Nominate someone inspiring</h2>
-      <p>Takes about three minutes. You'll get a reference ID and payment details right after.</p>
+      <p>Takes about three minutes. <strong>Nominating is free:</strong> you pay only if our team selects the nomination.</p>
     </div>
     <div class="form-card">
       <form id="nomForm" novalidate>
@@ -551,16 +600,32 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
         <div class="row one">
           <div><label for="links">Instagram / website / news link (optional)</label><input id="links" name="links" placeholder="https://"></div>
         </div>
-        <label class="check"><input type="checkbox" id="c1" required> I understand this is a paid recognition programme. The fee covers the certificate, keepsakes and delivery, and is refunded in full if the nomination is declined.</label>
+        <label class="check"><input type="checkbox" id="c1" required> I understand nominating is free, and that if selected, this is a paid recognition: I pay the fee for my chosen package only after selection.</label>
         <label class="check"><input type="checkbox" id="c2" required> I confirm the details are true and the honoree consents to their name, photo and story being featured.</label>
         <div class="err" id="err"></div>
-        <button class="btn btn-gold" type="submit" style="width:100%;margin-top:18px">Submit nomination &amp; continue to payment</button>
+        <button class="btn btn-gold" type="submit" style="width:100%;margin-top:18px">Submit nomination (free)</button>
       </form>
 
-      <div class="pay" id="pay">
+      <div class="done" id="done">
         <svg width="70" height="70" style="margin:0 auto"><use href="#lotus"/></svg>
         <h3>Nomination received</h3>
         <p>Your reference ID</p>
+        <div class="ref" id="doneRef">—</div><br>
+        <div class="free">Nothing to pay now</div>
+        <ol>
+          <li>Our team reads the story within 24 hours.</li>
+          <li>If selected, we congratulate you on WhatsApp with the honour and a payment link for <b id="donePkg">your package</b>.</li>
+          <li>After payment, the honour is prepared, delivered, and featured on our Honorees page.</li>
+        </ol>
+        <div class="btns" style="display:flex;justify-content:center"><a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener">Send the honoree's photo on WhatsApp</a></div>
+        <p class="form-note" style="margin-top:14px">Optional, but a clear photo helps us review faster.</p>
+      </div>
+
+      <div class="pay" id="pay">
+        <svg width="70" height="70" style="margin:0 auto"><use href="#lotus"/></svg>
+        <h3 id="payH">Congratulations</h3>
+        <p id="payWho" style="max-width:520px;margin:0 auto 6px;color:#4b3530"></p>
+        <p>Reference ID</p>
         <div class="ref" id="refId">—</div>
         <p>Amount to pay</p>
         <div class="amt" id="payAmt">₹—</div>
@@ -582,9 +647,9 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
       <div class="divider">✦</div>
       <div class="eyebrow caps">Verify a certificate</div>
       <h2>Scan the QR, or enter the ID</h2>
-      <p>Every Sammān certificate carries an ID like <strong>BPS-27-0001</strong>.</p>
+      <p>Every Bhaktivedanta Awards certificate carries an ID like <strong>BVA-27-0001</strong>.</p>
     </div>
-    <form class="vbox" id="vform"><input id="vid" placeholder="BPS-27-0001" aria-label="Certificate ID"><button class="btn btn-maroon" type="submit">Verify</button></form>
+    <form class="vbox" id="vform"><input id="vid" placeholder="BVA-27-0001" aria-label="Certificate ID"><button class="btn btn-maroon" type="submit">Verify</button></form>
     <div id="vresult"></div>
   </div>
 </section>
@@ -597,9 +662,11 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
       <h2>Frequently asked</h2>
     </div>
     <div class="faq">
-      <details><summary>Is this a paid award?</summary><p>Yes. The Bhaktivedanta Pratibhā Sammān is a paid recognition programme. The fee covers your certificate, trophy, film or felicitation and delivery. We say this upfront because honesty is the point.</p></details>
-      <details><summary>Is every nomination accepted?</summary><p>No. Every story is reviewed by a person within 24 hours. If a nomination doesn't reflect genuine service, we decline it and refund the fee in full.</p></details>
-      <details><summary>Is this a government award?</summary><p>No. The Sammān is an independent initiative and does not claim recognition or endorsement from any government body.</p></details>
+      <details><summary>Is this a paid award?</summary><p>Yes, but only if you are selected. Nominating is free. Once our team selects a nomination, the honoree pays the fee for the package they chose. It covers the certificate, trophy, film or felicitation, and delivery. We say this upfront because honesty is the point.</p></details>
+      <details><summary>Is every nomination accepted?</summary><p>No. Every story is reviewed by a person within 24 hours, and honorees are selected on merit. Since you pay only after selection, nobody pays for a nomination that isn't accepted.</p></details>
+      <details><summary>When and how do I pay?</summary><p>Only after you are selected. We message you on WhatsApp with a secure payment link showing the exact amount and a UPI QR code. Pay with any UPI app and send the screenshot.</p></details>
+      <details><summary>Where will my name appear?</summary><p>Every honoree gets an official profile page on this website, which their certificate's QR code opens, and appears on our Honorees page.</p></details>
+      <details><summary>Is this a government award?</summary><p>No. The Bhaktivedanta Awards is an independent initiative and does not claim recognition or endorsement from any government body.</p></details>
       <details><summary>Can I nominate someone else?</summary><p>Absolutely — that's our favourite kind of nomination. Choose “Someone else” on the form and tell us their story.</p></details>
       <details><summary>When will I receive my honour?</summary><p>The e-certificate arrives within 48 hours of review. Hardbound and Trophy honours ship by courier in 7–12 working days, with a tracking number on WhatsApp.</p></details>
       <details><summary>How do people know my certificate is genuine?</summary><p>Each certificate has a unique ID and QR code. Anyone can scan it or enter the ID in the Verify section to confirm it.</p></details>
@@ -612,20 +679,20 @@ nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a href="#top" class="brand" style="margin-bottom:14px"><svg><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>PRATIBHĀ SAMMĀN</small></span></a>
+        <a href="#top" class="brand" style="margin-bottom:14px"><svg><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span></a>
         <p>Honouring talent and service, in the spirit of Śrīla Prabhupāda.</p><p id="initLine" style="margin-top:8px;color:#a8916d"></p>
       </div>
       <div><h3>Explore</h3><a href="#awards">The Honours</a><a href="#packages">Packages</a><a href="#nominate">Nominate</a><a href="#verify">Verify a certificate</a></div>
       <div><h3>Contact</h3><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp us</a><a id="ftMail" href="#">Email</a><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-    <div class="disclaimer">The Bhaktivedanta Pratibhā Sammān is an independent, paid recognition programme. It is not a government award and is not affiliated with or endorsed by any government body, religious institution or publisher. Śrīla Prabhupāda's name is used respectfully to honour his example. © <span id="yr"></span> Bhaktivedanta Pratibhā Sammān.</div>
+    <div class="disclaimer">The Bhaktivedanta Awards is an independent, paid recognition programme. It is not a government award and is not affiliated with or endorsed by any government body, religious institution or publisher. Śrīla Prabhupāda's name is used respectfully to honour his example. © <span id="yr"></span> Bhaktivedanta Awards.</div>
   </div>
 </footer>
 
 <!-- Chat assistant -->
 <button id="chat-fab" aria-label="Chat with us"><svg viewBox="0 0 24 24" fill="#4a0f14"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></button>
-<div id="chat" role="dialog" aria-label="Sammān assistant">
-  <div class="chat-h"><svg><use href="#lotus"/></svg><div><b>SAMMĀN ASSISTANT</b><small>Usually replies instantly</small></div><button id="chat-x" aria-label="Close">×</button></div>
+<div id="chat" role="dialog" aria-label="Bhaktivedanta Awards assistant">
+  <div class="chat-h"><svg><use href="#lotus"/></svg><div><b>AWARDS ASSISTANT</b><small>Usually replies instantly</small></div><button id="chat-x" aria-label="Close">×</button></div>
   <div class="chat-b" id="chatBody"></div>
   <div class="chips" id="chips"></div>
   <form class="chat-i" id="chatForm"><input id="chatIn" placeholder="Type your question…" autocomplete="off"><button>Send</button></form>
@@ -637,8 +704,8 @@ function makeQR(el,text,size){loadQR().then(()=>drawQR(el,text,size));}
 function drawQR(el,text,size){var q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(text)));q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});var s=el.querySelector('svg');s.style.width=size+'px';s.style.height=size+'px';s.style.display='block';}</script>
 <div id="profile" role="dialog" aria-modal="true" aria-label="Honoree profile">
   <div class="pf-top">
-    <a class="brand" href="./" onclick="closeProfile(event)"><svg><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>PRATIBHĀ SAMMĀN</small></span></a>
-    <a class="pf-close" href="./" onclick="closeProfile(event)">Visit the Sammān ›</a>
+    <a class="brand" href="./" onclick="closeProfile(event)"><svg><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span></a>
+    <a class="pf-close" href="./" onclick="closeProfile(event)">Visit the website ›</a>
   </div>
   <div class="pf" id="pfBody"></div>
 </div>
@@ -647,7 +714,7 @@ function drawQR(el,text,size){var q=qrcode(0,'M');q.addData(unescape(encodeURICo
 /* ===================== CONFIG — EDIT THESE ===================== */
 const CONFIG = {
   UPI_ID: "",                        // ← your UPI ID (empty = payment details are sent on WhatsApp)
-  PAYEE_NAME: "Pratibha Samman",
+  PAYEE_NAME: "Bhaktivedanta Awards",
   WHATSAPP: "916370507337",          // ← WhatsApp number, country code, no +
   EMAIL: "",                         // ← contact email (empty = Email link hidden)
   INSTAGRAM: "https://www.instagram.com/pratibha.samman/",
@@ -668,30 +735,25 @@ async function rpc(fn, args){
   return j;
 }
 /* ================================================================ */
+const DEMO=new URLSearchParams(location.search).has('demo');
 
 const AWARDS = [
-  ["SR","Sevā Ratna","Social workers, volunteers and NGO leaders serving communities."],
-  ["AR","Annadāna Ratna","Those who feed the hungry — kitchens, food drives, relief work."],
-  ["VG","Vidyā Gaurava","Teachers, tutors and educators who shape young minds."],
-  ["KB","Kalā Bhūṣaṇa","Artists, musicians, dancers and kīrtana singers keeping culture alive."],
-  ["YA","Yuva Pratibhā","Young achievers under 30 leading with courage and values."],
-  ["DU","Dharma Udyamī","Entrepreneurs who build with integrity and give back."],
-  ["PR","Prakṛti Rakṣaka","Environment, natural farming, gau-sevā and animal welfare."],
-  ["ĀS","Ārogya Sevā","Doctors, nurses and health workers serving beyond duty."],
-  ["NŚ","Nārī Śakti","Women leading change in families, work and society."],
-  ["JD","Jñāna Dīpa","Writers, authors, journalists and creators who spread wisdom."],
-  ["BP","Bhakti Pracāraka","Spiritual and value educators inspiring better lives."],
-  ["JG","Jīvana Gaurava","Lifetime honour for decades of selfless contribution."]
+  ["SR","Bhaktivedanta Sevā Ratna Puraskār","Social workers, volunteers and NGO leaders who feed, heal and serve communities."],
+  ["VG","Bhaktivedanta Vidyā Gaurav Sammān","Teachers, professors, scholars and writers who spread knowledge and values."],
+  ["YP","Bhaktivedanta Yuva Pratibhā Puraskār","Young achievers under 30 leading with talent, courage and character."],
+  ["GP","Bhaktivedanta Gaurav Puraskār","Excellence in a profession, enterprise, art or culture, built with integrity."],
+  ["PP","Bhaktivedanta Preraṇā Puraskār","Those who inspire others: spiritual and value educators, mentors, women leading change."],
+  ["VS","Bhaktivedanta Vibhūti Sammān","Eminent personalities honoured for a lifetime of contribution."]
 ];
 const grid = document.getElementById('awardGrid'), sel = document.getElementById('category');
 AWARDS.forEach(([ab,n,d])=>{
-  grid.insertAdjacentHTML('beforeend',`<div class="award"><div class="ic">${ab}</div><h3>${n} Award</h3><p>${d}</p></div>`);
-  sel.insertAdjacentHTML('beforeend',`<option>${n} Award</option>`);
+  grid.insertAdjacentHTML('beforeend',`<div class="award"><div class="ic">${ab}</div><h3>${n}</h3><p>${d}</p></div>`);
+  sel.insertAdjacentHTML('beforeend',`<option>${n}</option>`);
 });
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.getElementById('initLine').textContent = CONFIG.INITIATIVE_LINE;
 const wa = (t)=>`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t)}`;
-document.getElementById('ftWa').href = wa("Namaste! I'd like to know more about the Bhaktivedanta Pratibhā Sammān.");
+document.getElementById('ftWa').href = wa("Namaste! I'd like to know more about the Bhaktivedanta Awards.");
 if(CONFIG.EMAIL) document.getElementById('ftMail').href = "mailto:"+CONFIG.EMAIL; else document.getElementById('ftMail').remove();
 if(CONFIG.INSTAGRAM) document.getElementById('ftIg').href = CONFIG.INSTAGRAM; else document.getElementById('ftIg').remove();
 
@@ -725,12 +787,13 @@ document.getElementById('nomForm').addEventListener('submit', async e=>{
   err.style.display='none';
   const film=document.querySelector('input[name=addFilm]').checked && pk.value!=='Feature Film';
   let amt=String(Number(pk.dataset.amt)+(film?1499:0)); data.package=pk.value+(film?' + Feature Film':'');
-  let ref='BPS'+Date.now().toString(36).toUpperCase().slice(-6);
+  let ref='BVA'+Date.now().toString(36).toUpperCase().slice(-6);
   const btn=f.querySelector('button[type=submit]'); const btnTxt=btn?btn.textContent:'';
   if(btn){btn.disabled=true;btn.textContent='Saving…';}
   try{
+    if(DEMO){ ref='BVA7K2Q9X'; } else {
     const res=await rpc('submit_nomination',{p:{...data,package:pk.value}});
-    ref=res.ref; amt=String(res.amount);
+    ref=res.ref; amt=String(res.amount); }
   }catch(x){
     /* Database unreachable: keep going so the nominee is not lost — the WhatsApp message carries every detail. */
     console.warn('Nomination not saved to database:',x.message);
@@ -738,35 +801,58 @@ document.getElementById('nomForm').addEventListener('submit', async e=>{
   }
   if(btn){btn.disabled=false;btn.textContent=btnTxt;}
   data.ref=ref; data.amount=amt;
-  const noUpi=!CONFIG.UPI_ID;
-  document.getElementById('qr').style.display=noUpi?'none':'flex';
-  document.getElementById('upiLink').style.display=noUpi?'none':'';
-  document.getElementById('upiNote').innerHTML=noUpi?'Tap the WhatsApp button below — our team will send you the payment details right away.':'Scan with any UPI app — or pay to <strong id="upiText"></strong>';
-  const upi=`upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${amt}&cu=INR&tn=${encodeURIComponent('Samman '+ref)}`;
-  document.getElementById('refId').textContent=ref;
-  document.getElementById('payAmt').textContent='₹'+Number(amt).toLocaleString('en-IN');
-  if(!noUpi) document.getElementById('upiText').textContent=CONFIG.UPI_ID;
-  document.getElementById('upiLink').href=upi;
-  const qd=document.getElementById('qr'); qd.innerHTML=''; if(!noUpi) makeQR(qd,upi,200);
-  document.getElementById('waLink').href=wa(`Namaste! Nomination ref ${ref}\nHonoree: ${data.title} ${data.name}\nHonour: ${data.category}\nPackage: ${data.package} (₹${amt})\nCity: ${data.city}\n\n${noUpi?'Please send me the payment details. I will share the honoree photo here.':'Attaching payment screenshot + honoree photo.'}`);
-  if(noUpi){document.getElementById('waLink').textContent='Get payment details on WhatsApp';
-    document.querySelector('#pay .form-note').textContent='Send the reference ID and a clear photo of the honoree on WhatsApp. Your e-certificate follows within 48 hours of review.';}
-  f.style.display='none'; document.getElementById('pay').style.display='block';
+  document.getElementById('doneRef').textContent=ref;
+  document.getElementById('donePkg').textContent=`${data.package} (₹${Number(amt).toLocaleString('en-IN')})`;
+  document.getElementById('doneWa').href=wa(`Namaste! Nomination ref ${ref}\nHonoree: ${data.title} ${data.name}\nHonour: ${data.category}\nPackage: ${data.package}\nCity: ${data.city}\n\nSharing the honoree's photo here.`);
+  f.style.display='none'; document.getElementById('done').style.display='block';
   document.getElementById('nominate').scrollIntoView({behavior:'smooth'});
 });
+
+/* payment page: ?pay=REF (works only after the team marks the nomination "selected") */
+async function openPay(ref){
+  const f=document.getElementById('nomForm'), pay=document.getElementById('pay');
+  f.style.display='none'; pay.style.display='block';
+  document.querySelector('#nominate .sec-head .eyebrow').textContent='Payment';
+  document.querySelector('#nominate .sec-head h2').textContent='Complete your honour';
+  document.querySelector('#nominate .sec-head p').textContent='Thank you for your patience. Here are your payment details.';
+  document.getElementById('nominate').scrollIntoView();
+  let r=null;
+  if(DEMO) r={ref:'BVA7K2Q9X',name:'Dr. Ananya Mishra',category:'Bhaktivedanta Vidyā Gaurav Sammān',package:'Trophy',amount:2999};
+  else try{ const rows=await rpc('payment_info',{p_ref:ref}); r=rows&&rows[0]; }catch(_){}
+  if(!r){
+    document.getElementById('payH').textContent='Link not active';
+    document.getElementById('payWho').textContent='This payment link is not active yet, or the payment is already done. Please message us on WhatsApp and we will help right away.';
+    ['refId','payAmt','qr','upiNote','upiLink'].forEach(i=>document.getElementById(i).style.display='none');
+    pay.querySelectorAll('p').forEach(p=>{if(/^(Reference ID|Amount to pay)$/.test(p.textContent))p.style.display='none';});
+    document.querySelector('#pay .form-note').style.display='none';
+    const w=document.getElementById('waLink'); w.textContent='Message us on WhatsApp'; w.href=wa('Namaste! My payment link '+ref+' is not opening.'); return;
+  }
+  const amt=r.amount, noUpi=!CONFIG.UPI_ID;
+  document.getElementById('payWho').innerHTML=`<b>${esc(r.name)}</b> has been selected for the <b>${esc(r.category)}</b>.<br>Package: ${esc(r.package)}`;
+  document.getElementById('refId').textContent=r.ref;
+  document.getElementById('payAmt').textContent='₹'+Number(amt).toLocaleString('en-IN');
+  document.getElementById('qr').style.display=noUpi?'none':'flex';
+  document.getElementById('upiLink').style.display=noUpi?'none':'';
+  document.getElementById('upiNote').innerHTML=noUpi?'Tap the WhatsApp button below and our team will share the UPI details.':'Scan with any UPI app, or pay to <strong id="upiText"></strong>';
+  if(!noUpi){ const upi=`upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${amt}&cu=INR&tn=${encodeURIComponent('Award '+r.ref)}`;
+    document.getElementById('upiText').textContent=CONFIG.UPI_ID; document.getElementById('upiLink').href=upi; makeQR(document.getElementById('qr'),upi,200); }
+  const w=document.getElementById('waLink'); w.textContent=noUpi?'Get UPI details on WhatsApp':'Send payment screenshot on WhatsApp';
+  w.href=wa(`Namaste! Payment for ref ${r.ref}\nHonoree: ${r.name}\nPackage: ${r.package} (₹${amt})\n\n${noUpi?'Please share the UPI details.':'Attaching the payment screenshot.'}`);
+  document.querySelector('#pay .form-note').textContent='After payment, send the screenshot on WhatsApp with your reference ID. Your e-certificate follows within 48 hours.';
+}
 
 /* verify */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---- honoree profile ---- */
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||'')?u:'';
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/);return m?m[1]:'';}
-async function fetchProfile(id){const rows=await rpc('honoree_profile',{cert_id:id});return rows&&rows[0];}
+async function fetchProfile(id){if(DEMO){const d=DEMO_HON.find(h=>h.id===id);if(d)return d;}const rows=await rpc('honoree_profile',{cert_id:id});return rows&&rows[0];}
 function renderProfile(id,r){
   const b=document.getElementById('pfBody');
   if(!r){
     b.innerHTML=`<div class="pf-badge bad">✕ No certificate found</div>
       <h1 style="font-size:clamp(32px,5vw,46px)">This ID is not in our records</h1>
-      <p class="pf-meta" style="max-width:560px;margin:14px auto 30px">No Bhaktivedanta Pratibhā Sammān certificate has the ID <b>${esc(id)}</b>.
+      <p class="pf-meta" style="max-width:560px;margin:14px auto 30px">No Bhaktivedanta Awards certificate has the ID <b>${esc(id)}</b>.
       If someone showed you a certificate with this ID, it is not genuine. Please check the ID, or ask us on WhatsApp.</p>
       <div class="pf-actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa('Namaste! Please confirm certificate ID '+id)}">Ask on WhatsApp</a></div>`;
     return;
@@ -774,34 +860,34 @@ function renderProfile(id,r){
   const photo=safeUrl(r.photo_url), vid=safeUrl(r.video_url), yt=ytId(vid);
   const gal=(Array.isArray(r.gallery)?r.gallery:[]).map(safeUrl).filter(Boolean);
   const meta=[r.profession,r.city].filter(Boolean).map(esc).join(' · ');
-  document.title=`${r.name} — ${r.honour} ${r.year} · Bhaktivedanta Pratibhā Sammān`;
+  document.title=`${r.name} — ${r.honour} ${r.year} · Bhaktivedanta Awards`;
   b.innerHTML=`<div class="pf-badge">✓ Verified certificate · ${esc(r.id)}</div>
     <div class="pf-arch"><div>${photo?`<img src="${esc(photo)}" alt="${esc(r.name)}">`:'<svg><use href="#lotus"/></svg>'}</div></div>
     <div class="pf-honour">${esc(r.honour)}</div>
     <h1>${esc(r.name)}</h1>
     ${meta?`<div class="pf-meta">${meta}</div>`:''}
-    <div class="pf-year">Bhaktivedanta Pratibhā Sammān ${esc(r.year)}</div>
+    <div class="pf-year">Bhaktivedanta Awards ${esc(r.year)}</div>
     ${r.citation?`<div class="pf-card"><h2>Citation</h2><p>${esc(r.citation)}</p></div>`:''}
     ${vid?`<div class="pf-card"><h2>Feature film</h2><div class="pf-video">${yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="Feature film" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<video src="${esc(vid)}" controls preload="metadata" playsinline></video>`}</div></div>`:''}
     ${gal.length?`<div class="pf-card"><h2>Moments</h2><div class="pf-gallery">${gal.map(g=>`<img src="${esc(g)}" alt="" loading="lazy">`).join('')}</div></div>`:''}
-    <div class="pf-actions"><a class="btn btn-gold" href="./#nominate" onclick="closeProfile(event,'#nominate')">Nominate someone inspiring</a></div>
-    <p class="pf-foot">This page is the official record of certificate <b>${esc(r.id)}</b>. A genuine Sammān certificate's QR code always opens a page like this on our own website.</p>`;
+    <div class="pf-actions">${HON.length?`<a class="btn btn-ghost" href="?honorees" onclick="event.preventDefault();openAll()">← All honorees</a>`:''}<a class="btn btn-gold" href="./#nominate" onclick="closeProfile(event,'#nominate')">Nominate someone inspiring</a></div>
+    <p class="pf-foot">This page is the official record of certificate <b>${esc(r.id)}</b>. A genuine Bhaktivedanta Awards certificate's QR code always opens a page like this on our own website.</p>`;
 }
 async function openProfile(id){
   id=String(id||'').trim().toUpperCase(); if(!id) return;
   const el=document.getElementById('profile'); el.classList.add('open'); document.body.classList.add('pf-open'); el.scrollTop=0;
   document.getElementById('pfBody').innerHTML='<div class="pf-loading">Opening the record…</div>';
-  if(new URLSearchParams(location.search).get('id')!==id) history.pushState({pf:id},'','?id='+encodeURIComponent(id));
+  if(new URLSearchParams(location.search).get('id')!==id) history.pushState({pf:id},'','?id='+encodeURIComponent(id)+(DEMO?'&demo':''));
   try{ renderProfile(id, await fetchProfile(id)); }
   catch(x){ document.getElementById('pfBody').innerHTML='<div class="pf-loading">Could not open the record right now. Please try again in a minute.</div>'; }
 }
 function closeProfile(e,hash){
   if(e) e.preventDefault();
   document.getElementById('profile').classList.remove('open'); document.body.classList.remove('pf-open');
-  history.pushState({},'',location.pathname+(hash||'')); document.title='Bhaktivedanta Pratibhā Sammān — Honouring Talent & Service';
+  history.pushState({},'',location.pathname+(DEMO?'?demo':'')+(hash||'')); document.title='Bhaktivedanta Awards — Honouring Talent & Service';
   if(hash) document.querySelector(hash).scrollIntoView();
 }
-window.addEventListener('popstate',()=>{const q=new URLSearchParams(location.search).get('id'); if(q) openProfile(q); else {document.getElementById('profile').classList.remove('open');document.body.classList.remove('pf-open');}});
+window.addEventListener('popstate',()=>{const qs=new URLSearchParams(location.search),q=qs.get('id'); if(q) openProfile(q); else if(qs.has('honorees')) openAll(true); else {document.getElementById('profile').classList.remove('open');document.body.classList.remove('pf-open');}});
 document.getElementById('vform').addEventListener('submit',e=>{
   e.preventDefault();
   const id=document.getElementById('vid').value.trim().toUpperCase(), out=document.getElementById('vresult');
@@ -822,39 +908,90 @@ document.getElementById('vform').addEventListener('submit',e=>{
   const nav=document.querySelector('nav'); let tick=false;
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{nav.classList.toggle('scrolled',scrollY>10);tick=false;});}},{passive:true});
 })();
-const qid=new URLSearchParams(location.search).get('id');
-if(qid) openProfile(qid);
+/* ---- honorees: moving strip after the hero + "All honorees" page ---- */
+const DEMO_HON=[
+  ["Dr. Ananya Mishra","Bhaktivedanta Vidyā Gaurav Sammān","Professor of Sanskrit","Bhubaneswar, Odisha",1],
+  ["Shri Ramesh Patnaik","Bhaktivedanta Sevā Ratna Puraskār","Founder, community kitchen","Cuttack, Odisha",1],
+  ["Smt. Kavita Sharma","Bhaktivedanta Preraṇā Puraskār","Value educator","Jaipur, Rajasthan",1],
+  ["Arjun Nair","Bhaktivedanta Yuva Pratibhā Puraskār","Robotics student, 21","Kochi, Kerala",1],
+  ["Dr. Suresh Iyer","Bhaktivedanta Vibhūti Sammān","Cardiologist, 40 years of free camps","Chennai, Tamil Nadu",1],
+  ["Meera Joshi","Bhaktivedanta Gaurav Puraskār","Classical dancer","Pune, Maharashtra",0],
+  ["Prof. Alok Das","Bhaktivedanta Vidyā Gaurav Sammān","Mathematics teacher","Puri, Odisha",0],
+  ["Neha Agarwal","Bhaktivedanta Gaurav Puraskār","Founder, organic farm","Indore, Madhya Pradesh",0],
+  ["Smt. Lata Behera","Bhaktivedanta Sevā Ratna Puraskār","Anganwadi worker","Berhampur, Odisha",0],
+  ["Rohit Verma","Bhaktivedanta Yuva Pratibhā Puraskār","Mountaineer, 24","Dehradun, Uttarakhand",0]
+].map(([name,honour,profession,city,f],i)=>({id:'SAMPLE-'+(i+1),name,honour,profession,city,year:'2027',featured:!!f,photo_url:'',
+  citation:`(Sample profile.) ${name} is honoured for years of quiet, steady work as ${profession.toLowerCase()} in ${city.split(',')[0]}. A real profile shows the honoree's own story, photos and feature film.`}));
+let HON=[];
+const initials=n=>String(n).replace(/^(Dr|Prof|Shri|Smt|Mr|Mrs|Ms)\.?\s+/i,'').split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
+function hcard(h,dup){const ph=safeUrl(h.photo_url);return `<a class="hc" href="?id=${encodeURIComponent(h.id)}" data-id="${esc(h.id)}"${dup?' tabindex="-1" aria-hidden="true"':''}><div class="hc-ph"><div>${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:`<span class="ini">${esc(initials(h.name))}</span>`}</div></div><b>${esc(h.name)}</b><span>${esc(h.honour)}</span><small>${esc([h.city,h.year].filter(Boolean).join(' · '))}</small></a>`;}
+function fillTrack(el,list){let r=list.slice();while(r.length<7)r=r.concat(list);el.innerHTML=r.map(h=>hcard(h)).join('')+r.map(h=>hcard(h,1)).join('');el.style.setProperty('--dur',Math.max(30,r.length*5.5)+'s');}
+document.addEventListener('click',e=>{const a=e.target.closest('.hc');if(a){e.preventDefault();openProfile(a.dataset.id);}});
+async function loadHonorees(){
+  try{ HON=DEMO?DEMO_HON:((await rpc('list_honorees',{}))||[]); }catch(_){ HON=[]; }
+  const link=document.getElementById('heroHonLink');
+  if(!HON.length){ link.href='#packages'; link.textContent='See honours & packages'; return; }
+  document.getElementById('honorees').hidden=false;
+  const feat=HON.filter(h=>h.featured), top=(feat.length?feat:HON).slice(0,8);
+  fillTrack(document.getElementById('track1'),top);
+  const rest=HON.filter(h=>!top.includes(h));
+  if(rest.length>=3){document.getElementById('mq2').hidden=false;fillTrack(document.getElementById('track2'),rest.slice(0,16));}
+}
+function openAll(fromPop){
+  const el=document.getElementById('profile'); el.classList.add('open'); document.body.classList.add('pf-open'); el.scrollTop=0;
+  if(!fromPop && !new URLSearchParams(location.search).has('honorees')) history.pushState({all:1},'','?honorees'+(DEMO?'&demo':''));
+  document.title='Our Honorees · Bhaktivedanta Awards';
+  const honours=[...new Set(HON.map(h=>h.honour))], years=[...new Set(HON.map(h=>h.year))].sort().reverse();
+  document.getElementById('pfBody').innerHTML=`<div class="pf-honour">Bhaktivedanta Awards</div><h1>Our Honorees</h1>
+    <p class="pf-meta" style="margin-bottom:30px">Every person here was nominated, reviewed and selected by our team.</p>
+    <div class="ah-tools"><input id="ahQ" placeholder="Search by name, city or work" aria-label="Search honorees">
+      <select id="ahH" aria-label="Honour"><option value="">All honours</option>${honours.map(h=>`<option>${esc(h)}</option>`).join('')}</select>
+      ${years.length>1?`<select id="ahY" aria-label="Year"><option value="">All years</option>${years.map(y=>`<option>${esc(y)}</option>`).join('')}</select>`:''}</div>
+    <p class="ah-count" id="ahC"></p><div class="ah-grid" id="ahG"></div>
+    <div class="pf-actions" style="margin-top:40px"><a class="btn btn-gold" href="./#nominate" onclick="closeProfile(event,'#nominate')">Nominate someone inspiring</a></div>`;
+  const draw=()=>{const q=document.getElementById('ahQ').value.trim().toLowerCase(),hh=document.getElementById('ahH').value,yy=(document.getElementById('ahY')||{}).value||'';
+    const list=HON.filter(h=>(!hh||h.honour===hh)&&(!yy||h.year===yy)&&(!q||[h.name,h.city,h.profession,h.honour].join(' ').toLowerCase().includes(q)));
+    document.getElementById('ahC').textContent=list.length+(list.length===1?' honoree':' honorees');
+    document.getElementById('ahG').innerHTML=list.map(h=>hcard(h)).join('')||'<p class="pf-meta">No honorees match that search.</p>';};
+  ['ahQ','ahH','ahY'].forEach(i=>{const x=document.getElementById(i);if(x)x.addEventListener('input',draw);}); draw();
+}
+document.getElementById('allHonBtn').addEventListener('click',e=>{e.preventDefault();openAll();});
+if(DEMO) document.body.insertAdjacentHTML('afterbegin','<div class="demo-bar">SAMPLE PREVIEW: the honorees shown are made-up examples, not real people. Nothing here is saved.</div>');
+const QS=new URLSearchParams(location.search);
+loadHonorees().then(()=>{ if(QS.has('honorees')&&!QS.get('id')) openAll(true); });
+if(QS.get('id')) openProfile(QS.get('id'));
+if(QS.get('pay')) openPay(QS.get('pay'));
 
 /* chat assistant */
 const KB=[
   {k:/sam[aā]roh|stage|event|ceremony|felicit|function/i, a:"With the Sammān Samāroh (₹4,999), you are honoured on stage at a Sunday community programme in your city, with a 2-minute address to the gathering, plus trophy, certificate, Gītā and event photos. We confirm the date with you on WhatsApp."},
   {k:/film|video|reel/i, a:"The Feature Film (₹1,999) is a 2–3 minute film on your life and work, scripted from your story by our team — yours to post anywhere. You can add it to any package for ₹1,499."},
   {k:/price|cost|fee|charge|kitna|rate|package|plan/i, a:"Five ways to receive your honour:\n• E-Certificate ₹499 — verifiable e-certificate + e-letter\n• Hardbound ₹1,499 — + hardbound certificate & award letter, couriered\n• Feature Film ₹1,999 — a 2–3 min film on your work + e-certificate\n• Trophy ₹2,999 — + lotus trophy, medal & Bhagavad-gītā, home-delivered\n• Sammān Samāroh ₹4,999 — honoured on stage in your city + 2-min address\nAdd a Feature Film to any package for ₹1,499."},
-  {k:/paid|free|genuine|real|fake|scam|legit|government|govt|niti|recogni/i, a:"Honest answer: this is a paid recognition programme, not a government award. The fee covers your certificate, keepsakes, Gītā and delivery. Every nomination is reviewed by a person — if we decline it, you get a full refund. Every certificate has a QR code anyone can verify on our site."},
-  {k:/categor|award|honou?r|which|field/i, a:"Twelve honours: Sevā Ratna, Annadāna Ratna, Vidyā Gaurava, Kalā Bhūṣaṇa, Yuva Pratibhā, Dharma Udyamī, Prakṛti Rakṣaka, Ārogya Sevā, Nārī Śakti, Jñāna Dīpa, Bhakti Pracāraka and Jīvana Gaurava (lifetime). Scroll to “The Honours” for details."},
+  {k:/paid|free|genuine|real|fake|scam|legit|government|govt|niti|recogni/i, a:"Honest answer: nominating is free. If our team selects you, it becomes a paid recognition: you pay for the package you chose, only after selection. It is not a government award. Every certificate has a QR code anyone can verify on our site."},
+  {k:/categor|award|honou?r|which|field/i, a:"Six honours: Bhaktivedanta Sevā Ratna Puraskār, Vidyā Gaurav Sammān, Yuva Pratibhā Puraskār, Gaurav Puraskār, Preraṇā Puraskār and Vibhūti Sammān. Scroll to “The Honours” for details."},
   {k:/deliver|ship|courier|when|days|time|receive/i, a:"E-certificate: within 48 hours of review.\nFeature Film: 5–7 days.\nHardbound & Trophy: couriered in 7–12 working days, with tracking on WhatsApp.\nSamāroh: date fixed with you on WhatsApp."},
-  {k:/pay|upi|gpay|phonepe|paytm|razorpay|card/i, a:"After you submit the form you get a reference ID and a UPI QR code for the exact amount. Pay with any UPI app, then send the screenshot + honoree photo on WhatsApp."},
-  {k:/nominate|apply|form|register|how/i, a:"Tap “Nominate now”, fill the 3-minute form (you can nominate yourself or someone else), pay by UPI, and send the screenshot on WhatsApp. We review within 24 hours."},
-  {k:/prabhup|bhaktivedanta|why name|meaning|pratibh/i, a:"Pratibhā means talent; sammān means honour. The award is named after Śrīla Prabhupāda (A.C. Bhaktivedanta Swami), who gave his talent fully in service of others."},
+  {k:/pay|upi|gpay|phonepe|paytm|razorpay|card/i, a:"You pay only after you are selected. Nominating is free. Once selected, we send you a secure payment link on WhatsApp with the exact amount and a UPI QR code."},
+  {k:/nominate|apply|form|register|how/i, a:"Tap “Nominate now” and fill the free 3-minute form, for yourself or someone else. We review within 24 hours. If selected, we message you on WhatsApp with the payment link."},
+  {k:/prabhup|bhaktivedanta|why name|meaning|pratibh/i, a:"The Bhaktivedanta Awards are named after Śrīla Prabhupāda (A.C. Bhaktivedanta Swami), who gave his talent fully in service of others."},
   {k:/gita|g[iī]t[aā]|book/i, a:"Every Trophy and Sammān Samāroh honour comes with a copy of the Bhagavad-gītā."},
-  {k:/refund|reject|decline/i, a:"If our team declines a nomination, the full fee is refunded to the original UPI account within 3 working days."},
-  {k:/verify|qr|check|certificate id/i, a:"Every certificate has an ID like BPS-27-0001 and a QR code. Scan it, or enter the ID in the “Verify” section of this page."},
-  {k:/international|abroad|outside india|usa|uk/i, a:"E-Sammān works worldwide. For physical honours abroad, message us on WhatsApp for a shipping quote."},
+  {k:/refund|reject|decline/i, a:"There is nothing to refund at nomination, because you pay only after selection. For any problem with an order, message us on WhatsApp."},
+  {k:/verify|qr|check|certificate id/i, a:"Every certificate has an ID like BVA-27-0001 and a QR code. Scan it, or enter the ID in the “Verify” section of this page."},
+  {k:/international|abroad|outside india|usa|uk/i, a:"E-certificates work worldwide. For physical honours abroad, message us on WhatsApp for a shipping quote."},
   {k:/hi|hello|namaste|hare|hey/i, a:"Namaste 🙏 How can I help you today?"}
 ];
-const CHIPS=["Packages & price","Is this a paid award?","Which honours?","Delivery time","How to pay","Talk to a person"];
+const CHIPS=["Packages & price","Is this a paid award?","Which honours?","Delivery time","When do I pay?","Talk to a person"];
 const body=document.getElementById('chatBody'), chips=document.getElementById('chips');
 function say(t,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight;}
 /* AI first (Supabase function "chat"); quick answers if the AI is off or unreachable */
 const CHAT_URL=`${CONFIG.SUPABASE_URL}/functions/v1/chat`;
-let aiOn=true; const history=JSON.parse(sessionStorage.getItem('chatHist')||'[]');
-function waButton(){const a=document.createElement('a');a.className='btn btn-wa btn-sm';a.style.alignSelf='flex-start';a.target='_blank';a.rel='noopener';a.href=wa("Namaste! I have a question about the Pratibhā Sammān.");a.textContent='Open WhatsApp';body.appendChild(a);body.scrollTop=body.scrollHeight;}
+let aiOn=true; const chatHist=JSON.parse(sessionStorage.getItem('chatHist')||'[]');
+function waButton(){const a=document.createElement('a');a.className='btn btn-wa btn-sm';a.style.alignSelf='flex-start';a.target='_blank';a.rel='noopener';a.href=wa("Namaste! I have a question about the Bhaktivedanta Awards.");a.textContent='Open WhatsApp';body.appendChild(a);body.scrollTop=body.scrollHeight;}
 function quickAnswer(q){
   if(/person|human|talk|call|whatsapp|agent/i.test(q)){say("Of course. Tap below to chat with our team on WhatsApp.");waButton();return "Of course. Tap below to chat with our team on WhatsApp.";}
   const hit=KB.find(x=>x.k.test(q)), a=hit?hit.a:"I'm not sure about that one. Our team can help on WhatsApp: tap “Talk to a person”.";
   say(a); return a;
 }
-function remember(role,content){history.push({role,content});while(history.length>24)history.shift();sessionStorage.setItem('chatHist',JSON.stringify(history));}
+function remember(role,content){chatHist.push({role,content});while(chatHist.length>24)chatHist.shift();sessionStorage.setItem('chatHist',JSON.stringify(chatHist));}
 let busyChat=false;
 async function answer(q){
   if(busyChat) return; say(q,'me'); remember('user',q);
@@ -865,7 +1002,7 @@ async function answer(q){
   let reply=null, handoff=false;
   try{
     const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),25000);
-    const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_KEY},body:JSON.stringify({messages:history}),signal:ctl.signal});
+    const r=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_KEY},body:JSON.stringify({messages:chatHist}),signal:ctl.signal});
     clearTimeout(timer); const d=await r.json().catch(()=>({}));
     if(d.reply){reply=d.reply;handoff=!!d.handoff;} else if(d.fallback&&d.reason==='not_configured') aiOn=false;
   }catch(_){}
@@ -875,7 +1012,7 @@ async function answer(q){
 }
 CHIPS.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>answer(c);chips.appendChild(b);});
 let greeted=false;
-document.getElementById('chat-fab').onclick=()=>{const c=document.getElementById('chat');c.classList.toggle('open');if(!greeted){greeted=true;if(history.length)history.forEach(m=>say(m.content,m.role==='user'?'me':'bot'));else say("Namaste 🙏 I'm the Sammān assistant. Ask me anything about the honours, packages, payment or delivery, in English, हिन्दी or ଓଡ଼ିଆ.");}setTimeout(()=>document.getElementById('chatIn').focus(),50);};
+document.getElementById('chat-fab').onclick=()=>{const c=document.getElementById('chat');c.classList.toggle('open');if(!greeted){greeted=true;if(chatHist.length)chatHist.forEach(m=>say(m.content,m.role==='user'?'me':'bot'));else say("Namaste 🙏 I'm the Bhaktivedanta Awards assistant. Ask me anything about the honours, packages, payment or delivery, in English, हिन्दी or ଓଡ଼ିଆ.");}setTimeout(()=>document.getElementById('chatIn').focus(),50);};
 document.getElementById('chat-x').onclick=()=>document.getElementById('chat').classList.remove('open');
 document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('chatIn');if(i.value.trim()){answer(i.value.trim());i.value='';}});
 </script>
