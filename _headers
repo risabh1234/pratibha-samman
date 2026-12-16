@@ -1,0 +1,22 @@
+# Security headers for when the site moves to Cloudflare Pages (bhaktivedantaawards.com).
+# GitHub Pages ignores this file; until then the pages carry a CSP <meta> tag.
+# Modelled on arohaomniscorp.com's public/_headers.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://nygsftbcfhwblcfuucdx.supabase.co wss://nygsftbcfhwblcfuucdx.supabase.co https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; media-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), display-capture=(), idle-detection=(), accelerometer=(), gyroscope=(), magnetometer=(), browsing-topics=()
+  X-Permitted-Cross-Domain-Policies: none
+  Origin-Agent-Cluster: ?1
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/social/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
