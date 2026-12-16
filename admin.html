@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Bhaktivedanta Pratibhā Sammān</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--maroon:#4a0f14;--maroon-2:#6b1820;--ink:#1d0a0c;--ivory:#fbf6ec;--paper:#f4ead6;--gold:#c9993f;--gold-2:#e8c877;--gold-3:#9a6f22;--muted:#7a5f55;--ok:#2f6b3a;--bad:#9b2226}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.55 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+header{background:var(--maroon);color:var(--ivory);border-bottom:1px solid rgba(201,153,63,.4)}
+header .in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-family:Cinzel,serif;letter-spacing:.14em;font-size:15px}
+header small{display:block;font:10px Cinzel,serif;letter-spacing:.22em;color:var(--gold-2)}
+header .who{font-size:13px;color:#e8d6b4;display:flex;gap:12px;align-items:center}
+main{max-width:1100px;margin:0 auto;padding:26px 20px 80px}
+h1,h2{font-family:"Cormorant Garamond",serif;color:var(--maroon);font-weight:600;line-height:1.15}
+h1{font-size:34px;margin-bottom:6px} h2{font-size:26px;margin-bottom:12px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.card{background:#fff;border:1px solid #e6d7bb;border-radius:14px;padding:22px;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;font:600 14px Inter,sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--ink)}
+.btn-line{background:#fff;color:var(--maroon);border:1px solid var(--gold)}
+.btn-link{background:none;color:var(--gold-2);padding:4px 0;font-weight:500}
+.btn-sm{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:wait}
+label{display:block;font-size:13px;font-weight:600;color:var(--maroon-2);margin:12px 0 4px}
+input,select,textarea{width:100%;font:15px Inter,sans-serif;padding:10px 12px;border:1px solid #d9c7a4;border-radius:10px;background:#fffdf8;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-2);border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.tabs{display:flex;gap:8px;margin:4px 0 20px;flex-wrap:wrap}
+.tab{background:none;border:1px solid #d9c7a4;color:var(--maroon);padding:8px 18px;border-radius:999px;cursor:pointer;font:600 14px Inter}
+.tab.on{background:var(--maroon);color:var(--ivory);border-color:var(--maroon)}
+.msg{padding:10px 14px;border-radius:10px;margin:12px 0;font-size:14px;display:none}
+.msg.show{display:block} .msg.ok{background:#e8f3e9;color:var(--ok)} .msg.err{background:#fbe9e9;color:var(--bad)} .msg.info{background:#fbf1dc;color:var(--gold-3)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 11px Cinzel,serif;letter-spacing:.12em;color:var(--gold-3);padding:8px;border-bottom:1px solid #e6d7bb;text-transform:uppercase}
+td{padding:10px 8px;border-bottom:1px solid #f0e5cf;vertical-align:top}
+tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:#f1e6cf;color:var(--gold-3)}
+.pill.paid{background:#e3eefc;color:#1d4f91}.pill.approved{background:#e8f3e9;color:var(--ok)}.pill.declined{background:#fbe9e9;color:var(--bad)}.pill.off{background:#eee;color:#666}
+.detail td{background:#fffaf0}
+.detail dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;font-size:14px}
+.detail dt{color:var(--muted)} .detail dd{white-space:pre-line;word-break:break-word}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input{max-width:280px}
+.thumb{width:120px;height:150px;border-radius:60px 60px 8px 8px;object-fit:cover;background:var(--paper);border:2px solid var(--gold)}
+.gal{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.gal div{position:relative} .gal img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid #e6d7bb}
+.gal button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--bad);color:#fff;cursor:pointer;font-size:13px;line-height:22px}
+.check{display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:500;color:var(--ink)} .check input{width:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.center{max-width:420px;margin:40px auto}
+.hide{display:none!important}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.detail dl{grid-template-columns:1fr}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div><b>PRATIBHĀ SAMMĀN</b><small>ADMIN</small></div>
+  <div class="who" id="who"></div>
+</div></header>
+
+<main>
+  <!-- sign in -->
+  <section id="vLogin" class="card center hide">
+    <h1>Admin sign in</h1>
+    <p class="muted small">Only email addresses on the admin list can see nominations and add honorees.</p>
+    <form id="fLogin">
+      <label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email" required>
+      <label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" minlength="8" required>
+      <div class="actions">
+        <button class="btn btn-gold" id="bIn" type="submit">Sign in</button>
+        <button class="btn btn-line" id="bUp" type="button">Create account</button>
+      </div>
+      <button class="btn btn-link small" style="color:var(--gold-3)" id="bReset" type="button">Forgot password?</button>
+    </form>
+    <div class="msg" id="mLogin"></div>
+  </section>
+
+  <!-- not admin -->
+  <section id="vDenied" class="card center hide">
+    <h1>Not on the admin list</h1>
+    <p class="muted">You are signed in as <b id="deniedEmail"></b>, but this email is not on the admin list yet. Ask the site owner to add it, then reload this page.</p>
+    <div class="actions"><button class="btn btn-line" onclick="location.reload()">Reload</button><button class="btn btn-line" onclick="signOut()">Sign out</button></div>
+  </section>
+
+  <!-- app -->
+  <section id="vApp" class="hide">
+    <div class="tabs">
+      <button class="tab on" data-tab="tNoms">Nominations</button>
+      <button class="tab" data-tab="tHon">Honorees</button>
+      <button class="tab" data-tab="tEdit" id="tabEdit">+ New honoree</button>
+    </div>
+
+    <div id="tNoms">
+      <div class="toolbar">
+        <h2 style="margin:0">Nominations</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="nFilter" style="width:auto"><option value="">All statuses</option><option>new</option><option>paid</option><option>approved</option><option>declined</option></select>
+          <input id="nSearch" placeholder="Search name, ref, city…">
+        </div>
+      </div>
+      <div class="card" style="padding:8px 14px"><table><thead><tr><th>Received</th><th>Ref</th><th>Honoree</th><th class="hide-m">Honour</th><th class="hide-m">Package</th><th>₹</th><th>Status</th></tr></thead><tbody id="nBody"></tbody></table></div>
+    </div>
+
+    <div id="tHon" class="hide">
+      <div class="toolbar">
+        <h2 style="margin:0">Honorees</h2>
+        <input id="hSearch" placeholder="Search name or certificate ID…">
+      </div>
+      <div class="card" style="padding:8px 14px"><table><thead><tr><th>Certificate</th><th>Name</th><th class="hide-m">Honour</th><th>Year</th><th>Page</th></tr></thead><tbody id="hBody"></tbody></table></div>
+    </div>
+
+    <div id="tEdit" class="hide">
+      <form id="fHon" class="card">
+        <h2 id="editTitle">New honoree</h2>
+        <p class="muted small" id="editHint">This creates the honoree's profile page. Its certificate ID is what the QR code on the certificate points to.</p>
+        <div class="grid2">
+          <div><label for="hId">Certificate ID</label><input id="hId" required pattern="[A-Z0-9-]{4,30}" placeholder="BPS-27-0001"></div>
+          <div><label for="hYear">Year</label><input id="hYear" required value="2027"></div>
+          <div><label for="hName">Full name (as on certificate)</label><input id="hName" required></div>
+          <div><label for="hHonour">Honour</label><select id="hHonour" required></select></div>
+          <div><label for="hProf">Profession / role</label><input id="hProf"></div>
+          <div><label for="hCity">City, State</label><input id="hCity"></div>
+        </div>
+        <label for="hCite">Citation (shown on the profile page)</label>
+        <textarea id="hCite" placeholder="What they did, for whom, and for how long."></textarea>
+
+        <label>Portrait photo</label>
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <img id="hPhotoPrev" class="thumb hide" alt="">
+          <div style="flex:1;min-width:220px">
+            <input type="file" id="hPhotoFile" accept="image/*">
+            <input id="hPhoto" placeholder="…or paste an image link (https://)" style="margin-top:8px">
+          </div>
+        </div>
+
+        <label for="hVideo">Feature film link (YouTube or .mp4)</label>
+        <input id="hVideo" placeholder="https://youtu.be/…">
+
+        <label>Gallery photos</label>
+        <input type="file" id="hGalFile" accept="image/*" multiple>
+        <div class="gal" id="hGal"></div>
+
+        <div class="grid2">
+          <div><label for="hNom">From nomination (ref)</label><input id="hNom" placeholder="optional, e.g. BPSF98A3A"></div>
+          <div><label class="check"><input type="checkbox" id="hPub" checked> Profile page is public</label></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-gold" id="bSave" type="submit">Save honoree</button>
+          <button class="btn btn-line" type="button" onclick="newHonoree()">Clear form</button>
+          <a class="btn btn-line hide" id="bView" target="_blank" rel="noopener">Open profile page ↗</a>
+          <button class="btn btn-line hide" id="bCopy" type="button">Copy QR link</button>
+        </div>
+        <div class="msg" id="mHon"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+const SUPABASE_URL="https://nygsftbcfhwblcfuucdx.supabase.co";
+const SUPABASE_KEY="sb_publishable_AgzHslvNbo4YnW1mOzXpKA_pxZSusMx";
+const SITE=new URL('./',location.href).href;           // public site root, for profile links
+const BUCKET="honorees";
+const HONOURS=["Sevā Ratna","Annadāna Ratna","Vidyā Gaurava","Kalā Bhūṣaṇa","Yuva Pratibhā","Dharma Udyamī","Prakṛti Rakṣaka","Ārogya Sevā","Nārī Śakti","Jñāna Dīpa","Bhakti Pracāraka","Jīvana Gaurava"].map(n=>n+" Award");
+const STATUSES=["new","paid","approved","declined"];
+
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const profileUrl=id=>SITE+'?id='+encodeURIComponent(id);
+function say(el,text,kind){const m=$(el);m.className='msg show '+(kind||'info');m.textContent=text;}
+function hush(el){$(el).className='msg';}
+function show(view){['vLogin','vDenied','vApp'].forEach(v=>$(v).classList.toggle('hide',v!==view));}
+function busy(btn,on,label){btn.disabled=on;if(label)btn.textContent=label;}
+
+HONOURS.forEach(h=>$('hHonour').insertAdjacentHTML('beforeend',`<option>${h}</option>`));
+
+/* ---------- auth ---------- */
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){show('vLogin');$('who').innerHTML='';return;}
+  const email=session.user.email;
+  $('who').innerHTML=`<span>${esc(email)}</span><button class="btn btn-link btn-sm" onclick="signOut()">Sign out</button>`;
+  const {data:isAdmin,error}=await sb.rpc('is_admin');
+  if(error||!isAdmin){$('deniedEmail').textContent=email;show('vDenied');return;}
+  show('vApp');
+  loadNoms(); loadHonorees();
+}
+async function signOut(){await sb.auth.signOut();location.reload();}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')boot();if(ev==='PASSWORD_RECOVERY')setNewPassword();});
+
+$('fLogin').addEventListener('submit',async e=>{
+  e.preventDefault();hush('mLogin');busy($('bIn'),true,'Signing in…');
+  const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
+  busy($('bIn'),false,'Sign in');
+  if(error) say('mLogin',/confirm/i.test(error.message)?'Please open the confirmation email we sent you first, then sign in.':'Email or password is wrong.','err');
+});
+$('bUp').addEventListener('click',async()=>{
+  const email=$('lEmail').value.trim(),password=$('lPass').value;
+  if(!email||password.length<8){say('mLogin','Enter your email and a password of at least 8 characters, then press Create account.','err');return;}
+  busy($('bUp'),true,'Creating…');
+  const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}});
+  busy($('bUp'),false,'Create account');
+  if(error) return say('mLogin',error.message,'err');
+  if(data.session) return; // confirmations off: already signed in
+  say('mLogin','Account created. Open the confirmation email from Supabase and click the link, then come back here and sign in.','ok');
+});
+$('bReset').addEventListener('click',async()=>{
+  const email=$('lEmail').value.trim();
+  if(!email) return say('mLogin','Type your email above first.','err');
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});
+  say('mLogin',error?error.message:'If that email has an account, a reset link is on its way.',error?'err':'ok');
+});
+async function setNewPassword(){
+  const p=prompt('Choose a new password (at least 8 characters):');
+  if(!p||p.length<8) return alert('Password not changed.');
+  const {error}=await sb.auth.updateUser({password:p});
+  alert(error?error.message:'Password updated.');
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  if(t.dataset.tab==='tEdit'&&t.textContent.startsWith('+')) newHonoree();
+  openTab(t.dataset.tab);
+}));
+function openTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));
+  ['tNoms','tHon','tEdit'].forEach(x=>$(x).classList.toggle('hide',x!==id));
+  window.scrollTo(0,0);
+}
+
+/* ---------- nominations ---------- */
+let NOMS=[];
+async function loadNoms(){
+  $('nBody').innerHTML='<tr><td colspan="7" class="muted">Loading…</td></tr>';
+  const {data,error}=await sb.from('nominations').select('*').order('created_at',{ascending:false});
+  if(error){$('nBody').innerHTML=`<tr><td colspan="7" class="muted">Could not load: ${esc(error.message)}</td></tr>`;return;}
+  NOMS=data; drawNoms();
+}
+function drawNoms(){
+  const q=$('nSearch').value.trim().toLowerCase(), f=$('nFilter').value;
+  const rows=NOMS.filter(n=>(!f||n.status===f)&&(!q||[n.ref,n.name,n.city,n.phone,n.email,n.category].join(' ').toLowerCase().includes(q)));
+  if(!rows.length){$('nBody').innerHTML='<tr><td colspan="7" class="muted">No nominations match.</td></tr>';return;}
+  $('nBody').innerHTML=rows.map(n=>`
+    <tr class="row" data-ref="${esc(n.ref)}">
+      <td>${new Date(n.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</td>
+      <td><b>${esc(n.ref)}</b></td>
+      <td>${esc([n.title&&n.title!=='—'?n.title:'',n.name].join(' ').trim())}<div class="small muted">${esc(n.city)}</div></td>
+      <td class="hide-m">${esc(n.category)}</td>
+      <td class="hide-m">${esc(n.package)}${n.add_film?' + film':''}</td>
+      <td>${esc(n.amount)}</td>
+      <td><span class="pill ${esc(n.status)}">${esc(n.status)}</span></td>
+    </tr>
+    <tr class="detail hide" id="d-${esc(n.ref)}"><td colspan="7">
+      <dl>
+        <dt>Honoree</dt><dd>${esc(n.title&&n.title!=='—'?n.title+' ':'')}${esc(n.name)} · ${esc(n.profession)}</dd>
+        <dt>Phone / email</dt><dd><a href="https://wa.me/${esc(String(n.phone).replace(/\D/g,'').replace(/^(\d{10})$/,'91$1'))}" target="_blank" rel="noopener">${esc(n.phone)}</a> · <a href="mailto:${esc(n.email)}">${esc(n.email)}</a></dd>
+        <dt>Nominated by</dt><dd>${n.nominating==='Myself'||!n.nominator_name?'Self':esc(n.nominator_name)+' · '+esc(n.nominator_phone||'')}</dd>
+        <dt>Honour</dt><dd>${esc(n.category)}</dd>
+        <dt>Package</dt><dd>${esc(n.package)}${n.add_film?' + feature film':''} · ₹${esc(n.amount)}</dd>
+        ${n.address?`<dt>Address</dt><dd>${esc(n.address)}</dd>`:''}
+        <dt>Story</dt><dd>${esc(n.story)}</dd>
+        ${n.links?`<dt>Links</dt><dd>${esc(n.links)}</dd>`:''}
+        ${n.notes?`<dt>Notes</dt><dd>${esc(n.notes)}</dd>`:''}
+      </dl>
+      <div class="actions">
+        <label style="margin:0">Status</label>
+        <select style="width:auto" data-status="${esc(n.ref)}">${STATUSES.map(s=>`<option${s===n.status?' selected':''}>${s}</option>`).join('')}</select>
+        <button class="btn btn-gold btn-sm" data-issue="${esc(n.ref)}">Issue certificate →</button>
+      </div>
+    </td></tr>`).join('');
+}
+$('nSearch').addEventListener('input',drawNoms);
+$('nFilter').addEventListener('change',drawNoms);
+$('nBody').addEventListener('click',e=>{
+  const iss=e.target.closest('[data-issue]');
+  if(iss){issueFrom(iss.dataset.issue);return;}
+  const tr=e.target.closest('tr.row'); if(tr) $('d-'+tr.dataset.ref).classList.toggle('hide');
+});
+$('nBody').addEventListener('change',async e=>{
+  const s=e.target.closest('[data-status]'); if(!s) return;
+  const ref=s.dataset.status, status=s.value;
+  const {error}=await sb.from('nominations').update({status}).eq('ref',ref);
+  if(error){alert('Could not update: '+error.message);s.value=NOMS.find(n=>n.ref===ref).status;return;}
+  NOMS.find(n=>n.ref===ref).status=status;
+  const pill=s.closest('tr').previousElementSibling.querySelector('.pill'); pill.className='pill '+status; pill.textContent=status;
+});
+
+/* ---------- honorees ---------- */
+let HON=[];
+async function loadHonorees(){
+  const {data,error}=await sb.from('issued').select('*').order('id',{ascending:false});
+  if(error){$('hBody').innerHTML=`<tr><td colspan="5" class="muted">Could not load: ${esc(error.message)}</td></tr>`;return;}
+  HON=data; drawHonorees();
+}
+function drawHonorees(){
+  const q=$('hSearch').value.trim().toLowerCase();
+  const rows=HON.filter(h=>!q||(h.id+' '+h.name).toLowerCase().includes(q));
+  $('hBody').innerHTML=rows.length?rows.map(h=>`
+    <tr class="row" data-id="${esc(h.id)}">
+      <td><b>${esc(h.id)}</b></td><td>${esc(h.name)}${h.published?'':' <span class="pill off">hidden</span>'}</td>
+      <td class="hide-m">${esc(h.honour)}</td><td>${esc(h.year)}</td>
+      <td><a href="${esc(profileUrl(h.id))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">View ↗</a></td>
+    </tr>`).join(''):'<tr><td colspan="5" class="muted">No honorees yet.</td></tr>';
+}
+$('hSearch').addEventListener('input',drawHonorees);
+$('hBody').addEventListener('click',e=>{const tr=e.target.closest('tr.row'); if(tr) editHonoree(tr.dataset.id);});
+
+function nextId(year){
+  const yy=String(year||'2027').slice(-2), pre=`BPS-${yy}-`;
+  const nums=HON.filter(h=>h.id.startsWith(pre)).map(h=>parseInt(h.id.slice(pre.length),10)).filter(n=>!isNaN(n));
+  return pre+String((nums.length?Math.max(...nums):0)+1).padStart(4,'0');
+}
+
+/* ---------- honoree form ---------- */
+let EDITING=null, GALLERY=[];
+function fillForm(h){
+  $('hId').value=h.id||''; $('hYear').value=h.year||'2027'; $('hName').value=h.name||'';
+  $('hHonour').value=HONOURS.includes(h.honour)?h.honour:HONOURS[0];
+  $('hProf').value=h.profession||''; $('hCity').value=h.city||''; $('hCite').value=h.citation||'';
+  $('hPhoto').value=h.photo_url||''; $('hVideo').value=h.video_url||''; $('hNom').value=h.nomination_ref||'';
+  $('hPub').checked=h.published!==false; GALLERY=Array.isArray(h.gallery)?[...h.gallery]:[];
+  $('hPhotoFile').value=''; $('hGalFile').value='';
+  drawPhoto(); drawGallery(); hush('mHon'); setLinks(EDITING);
+}
+function setLinks(id){
+  ['bView','bCopy'].forEach(b=>$(b).classList.toggle('hide',!id));
+  if(id) $('bView').href=profileUrl(id);
+}
+function newHonoree(){
+  EDITING=null; fillForm({id:nextId('2027')});
+  $('hId').readOnly=false; $('editTitle').textContent='New honoree'; $('tabEdit').textContent='+ New honoree';
+}
+function editHonoree(id){
+  const h=HON.find(x=>x.id===id); if(!h) return;
+  EDITING=id; fillForm(h); $('hId').readOnly=true;
+  $('editTitle').textContent='Edit '+h.name; $('tabEdit').textContent='Editing '+id;
+  openTab('tEdit');
+}
+function issueFrom(ref){
+  const n=NOMS.find(x=>x.ref===ref); if(!n) return;
+  EDITING=null; $('hId').readOnly=false;
+  fillForm({id:nextId('2027'),name:n.name,honour:n.category,profession:n.profession,city:n.city,citation:n.story,nomination_ref:n.ref});
+  $('editTitle').textContent='Issue certificate to '+n.name; $('tabEdit').textContent='+ New honoree';
+  say('mHon','Filled in from nomination '+ref+'. Rewrite the story as a short citation before saving.','info');
+  openTab('tEdit');
+}
+$('hYear').addEventListener('change',()=>{if(!EDITING) $('hId').value=nextId($('hYear').value);});
+$('hId').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase();});
+
+function drawPhoto(){const u=$('hPhoto').value.trim();$('hPhotoPrev').classList.toggle('hide',!u);if(u)$('hPhotoPrev').src=u;}
+$('hPhoto').addEventListener('input',drawPhoto);
+function drawGallery(){
+  $('hGal').innerHTML=GALLERY.map((u,i)=>`<div><img src="${esc(u)}" alt=""><button type="button" data-rm="${i}" title="Remove">×</button></div>`).join('');
+}
+$('hGal').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){GALLERY.splice(+b.dataset.rm,1);drawGallery();}});
+
+/* shrink big phone photos before upload: longest side 1600px, JPEG */
+async function shrink(file,max=1600){
+  if(!/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)) return file;
+  try{
+    const bmp=await createImageBitmap(file);
+    const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    if(k===1&&file.size<900000) return file;
+    const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.86));
+  }catch(_){return file;}
+}
+async function upload(file){
+  const id=($('hId').value||'misc').replace(/[^A-Z0-9-]/gi,'');
+  const blob=await shrink(file);
+  const ext=blob.type==='image/jpeg'?'jpg':(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const path=`${id}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+  const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:blob.type||file.type,upsert:false});
+  if(error) throw error;
+  return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+$('hPhotoFile').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  say('mHon','Uploading photo…','info');
+  try{$('hPhoto').value=await upload(f);drawPhoto();say('mHon','Photo uploaded. Press Save to keep it.','ok');}
+  catch(x){say('mHon','Photo upload failed: '+x.message,'err');}
+});
+$('hGalFile').addEventListener('change',async e=>{
+  const files=[...e.target.files]; if(!files.length) return;
+  let done=0;
+  for(const f of files){
+    say('mHon',`Uploading gallery photo ${done+1} of ${files.length}…`,'info');
+    try{GALLERY.push(await upload(f));drawGallery();done++;}
+    catch(x){say('mHon','Upload failed: '+x.message,'err');return;}
+  }
+  e.target.value=''; say('mHon',`${done} photo(s) added. Press Save to keep them.`,'ok');
+});
+
+$('fHon').addEventListener('submit',async e=>{
+  e.preventDefault(); hush('mHon');
+  const rec={
+    id:$('hId').value.trim().toUpperCase(), name:$('hName').value.trim(), honour:$('hHonour').value, year:$('hYear').value.trim(),
+    profession:$('hProf').value.trim()||null, city:$('hCity').value.trim()||null, citation:$('hCite').value.trim()||null,
+    photo_url:$('hPhoto').value.trim()||null, video_url:$('hVideo').value.trim()||null, gallery:GALLERY,
+    nomination_ref:$('hNom').value.trim().toUpperCase()||null, published:$('hPub').checked
+  };
+  for(const k of ['photo_url','video_url']) if(rec[k]&&!/^https:\/\//i.test(rec[k])) return say('mHon','Links must start with https://','err');
+  if(rec.nomination_ref&&NOMS.length&&!NOMS.some(n=>n.ref===rec.nomination_ref)) return say('mHon','No nomination has the ref '+rec.nomination_ref+'. Clear that field or fix it.','err');
+  busy($('bSave'),true,'Saving…');
+  let res;
+  if(EDITING){ const {id,...rest}=rec; res=await sb.from('issued').update(rest).eq('id',EDITING).select(); }
+  else res=await sb.from('issued').insert(rec).select();
+  busy($('bSave'),false,'Save honoree');
+  if(res.error) return say('mHon',/duplicate|unique/i.test(res.error.message)?'Certificate ID '+rec.id+' is already used. Pick another.':'Could not save: '+res.error.message,'err');
+  if(rec.nomination_ref&&!EDITING){
+    await sb.from('nominations').update({status:'approved'}).eq('ref',rec.nomination_ref).neq('status','approved');
+    loadNoms();
+  }
+  EDITING=rec.id; $('hId').readOnly=true; $('editTitle').textContent='Edit '+rec.name; $('tabEdit').textContent='Editing '+rec.id;
+  setLinks(rec.id); await loadHonorees();
+  say('mHon',`Saved. The certificate QR code should link to: ${profileUrl(rec.id)}`,'ok');
+});
+$('bCopy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(profileUrl(EDITING));$('bCopy').textContent='Copied ✓';setTimeout(()=>$('bCopy').textContent='Copy QR link',1500);}
+  catch(_){prompt('Copy this link:',profileUrl(EDITING));}
+});
+
+boot();
+</script>
+</body>
+</html>
