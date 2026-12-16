@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://nygsftbcfhwblcfuucdx.supabase.co wss://nygsftbcfhwblcfuucdx.supabase.co https://api.pwnedpasswords.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a070b">
+<title>Your account · Bhaktivedanta Awards</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/cinzel-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/cinzel-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  --night:#3a0b11;--night-2:#2a070b;--night-3:#22060a;--wine:#4a0f14;--crimson:#7a1d26;
+  --gold:#d6a84c;--gold-hi:#f3d890;--gold-lo:#8a5c16;--gold-2:#e8c877;--gold-3:#9a6f22;
+  --ivory:#f6ecd9;--text:#d8c7aa;--muted:#a8937a;--paper:#fbf8f2;--ink:#24110e;--ink-2:#6d5548;--maroon:#4a0f14;
+  --line:rgba(154,111,34,.26);--line-2:rgba(154,111,34,.55);--ok:#2f7a4a;--bad:#a3262f;
+  --ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night-2);-webkit-text-size-adjust:100%}
+body{min-height:100dvh;font:15px/1.55 Inter,system-ui,sans-serif;color:var(--ivory);
+  background:radial-gradient(1100px 760px at 18% 8%,#7a1d26 0%,#3a0b11 46%,#22060a 100%) fixed;overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23c9993f' stroke-opacity='.07'%3E%3Ccircle cx='45' cy='45' r='34'/%3E%3Ccircle cx='0' cy='0' r='34'/%3E%3Ccircle cx='90' cy='0' r='34'/%3E%3Ccircle cx='0' cy='90' r='34'/%3E%3Ccircle cx='90' cy='90' r='34'/%3E%3C/g%3E%3C/svg%3E")}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* top bar */
+.bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:22px 28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:40px;height:40px}
+.brand b{display:block;font:700 15px/1.1 Cinzel,serif;letter-spacing:.2em;color:var(--ivory)}
+.brand small{display:block;font:600 10.5px/1.4 Cinzel,serif;letter-spacing:.38em;color:var(--gold-2)}
+.back{font-size:13.5px;color:var(--text);text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(214,168,76,.22);transition:border-color .2s,color .2s}
+.back .hm{display:none}
+.back:hover{border-color:rgba(214,168,76,.5);color:var(--ivory)}
+
+/* layout */
+.stage{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:12px 28px 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;min-height:calc(100dvh - 94px)}
+.intro{max-width:480px;animation:rise .9s var(--ease) both}
+.emb{position:relative;width:92px;height:92px;margin-bottom:28px}
+.emb svg{width:100%;height:100%;filter:drop-shadow(0 10px 26px rgba(214,168,76,.25))}
+.emb:after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,240,200,.55) 50%,transparent 62%) -140% 0/260% 100% no-repeat;
+  -webkit-mask:radial-gradient(circle,#000 58%,transparent 60%);mask:radial-gradient(circle,#000 58%,transparent 60%);animation:sweep 6s var(--ease-io) 1.2s infinite}
+@keyframes sweep{0%{background-position:-140% 0}38%,100%{background-position:240% 0}}
+.eyebrow{font:600 11.5px/1 Cinzel,serif;letter-spacing:.3em;color:var(--gold-2);margin-bottom:16px}
+.intro h1{font:600 clamp(38px,4.6vw,56px)/1.04 'Cormorant Garamond',serif;color:var(--ivory);letter-spacing:-.005em}
+.intro h1 em{font-style:italic;background:linear-gradient(180deg,#fff2c4,#e2b65a 55%,#b0802c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{margin-top:18px;color:var(--text);font-size:16.5px;max-width:420px}
+.perks{list-style:none;margin-top:30px;display:grid;gap:14px}
+.perks li{display:flex;gap:12px;align-items:flex-start;color:var(--ivory);font-size:15px}
+.perks li i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(214,168,76,.55);display:grid;place-items:center;margin-top:1px}
+.perks li i:before{content:"";width:9px;height:5px;border-left:1.6px solid var(--gold-2);border-bottom:1.6px solid var(--gold-2);transform:translateY(-1px) rotate(-45deg)}
+.trust{margin-top:34px;display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{width:14px;height:14px;stroke:var(--gold-2);fill:none;stroke-width:1.6}
+
+/* card */
+.card{position:relative;width:100%;max-width:460px;justify-self:end;background:var(--paper);color:var(--ink);border-radius:22px;
+  border:1px solid rgba(214,168,76,.4);box-shadow:0 50px 110px -30px rgba(10,1,3,.75),0 2px 0 rgba(255,255,255,.6) inset;
+  padding:34px 34px 28px;animation:rise .8s var(--ease) .08s both;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.75}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.views{position:relative;transition:height .38s var(--ease)}
+.view{animation:viewIn .42s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view.out{animation:viewOut .16s ease-in both}
+@keyframes viewOut{to{opacity:0;transform:translateY(-6px)}}
+
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#f1e7d6;border-radius:14px;padding:4px;margin-bottom:26px}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:10px 0;font:600 14px Inter,sans-serif;color:var(--ink-2);cursor:pointer;border-radius:10px;transition:color .25s}
+.tabs button[aria-selected=true]{color:var(--maroon)}
+.tabs .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(60,20,10,.12),0 6px 16px -8px rgba(60,20,10,.25);transition:transform .42s var(--ease)}
+.tabs[data-at=signup] .pill{transform:translateX(100%)}
+
+h2{font:600 30px/1.1 'Cormorant Garamond',serif;color:var(--maroon)}
+.sub{margin-top:6px;color:var(--ink-2);font-size:14.5px}
+form{margin-top:22px;display:grid;gap:14px}
+.f{position:relative}
+.f input{width:100%;height:56px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:22px 16px 8px;font:500 15.5px Inter,sans-serif;color:var(--ink);outline:none;
+  transition:border-color .2s,box-shadow .25s}
+.f input::placeholder{color:transparent}
+.f label{position:absolute;left:16px;top:18px;font-size:15px;color:#8a7466;pointer-events:none;transform-origin:0 0;transition:transform .22s var(--ease),color .22s}
+.f input:focus{border-color:var(--gold-3);box-shadow:0 0 0 4px rgba(214,168,76,.2)}
+.f input:focus+label,.f input:not(:placeholder-shown)+label{transform:translateY(-11px) scale(.76);color:var(--gold-3)}
+.f input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 4px rgba(163,38,47,.12)}
+.f .eye{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;background:none;border-radius:10px;cursor:pointer;display:grid;place-items:center;color:#8a7466}
+.f .eye:hover{background:#f6efe3;color:var(--maroon)}
+.f .eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.f.pw input{padding-right:54px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px}
+.lnk{border:0;background:none;color:var(--maroon);font:600 13.5px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(74,15,20,.25);text-underline-offset:3px;padding:2px 0}
+.lnk:hover{text-decoration-color:var(--maroon)}
+.caps{font-size:12.5px;color:var(--gold-3);display:flex;align-items:center;gap:6px}
+
+.btn{text-decoration:none;position:relative;width:100%;height:54px;border:0;border-radius:13px;font:600 15.5px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  transition:transform .12s,box-shadow .3s,filter .2s,opacity .2s}
+.btn:active{transform:scale(.985)}
+.btn-gold{background:linear-gradient(180deg,#f3d890,#d6a84c);color:#1d0a06;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px -12px rgba(138,92,22,.8)}
+.btn-gold:hover{filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 30px -12px rgba(138,92,22,.85)}
+.btn-ghost{background:#fff;color:var(--maroon);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--line-2)}
+.btn-maroon{background:var(--maroon);color:#fbf1dc}
+.btn[disabled]{opacity:.65;cursor:default}
+.btn .spin{display:none;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+.btn.busy .spin{display:block}.btn.busy .t{opacity:.85}
+@keyframes spin{to{transform:rotate(360deg)}}
+.or{display:flex;align-items:center;gap:12px;color:#9a8576;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:4px 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+
+.msg{display:none;gap:10px;align-items:flex-start;font-size:13.5px;border-radius:12px;padding:11px 13px;line-height:1.45}
+.msg.show{display:flex;animation:viewIn .3s var(--ease) both}
+.msg.err{background:#fbecec;color:#7d1d24;border:1px solid rgba(163,38,47,.2)}
+.msg.ok{background:#edf6ef;color:#1f5a35;border:1px solid rgba(47,122,74,.2)}
+.msg.info{background:#f6efe2;color:#5b4318;border:1px solid var(--line)}
+.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+
+/* password strength */
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:-4px}
+.meter i{height:4px;border-radius:4px;background:#eadfcc;transition:background-color .35s}
+.meter[data-s="1"] i:nth-child(-n+1){background:#c0392b}
+.meter[data-s="2"] i:nth-child(-n+2){background:#d98a2b}
+.meter[data-s="3"] i:nth-child(-n+3){background:#c9a43a}
+.meter[data-s="4"] i{background:#3d8a57}
+.hint{font-size:12.5px;color:var(--ink-2);min-height:18px;display:flex;justify-content:space-between;gap:10px}
+.hint b{font-weight:600}
+.hint .br.bad{color:var(--bad)}.hint .br.good{color:var(--ok)}
+
+/* code boxes */
+.code{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:6px}
+.code input{min-width:0;width:100%;height:60px;text-align:center;font:600 28px/1 'Cormorant Garamond',serif;color:var(--maroon);border:1px solid var(--line);border-radius:13px;background:#fff;outline:none;caret-color:var(--gold-3);transition:border-color .2s,box-shadow .25s,transform .2s}
+.code input:focus{border-color:var(--gold-3);box-shadow:0 0 0 4px rgba(214,168,76,.2);transform:translateY(-1px)}
+.code input.filled{border-color:var(--gold-3)}
+.mail{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 12px;border-radius:999px;background:#f3ead9;font-size:13.5px;color:var(--maroon);font-weight:600}
+
+/* success tick */
+.tick{width:64px;height:64px;margin:4px auto 14px;display:block}
+.tick circle{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:190;stroke-dashoffset:190;animation:draw .7s var(--ease) forwards}
+.tick path{fill:none;stroke:var(--maroon);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s var(--ease) .45s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.center{text-align:center}
+
+.legal{margin-top:20px;font-size:12px;color:#8a7466;text-align:center;line-height:1.5}
+.switch{margin-top:18px;text-align:center;font-size:14px;color:var(--ink-2)}
+
+/* signed-in: profile */
+body.member .stage{grid-template-columns:1fr;max-width:820px;gap:0;align-items:start;min-height:auto;padding-top:8px}
+body.member .intro{display:none}
+body.member .card{max-width:none;justify-self:stretch;padding:0;background:transparent;border:0;box-shadow:none;color:var(--ivory);overflow:visible}
+body.member .card:before{display:none}
+.me{display:flex;align-items:center;gap:20px;padding:6px 0 26px}
+.av{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:600 28px/1 'Cormorant Garamond',serif;color:var(--gold-hi);
+  background:radial-gradient(circle at 50% 35%,#86222c,#2a070a 72%);box-shadow:inset 0 0 0 1.5px var(--gold),inset 0 0 0 4px rgba(28,4,7,.9),0 18px 40px -16px rgba(0,0,0,.6)}
+.me h1{font:600 clamp(30px,4vw,40px)/1.05 'Cormorant Garamond',serif;color:var(--ivory)}
+.me .em{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--text);font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:999px}
+.badge.ok{background:rgba(61,138,87,.18);color:#9fd6b0;border:1px solid rgba(61,138,87,.4)}
+.badge.wait{background:rgba(214,168,76,.14);color:var(--gold-2);border:1px solid rgba(214,168,76,.35)}
+.badge.adm{background:rgba(214,168,76,.18);color:var(--gold-hi);border:1px solid rgba(214,168,76,.5)}
+.seg{display:flex;gap:6px;border-bottom:1px solid rgba(214,168,76,.18);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+.seg button{border:0;background:none;color:var(--text);font:600 14px Inter,sans-serif;padding:12px 4px;margin-right:18px;cursor:pointer;position:relative;white-space:nowrap}
+.seg button[aria-selected=true]{color:var(--ivory)}
+.seg button[aria-selected=true]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--gold-hi),var(--gold));border-radius:2px;animation:grow .35s var(--ease)}
+@keyframes grow{from{transform:scaleX(.2);opacity:0}}
+.panel{animation:viewIn .4s var(--ease) both}
+.box{background:var(--paper);color:var(--ink);border-radius:18px;border:1px solid rgba(214,168,76,.35);padding:24px;box-shadow:0 30px 70px -36px rgba(0,0,0,.7)}
+.box+.box{margin-top:16px}
+.box h3{font:600 22px/1.2 'Cormorant Garamond',serif;color:var(--maroon)}
+.box p.d{color:var(--ink-2);font-size:14px;margin-top:4px}
+.noms{display:grid;gap:12px;margin-top:16px}
+.nom{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s,transform .2s}
+.nom:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.nom b{font:600 17px/1.25 'Cormorant Garamond',serif;color:var(--maroon)}
+.nom small{grid-column:1;color:var(--ink-2);font-size:13px}
+.nom .st{grid-row:1/3;grid-column:2;text-align:right}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.chip.review{background:#f3ead9;color:#6b4f19}.chip.selected{background:#fff1cc;color:#7a5410}.chip.paid{background:#e9f1fb;color:#1f4f7a}
+.chip.approved{background:#e5f3ea;color:#1f5a35}.chip.declined{background:#f4ecec;color:#7d1d24}
+.nom .go{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--maroon)}
+.empty{text-align:center;padding:28px 10px 8px;color:var(--ink-2)}
+.empty svg{width:54px;height:54px;opacity:.8;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.actions .btn{width:auto;padding:0 22px;height:48px}
+.adm-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fineprint{margin-top:26px;text-align:center;font-size:12.5px;color:var(--muted)}
+.fineprint a{color:var(--gold-2)}
+
+.skel{height:66px;border-radius:14px;background:linear-gradient(90deg,#f1e8d8 0%,#faf4ea 50%,#f1e8d8 100%) 0 0/200% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+@media (max-width:960px){
+  .stage{grid-template-columns:1fr;gap:34px;padding-top:0;min-height:auto}
+  .intro{max-width:none;text-align:center;margin:0 auto}
+  .emb{margin:0 auto 18px;width:72px;height:72px}
+  .intro p{margin-left:auto;margin-right:auto}
+  .perks,.trust{display:none}
+  .card{justify-self:center}
+}
+@media (max-width:520px){
+  .bk{display:none}.back .hm{display:inline}.brand svg{width:34px;height:34px}.brand b{font-size:13px}
+  .bar{padding:16px 18px}.stage{padding:0 14px 40px}
+  .intro h1{font-size:34px}.intro p{font-size:15px}
+  .card{padding:26px 20px 22px;border-radius:20px}
+  .code{gap:6px}.code input{height:54px;font-size:25px}
+  .grid2{grid-template-columns:1fr}
+  .nom{grid-template-columns:1fr}.nom .st{grid-row:auto;grid-column:1;text-align:left;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:4px}.nom .go{margin-top:0}
+  .me{gap:14px}.av{width:62px;height:62px;font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bg-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e4810"/><stop offset=".2" stop-color="#e9cd86"/><stop offset=".42" stop-color="#b8862e"/><stop offset=".6" stop-color="#fff2c4"/><stop offset=".8" stop-color="#a87a2a"/><stop offset="1" stop-color="#5a3a0c"/></linearGradient><linearGradient id="bg-crown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbea"/><stop offset=".28" stop-color="#f8e2a0"/><stop offset=".62" stop-color="#d9a94a"/><stop offset="1" stop-color="#8c5f18"/></linearGradient><linearGradient id="bg-lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8dc"/><stop offset=".2" stop-color="#f7de96"/><stop offset=".5" stop-color="#dcae4f"/><stop offset=".8" stop-color="#a8761f"/><stop offset="1" stop-color="#704610"/></linearGradient><linearGradient id="bg-shade" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efcf7f"/><stop offset=".35" stop-color="#c08d35"/><stop offset=".7" stop-color="#875a16"/><stop offset="1" stop-color="#4a2d08"/></linearGradient><symbol id="lotus" viewBox="0 0 200 200"><g fill="url(#bg-band)"><path d="M100.0 34.0 L102.6 24.9 L100.0 10.0 L97.4 24.9Z"/><path d="M128.9 48.7 L133.7 43.4 L136.8 32.5 L130.1 41.7Z"/><path d="M71.1 48.7 L69.9 41.7 L63.2 32.5 L66.3 43.4Z"/><path d="M152.0 67.4 L158.6 64.7 L166.2 56.3 L156.2 61.6Z"/><path d="M48.0 67.4 L43.8 61.6 L33.8 56.3 L41.4 64.7Z"/></g><path d="M100 130C72 132 46 117 34 90L100 130Z" fill="url(#bg-shade)" stroke="#3d2405" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"/><path d="M100 130C88 106 64 89 34 90L100 130Z" fill="url(#bg-lit)" stroke="#3d2405" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"/><path d="M100 130C78 120 63 94 68 58L100 130Z" fill="url(#bg-lit)" stroke="#3d2405" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"/><path d="M100 130C103 104 92 76 68 58L100 130Z" fill="url(#bg-shade)" stroke="#3d2405" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"/><g transform="matrix(-1 0 0 1 200 0)"><path d="M100 130C72 132 46 117 34 90L100 130Z" fill="url(#bg-shade)" stroke="#3d2405" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"/><path d="M100 130C88 106 64 89 34 90L100 130Z" fill="url(#bg-lit)" stroke="#3d2405" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"/><path d="M100 130C78 120 63 94 68 58L100 130Z" fill="url(#bg-lit)" stroke="#3d2405" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"/><path d="M100 130C103 104 92 76 68 58L100 130Z" fill="url(#bg-shade)" stroke="#3d2405" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"/></g><path d="M100 130C79 108 79 66 100 34L100 130Z" fill="url(#bg-crown)" stroke="#3d2405" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"/><path d="M100 130C121 108 121 66 100 34L100 130Z" fill="url(#bg-shade)" stroke="#3d2405" stroke-opacity=".28" stroke-width=".7" stroke-linejoin="round"/><path d="M100 46C93 66 93 96 99 118C96 95 96 67 100 46Z" fill="#fff" opacity=".35"/><path d="M93 54q.9 4.5 5 5q-4.1.6-5 5q-.9-4.4-5-5q4.1-.5 5-5z" fill="#fffdf0" opacity=".9"/><path d="M42 142Q100 127 158 142Q100 151 42 142Z" fill="url(#bg-band)"/><path d="M60 156Q100 146 140 156Q100 163 60 156Z" fill="url(#bg-band)" opacity=".75"/></symbol></defs></svg>
+
+<header class="bar">
+  <a class="brand" href="./" aria-label="Bhaktivedanta Awards home"><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span></a>
+  <a class="back" href="./"><span class="bk">← Back to site</span><span class="hm">← Home</span></a>
+</header>
+
+<main class="stage">
+  <section class="intro" aria-hidden="false">
+    <div class="emb"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lotus"/></svg></div>
+    <div class="eyebrow">MEMBERS</div>
+    <h1>Your honours,<br><em>in one place.</em></h1>
+    <p>Sign in to follow your nominations, find your certificates and keep your details up to date.</p>
+    <ul class="perks">
+      <li><i></i>Follow every nomination as it is reviewed</li>
+      <li><i></i>Your certificate and honoree page, always a tap away</li>
+      <li><i></i>Private by design: only you can see your details</li>
+    </ul>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Encrypted sessions</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Breached-password screening</span>
+    </div>
+  </section>
+
+  <section class="card" id="card" aria-live="polite">
+    <div class="views" id="views">
+
+      <!-- loading -->
+      <div class="view" data-view="loading"><div class="skel"></div><div class="skel" style="margin-top:12px"></div><div class="skel" style="margin-top:12px;height:54px"></div></div>
+
+      <!-- sign in / create account -->
+      <div class="view" data-view="auth" hidden>
+        <div class="tabs" id="tabs" role="tablist" data-at="signin">
+          <span class="pill" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tabIn" aria-selected="true" aria-controls="paneIn">Sign in</button>
+          <button type="button" role="tab" id="tabUp" aria-selected="false" aria-controls="paneUp">Create account</button>
+        </div>
+
+        <div id="paneIn" role="tabpanel" aria-labelledby="tabIn">
+          <h2>Welcome back</h2>
+          <p class="sub">Sign in with your email and password.</p>
+          <form id="fIn" novalidate>
+            <div class="f"><input id="inEmail" type="email" name="email" placeholder=" " autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required><label for="inEmail">Email</label></div>
+            <div class="f pw"><input id="inPass" type="password" name="password" placeholder=" " autocomplete="current-password" required><label for="inPass">Password</label>
+              <button type="button" class="eye" aria-label="Show password" data-eye="inPass"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            <div class="row"><span class="caps" id="capsIn" hidden>⇪ Caps Lock is on</span><span></span><button type="button" class="lnk" data-go="forgot">Forgot password?</button></div>
+            <div class="msg" id="mIn" role="alert"></div>
+            <button class="btn btn-gold" id="bIn" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Sign in</span></button>
+            <div class="or">or</div>
+            <button class="btn btn-ghost" id="bCode" type="button"><span class="spin" aria-hidden="true"></span><span class="t">Email me a one-time code</span></button>
+          </form>
+        </div>
+
+        <div id="paneUp" role="tabpanel" aria-labelledby="tabUp" hidden>
+          <h2>Create your account</h2>
+          <p class="sub">It's free, and takes less than a minute.</p>
+          <form id="fUp" novalidate>
+            <div class="f"><input id="upName" type="text" name="name" placeholder=" " autocomplete="name" maxlength="120" required><label for="upName">Full name</label></div>
+            <div class="f"><input id="upEmail" type="email" name="email" placeholder=" " autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required><label for="upEmail">Email</label></div>
+            <div class="f pw"><input id="upPass" type="password" name="new-password" placeholder=" " autocomplete="new-password" minlength="10" required><label for="upPass">Choose a password</label>
+              <button type="button" class="eye" aria-label="Show password" data-eye="upPass"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            <div class="meter" id="upMeter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="hint"><span id="upHint">At least 10 characters. A short phrase works well.</span><span class="br" id="upBreach"></span></div>
+            <span class="caps" id="capsUp" hidden>⇪ Caps Lock is on</span>
+            <div class="msg" id="mUp" role="alert"></div>
+            <button class="btn btn-gold" id="bUp" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Create account</span></button>
+          </form>
+          <p class="legal">By creating an account you agree to be contacted about your nominations. We never sell or share your details.</p>
+        </div>
+      </div>
+
+      <!-- one-time code -->
+      <div class="view" data-view="code" hidden>
+        <h2 id="codeTitle">Check your email</h2>
+        <p class="sub" id="codeSub">Enter the 6-digit code we sent, or tap the button in the email.</p>
+        <span class="mail" id="codeMail"></span>
+        <form id="fCode" novalidate>
+          <div class="code" id="codeBoxes" role="group" aria-label="6-digit code">
+            <input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          </div>
+          <div class="msg" id="mCode" role="alert"></div>
+          <button class="btn btn-gold" id="bVerify" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Verify and continue</span></button>
+          <div class="row"><button type="button" class="lnk" data-go="auth">Use a different email</button><button type="button" class="lnk" id="bResend">Resend code</button></div>
+        </form>
+      </div>
+
+      <!-- forgot password -->
+      <div class="view" data-view="forgot" hidden>
+        <h2>Reset your password</h2>
+        <p class="sub">Enter your email and we'll send you a secure link to choose a new one.</p>
+        <form id="fForgot" novalidate>
+          <div class="f"><input id="fgEmail" type="email" placeholder=" " autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required><label for="fgEmail">Email</label></div>
+          <div class="msg" id="mForgot" role="alert"></div>
+          <button class="btn btn-gold" id="bForgot" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Send reset link</span></button>
+          <div class="center"><button type="button" class="lnk" data-go="auth">← Back to sign in</button></div>
+        </form>
+      </div>
+
+      <!-- generic "sent" / done -->
+      <div class="view center" data-view="sent" hidden>
+        <svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg>
+        <h2 id="sentTitle">Check your inbox</h2>
+        <p class="sub" id="sentSub"></p>
+        <div style="margin-top:22px"><button type="button" class="btn btn-ghost" data-go="auth">Back to sign in</button></div>
+      </div>
+
+      <!-- choose a new password (after a reset link) -->
+      <div class="view" data-view="reset" hidden>
+        <h2>Choose a new password</h2>
+        <p class="sub">You're signed in securely. Pick a new password to finish.</p>
+        <form id="fReset" novalidate>
+          <div class="f pw"><input id="rsPass" type="password" placeholder=" " autocomplete="new-password" minlength="10" required><label for="rsPass">New password</label>
+            <button type="button" class="eye" aria-label="Show password" data-eye="rsPass"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <div class="meter" id="rsMeter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="hint"><span id="rsHint">At least 10 characters.</span><span class="br" id="rsBreach"></span></div>
+          <div class="msg" id="mReset" role="alert"></div>
+          <button class="btn btn-gold" id="bReset" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Save new password</span></button>
+        </form>
+      </div>
+
+      <!-- member area -->
+      <div class="view" data-view="profile" hidden>
+        <div class="me">
+          <div class="av" id="pAv" aria-hidden="true">·</div>
+          <div><h1 id="pName">Namaste</h1><div class="em"><span id="pEmail"></span><span class="badge ok" id="pVer" hidden>✓ Verified</span><span class="badge adm" id="pAdm" hidden>Admin</span></div></div>
+        </div>
+        <div class="seg" role="tablist" id="seg">
+          <button type="button" role="tab" aria-selected="true" data-tab="noms">My nominations</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="details">My details</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="security">Security</button>
+        </div>
+
+        <div class="panel" data-panel="noms">
+          <div class="box adm-cta" id="admBox" hidden>
+            <div><h3>Admin dashboard</h3><p class="d">Review nominations, select honorees and reply on WhatsApp.</p></div>
+            <a class="btn btn-maroon" href="admin.html" style="width:auto;padding:0 22px;height:48px">Open dashboard →</a>
+          </div>
+          <div class="box">
+            <h3>My nominations</h3>
+            <p class="d">Nominations made with your email appear here, with their live status.</p>
+            <div class="noms" id="noms"><div class="skel"></div></div>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="details" hidden>
+          <div class="box">
+            <h3>My details</h3>
+            <p class="d">Used only to contact you about your nominations. Never shared.</p>
+            <form id="fDetails" novalidate>
+              <div class="f"><input id="dName" type="text" placeholder=" " autocomplete="name" maxlength="120"><label for="dName">Full name</label></div>
+              <div class="grid2">
+                <div class="f"><input id="dPhone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" maxlength="20"><label for="dPhone">WhatsApp number</label></div>
+                <div class="f"><input id="dCity" type="text" placeholder=" " autocomplete="address-level2" maxlength="80"><label for="dCity">City</label></div>
+              </div>
+              <div class="msg" id="mDetails" role="alert"></div>
+              <div class="actions"><button class="btn btn-gold" id="bDetails" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Save changes</span></button></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="security" hidden>
+          <div class="box">
+            <h3>Change password</h3>
+            <p class="d">Choose a password you don't use anywhere else.</p>
+            <form id="fPw" novalidate>
+              <div class="f pw"><input id="pwNew" type="password" placeholder=" " autocomplete="new-password" minlength="10"><label for="pwNew">New password</label>
+                <button type="button" class="eye" aria-label="Show password" data-eye="pwNew"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <div class="meter" id="pwMeter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="hint"><span id="pwHint">At least 10 characters.</span><span class="br" id="pwBreach"></span></div>
+              <div class="msg" id="mPw" role="alert"></div>
+              <div class="actions"><button class="btn btn-gold" id="bPw" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Update password</span></button></div>
+            </form>
+          </div>
+          <div class="box">
+            <h3>Sessions</h3>
+            <p class="d">Signed in on a shared or lost device? Sign out everywhere at once.</p>
+            <div class="actions" style="margin-top:14px">
+              <button class="btn btn-ghost" id="bOut" type="button"><span class="spin" aria-hidden="true"></span><span class="t">Sign out</span></button>
+              <button class="btn btn-ghost" id="bOutAll" type="button"><span class="spin" aria-hidden="true"></span><span class="t">Sign out of all devices</span></button>
+            </div>
+          </div>
+          <div class="box">
+            <h3>Delete account</h3>
+            <p class="d">We'll remove your account and details within 7 days. Certificates already issued stay verifiable.</p>
+            <div class="actions" style="margin-top:14px"><a class="btn btn-ghost" id="bDelete" href="#">Request deletion</a></div>
+          </div>
+        </div>
+        <p class="fineprint">Need help? <a href="mailto:hello@bhaktivedantaawards.com">hello@bhaktivedantaawards.com</a></p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<script src="vendor/auth.2.120.1.js"></script>
+<script>
+(() => {
+'use strict';
+const API = 'https://nygsftbcfhwblcfuucdx.supabase.co', KEY = 'sb_publishable_AgzHslvNbo4YnW1mOzXpKA_pxZSusMx';
+const RET = location.origin + location.pathname;                     // every email link comes back to this page
+const sb = window.supabase.createClient(API, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+const $ = id => document.getElementById(id);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const state = { email: '', codeMode: 'signin', resendAt: 0, view: 'loading', user: null };
+
+/* ---------- views with a smooth height morph ---------- */
+const views = $('views');
+async function show(name, focus = true) {
+  if (state.view === name) return;
+  const cur = views.querySelector(`.view[data-view="${state.view}"]`), next = views.querySelector(`.view[data-view="${name}"]`);
+  const h0 = views.offsetHeight;
+  if (cur && !REDUCE) { cur.classList.add('out'); await new Promise(r => setTimeout(r, 150)); }
+  if (cur) { cur.hidden = true; cur.classList.remove('out'); }
+  document.body.classList.toggle('member', name === 'profile');
+  next.hidden = false; state.view = name;
+  if (!REDUCE && cur && name !== 'profile') {
+    const h1 = views.offsetHeight; views.style.height = h0 + 'px'; views.offsetHeight; views.style.height = h1 + 'px';
+    setTimeout(() => { views.style.height = ''; }, 400);
+  }
+  next.style.animation = 'none'; next.offsetHeight; next.style.animation = '';
+  if (focus) { const f = next.querySelector('input:not([type=hidden]):not([hidden]), h2, h1'); if (f && f.tagName === 'INPUT' && matchMedia('(hover:hover)').matches) f.focus({ preventScroll: true }); }
+  scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); clearMsgs(); show(g.dataset.go); } });
+
+/* ---------- tabs ---------- */
+function tab(which) {
+  const up = which === 'signup';
+  $('tabs').dataset.at = up ? 'signup' : 'signin';
+  $('tabIn').setAttribute('aria-selected', !up); $('tabUp').setAttribute('aria-selected', up);
+  const h0 = views.offsetHeight;
+  $('paneIn').hidden = up; $('paneUp').hidden = !up;
+  const pane = up ? $('paneUp') : $('paneIn'); pane.style.animation = 'none'; pane.offsetHeight; pane.style.animation = 'viewIn .38s cubic-bezier(.16,1,.3,1) both';
+  if (!REDUCE) { const h1 = views.offsetHeight; views.style.height = h0 + 'px'; views.offsetHeight; views.style.height = h1 + 'px'; setTimeout(() => views.style.height = '', 400); }
+  // carry the email across
+  if (up && !$('upEmail').value) $('upEmail').value = $('inEmail').value; if (!up && !$('inEmail').value) $('inEmail').value = $('upEmail').value;
+  clearMsgs(); if (matchMedia('(hover:hover)').matches) (up ? $('upName') : $('inEmail')).focus({ preventScroll: true });
+  history.replaceState(null, '', up ? '#create' : location.pathname + location.search);
+}
+$('tabIn').onclick = () => tab('signin'); $('tabUp').onclick = () => tab('signup');
+$('tabs').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { tab($('tabs').dataset.at === 'signin' ? 'signup' : 'signin'); (($('tabs').dataset.at === 'signin') ? $('tabIn') : $('tabUp')).focus(); } });
+
+/* ---------- small helpers ---------- */
+function msg(id, text, kind = 'err') { const m = $(id); m.className = 'msg show ' + kind; m.textContent = text; if (kind === 'err' && !REDUCE) { const f = m.closest('form'); if (f) { f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake'); } } }
+function clearMsgs() { document.querySelectorAll('.msg').forEach(m => { m.className = 'msg'; m.textContent = ''; }); document.querySelectorAll('[aria-invalid]').forEach(i => i.removeAttribute('aria-invalid')); }
+function busy(btn, on) { btn.classList.toggle('busy', on); btn.disabled = on; }
+const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const bad = (input, id, text) => { input.setAttribute('aria-invalid', 'true'); input.focus(); msg(id, text); return false; };
+document.querySelectorAll('[data-eye]').forEach(b => b.addEventListener('click', () => {
+  const i = $(b.dataset.eye), show = i.type === 'password'; i.type = show ? 'text' : 'password';
+  b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  b.innerHTML = show ? '<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  i.focus();
+}));
+function caps(input, flag) { const f = e => { if (e.getModifierState) $(flag).hidden = !e.getModifierState('CapsLock'); }; input.addEventListener('keydown', f); input.addEventListener('keyup', f); input.addEventListener('blur', () => $(flag).hidden = true); }
+caps($('inPass'), 'capsIn'); caps($('upPass'), 'capsUp');
+function friendly(err, fallback) {
+  const m = (err && (err.message || '')) + '';
+  if (err && (err.status === 429 || /rate limit|too many/i.test(m))) return 'Too many attempts just now. Please wait a minute and try again.';
+  if (/network|fetch/i.test(m)) return 'We couldn\'t reach the server. Check your internet connection and try again.';
+  if (/weak|pwned|leaked|compromised/i.test(m)) return 'That password is too easy to guess or has appeared in a data breach. Please choose another.';
+  if (/expired|invalid.*(otp|token)|token.*(expired|invalid)/i.test(m)) return 'That code has expired or is not correct. Request a new one and try again.';
+  return fallback;
+}
+
+/* ---------- password strength + breach screening (k-anonymity: only 5 characters of a hash ever leave this device) ---------- */
+const COMMON = /^(password|passw0rd|qwerty|abc123|letmein|welcome|admin|iloveyou|monkey|dragon|sunshine|krishna|harekrishna|india|bharat|jaishreeram|om namah|12345|123456|1234567|12345678|123456789|111111|000000)/i;
+function strength(pw, ctx = []) {
+  if (!pw) return { s: 0, tip: '' };
+  let pool = 0; if (/[a-z]/.test(pw)) pool += 26; if (/[A-Z]/.test(pw)) pool += 26; if (/\d/.test(pw)) pool += 10; if (/[^A-Za-z0-9]/.test(pw)) pool += 33;
+  let bits = pw.length * Math.log2(Math.max(pool, 1));
+  if (/(.)\1{2,}/.test(pw)) bits -= 12; if (/(?:0123|1234|2345|3456|4567|5678|6789|abcd|bcde|cdef|qwer|asdf|zxcv)/i.test(pw)) bits -= 14;
+  if (COMMON.test(pw.replace(/[^a-z0-9 ]/gi, ''))) bits -= 30;
+  for (const c of ctx) if (c && c.length >= 3 && pw.toLowerCase().includes(c.toLowerCase())) bits -= 20;
+  const s = pw.length < 10 ? 1 : bits < 45 ? 1 : bits < 60 ? 2 : bits < 80 ? 3 : 4;
+  const tip = pw.length < 10 ? `${10 - pw.length} more character${pw.length === 9 ? '' : 's'} needed.` : s < 3 ? 'Add a few more words or mix in numbers and symbols.' : s === 3 ? 'Good password.' : 'Excellent password.';
+  return { s, tip };
+}
+const breachCache = new Map();
+async function breached(pw) {
+  if (breachCache.has(pw)) return breachCache.get(pw);
+  const d = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(pw));
+  const hex = [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  const r = await fetch('https://api.pwnedpasswords.com/range/' + hex.slice(0, 5), { headers: { 'Add-Padding': 'true' }, referrerPolicy: 'no-referrer' });
+  if (!r.ok) throw new Error('hibp');
+  const hit = (await r.text()).split('\n').some(l => { const [suf, n] = l.trim().split(':'); return suf === hex.slice(5) && +n > 0; });
+  breachCache.set(pw, hit); return hit;
+}
+function wireStrength(input, meter, hint, br, ctx) {
+  let t = 0; const st = { ok: false, breached: false };
+  input.addEventListener('input', () => {
+    const v = input.value, r = strength(v, ctx());
+    $(meter).dataset.s = v ? r.s : 0; $(hint).textContent = v ? r.tip : 'At least 10 characters. A short phrase works well.';
+    st.ok = v.length >= 10 && r.s >= 2; st.breached = false; $(br).textContent = ''; $(br).className = 'br';
+    clearTimeout(t); if (v.length < 10) return;
+    t = setTimeout(async () => {
+      $(br).textContent = 'Checking…';
+      try { const hit = await breached(v); if (input.value !== v) return; st.breached = hit;
+        $(br).textContent = hit ? 'Found in a data breach' : '✓ Not in known breaches'; $(br).className = 'br ' + (hit ? 'bad' : 'good'); }
+      catch (_) { $(br).textContent = ''; }
+    }, 450);
+  });
+  return st;
+}
+const upPw = wireStrength($('upPass'), 'upMeter', 'upHint', 'upBreach', () => [$('upEmail').value.split('@')[0], ...$('upName').value.split(/\s+/)]);
+const rsPw = wireStrength($('rsPass'), 'rsMeter', 'rsHint', 'rsBreach', () => [state.email.split('@')[0]]);
+const chPw = wireStrength($('pwNew'), 'pwMeter', 'pwHint', 'pwBreach', () => [state.email.split('@')[0]]);
+async function pwGate(input, st, msgId) {
+  if (input.value.length < 10) return bad(input, msgId, 'Please use at least 10 characters.');
+  if (!st.ok) return bad(input, msgId, 'That password is easy to guess. Add a few more words, numbers or symbols.');
+  try { if (await breached(input.value)) return bad(input, msgId, 'This password has appeared in a known data breach, so it isn\'t safe. Please choose a different one.'); } catch (_) {}
+  return true;
+}
+
+/* ---------- sign in ---------- */
+$('fIn').addEventListener('submit', async e => {
+  e.preventDefault(); clearMsgs();
+  const email = $('inEmail').value.trim().toLowerCase(), password = $('inPass').value;
+  if (!validEmail(email)) return bad($('inEmail'), 'mIn', 'Please enter a valid email address.');
+  if (!password) return bad($('inPass'), 'mIn', 'Please enter your password.');
+  busy($('bIn'), true);
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  busy($('bIn'), false);
+  if (!error) return;                                   // onAuthStateChange opens the member area
+  if (/confirm/i.test(error.message)) { state.email = email; await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: RET } }).catch(() => {}); return openCode('signup', 'Verify your email first', 'Your account is almost ready. Enter the 6-digit code we just sent, or tap the button in the email.'); }
+  msg('mIn', friendly(error, 'That email and password don\'t match. Try again, or sign in with a one-time code.'));
+  $('inPass').select();
+});
+$('bCode').addEventListener('click', async () => {
+  clearMsgs(); const email = $('inEmail').value.trim().toLowerCase();
+  if (!validEmail(email)) return bad($('inEmail'), 'mIn', 'Enter your email above first, then tap "Email me a one-time code".');
+  busy($('bCode'), true); state.email = email;
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: RET } });
+  busy($('bCode'), false);
+  if (error && (error.status === 429 || /rate/i.test(error.message))) return msg('mIn', friendly(error));
+  openCode('signin', 'Check your email', 'If an account exists for this email, we\'ve sent a 6-digit code. Enter it below, or tap the button in the email.');
+});
+
+/* ---------- create account ---------- */
+$('fUp').addEventListener('submit', async e => {
+  e.preventDefault(); clearMsgs();
+  const name = $('upName').value.trim().replace(/\s+/g, ' '), email = $('upEmail').value.trim().toLowerCase(), password = $('upPass').value;
+  if (name.length < 2) return bad($('upName'), 'mUp', 'Please enter your full name.');
+  if (!validEmail(email)) return bad($('upEmail'), 'mUp', 'Please enter a valid email address.');
+  busy($('bUp'), true);
+  if (!(await pwGate($('upPass'), upPw, 'mUp'))) return busy($('bUp'), false);
+  const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name }, emailRedirectTo: RET } });
+  busy($('bUp'), false);
+  if (error) return msg('mUp', friendly(error, /registered|exists/i.test(error.message) ? 'An account with this email already exists. Try signing in instead.' : 'We couldn\'t create the account just now. Please try again.'));
+  if (data.session) return;                             // email confirmation is off: already signed in
+  state.email = email;
+  openCode('signup', 'Verify your email', 'We sent a 6-digit code to confirm it\'s really you. Enter it below, or tap the button in the email.');
+});
+
+/* ---------- one-time code ---------- */
+const boxes = [...$('codeBoxes').querySelectorAll('input')];
+function codeVal() { return boxes.map(b => b.value).join(''); }
+function setCode(s) { const d = (s.match(/\d/g) || []).slice(0, 6); boxes.forEach((b, i) => { b.value = d[i] || ''; b.classList.toggle('filled', !!b.value); }); (boxes[Math.min(d.length, 5)]).focus(); if (d.length === 6) $('fCode').requestSubmit(); }
+boxes.forEach((b, i) => {
+  b.addEventListener('input', () => { if (b.value.length > 1) return setCode(codeVal()); b.value = b.value.replace(/\D/g, ''); b.classList.toggle('filled', !!b.value); if (b.value && i < 5) boxes[i + 1].focus(); if (codeVal().length === 6) $('fCode').requestSubmit(); });
+  b.addEventListener('keydown', e => { if (e.key === 'Backspace' && !b.value && i) { boxes[i - 1].value = ''; boxes[i - 1].classList.remove('filled'); boxes[i - 1].focus(); } if (e.key === 'ArrowLeft' && i) boxes[i - 1].focus(); if (e.key === 'ArrowRight' && i < 5) boxes[i + 1].focus(); });
+  b.addEventListener('paste', e => { e.preventDefault(); setCode((e.clipboardData || window.clipboardData).getData('text')); });
+  b.addEventListener('focus', () => b.select());
+});
+function openCode(mode, title, sub) {
+  state.codeMode = mode; $('codeTitle').textContent = title; $('codeSub').textContent = sub; $('codeMail').textContent = '✉ ' + state.email;
+  boxes.forEach(b => { b.value = ''; b.classList.remove('filled'); }); state.resendAt = Date.now() + 60000; tickResend();
+  show('code').then(() => matchMedia('(hover:hover)').matches && boxes[0].focus());
+}
+function tickResend() { const s = Math.ceil((state.resendAt - Date.now()) / 1000); const b = $('bResend'); if (s > 0) { b.disabled = true; b.textContent = `Resend in ${s}s`; setTimeout(tickResend, 1000); } else { b.disabled = false; b.textContent = 'Resend code'; } }
+$('bResend').addEventListener('click', async () => {
+  clearMsgs(); const email = state.email;
+  const { error } = state.codeMode === 'signup' ? await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: RET } }) : await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: RET } });
+  if (error && (error.status === 429 || /rate/i.test(error.message))) return msg('mCode', friendly(error));
+  msg('mCode', 'A new code is on its way.', 'ok'); state.resendAt = Date.now() + 60000; tickResend();
+});
+$('fCode').addEventListener('submit', async e => {
+  e.preventDefault(); clearMsgs(); const token = codeVal();
+  if (token.length !== 6) { msg('mCode', 'Please enter all 6 digits.'); return boxes[Math.min(token.length, 5)].focus(); }
+  busy($('bVerify'), true);
+  let { error } = await sb.auth.verifyOtp({ email: state.email, token, type: 'email' });
+  if (error && state.codeMode === 'signup') ({ error } = await sb.auth.verifyOtp({ email: state.email, token, type: 'signup' }));
+  busy($('bVerify'), false);
+  if (error) { msg('mCode', friendly(error, 'That code isn\'t right. Check the latest email and try again.')); boxes.forEach(b => { b.value = ''; b.classList.remove('filled'); }); boxes[0].focus(); }
+});
+
+/* ---------- forgot / reset ---------- */
+$('fForgot').addEventListener('submit', async e => {
+  e.preventDefault(); clearMsgs(); const email = $('fgEmail').value.trim().toLowerCase();
+  if (!validEmail(email)) return bad($('fgEmail'), 'mForgot', 'Please enter a valid email address.');
+  busy($('bForgot'), true); const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: RET }); busy($('bForgot'), false);
+  if (error && (error.status === 429 || /rate/i.test(error.message))) return msg('mForgot', friendly(error));
+  $('sentTitle').textContent = 'Check your inbox'; $('sentSub').textContent = `If an account exists for ${email}, a secure reset link is on its way. It works once and expires in an hour.`;
+  show('sent');
+});
+document.querySelector('[data-view="forgot"]').addEventListener('focusin', () => { if (!$('fgEmail').value) $('fgEmail').value = $('inEmail').value; }, { once: true });
+$('fReset').addEventListener('submit', async e => {
+  e.preventDefault(); clearMsgs(); busy($('bReset'), true);
+  if (!(await pwGate($('rsPass'), rsPw, 'mReset'))) return busy($('bReset'), false);
+  const { error } = await sb.auth.updateUser({ password: $('rsPass').value }); busy($('bReset'), false);
+  if (error) return msg('mReset', friendly(error, 'We couldn\'t save the new password. Please request a new reset link.'));
+  state.recovery = false; await openProfile(); msg('mDetails', 'Your new password is saved.', 'ok');
+});
+
+/* ---------- member area ---------- */
+const STATUS = { review: ['Under review', 'review'], selected: ['Selected · payment due', 'selected'], paid: ['Paid · being prepared', 'paid'], approved: ['Honoured', 'approved'], declined: ['Not selected this time', 'declined'] };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const initials = n => (n || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '·';
+async function openProfile() {
+  const { data: { user } } = await sb.auth.getUser();          // validated with the server, not just local storage
+  if (!user) return show('auth');
+  state.user = user; state.email = user.email || '';
+  const meta = user.user_metadata || {};
+  $('pEmail').textContent = user.email; $('pVer').hidden = !user.email_confirmed_at;
+  const name0 = meta.full_name || meta.name || '';
+  $('pName').textContent = name0 ? 'Namaste, ' + name0.split(' ')[0] : 'Namaste'; $('pAv').textContent = initials(name0 || user.email);
+  $('bDelete').href = 'mailto:hello@bhaktivedantaawards.com?subject=' + encodeURIComponent('Delete my account') + '&body=' + encodeURIComponent('Please delete my Bhaktivedanta Awards account: ' + user.email);
+  await show('profile', false);
+  const [prof, noms, adm] = await Promise.all([
+    sb.from('profiles').select('full_name,phone,city').eq('id', user.id).maybeSingle(),
+    sb.rpc('my_nominations'), sb.rpc('is_admin')]);
+  const p = prof.data || {};
+  $('dName').value = p.full_name || name0; $('dPhone').value = p.phone || ''; $('dCity').value = p.city || '';
+  if (p.full_name) { $('pName').textContent = 'Namaste, ' + p.full_name.split(' ')[0]; $('pAv').textContent = initials(p.full_name); }
+  $('pAdm').hidden = $('admBox').hidden = adm.data !== true;
+  const list = noms.data || [];
+  $('noms').innerHTML = list.length ? list.map(n => {
+    const [label, cls] = STATUS[n.status] || ['In progress', 'review'];
+    const link = n.cert_id ? `<a class="go" href="certificate.html?id=${encodeURIComponent(n.cert_id)}">View certificate →</a>` : (n.status === 'selected' || n.status === 'paid') ? `<a class="go" href="./?pay=${encodeURIComponent(n.ref)}">Open your honour page →</a>` : '';
+    return `<div class="nom"><b>${esc(n.name)}</b><small>${esc((n.category || '').replace(/^Bhaktivedanta\s+/, ''))} · ${new Date(n.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · Ref ${esc(n.ref)}</small><div class="st"><span class="chip ${cls}">${label}</span>${link}</div></div>`;
+  }).join('') : `<div class="empty"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lotus"/></svg><p>No nominations with <b>${esc(user.email)}</b> yet.</p><p style="margin-top:14px"><a class="btn btn-gold" href="./#nominate" style="width:auto;padding:0 24px;height:48px">Nominate someone inspiring</a></p></div>`;
+}
+document.getElementById('seg').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  document.querySelectorAll('#seg [data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('[data-panel]').forEach(p => { const on = p.dataset.panel === b.dataset.tab; p.hidden = !on; if (on) { p.style.animation = 'none'; p.offsetHeight; p.style.animation = ''; } });
+  clearMsgs();
+});
+$('fDetails').addEventListener('submit', async e => {
+  e.preventDefault(); clearMsgs();
+  const full_name = $('dName').value.trim().replace(/\s+/g, ' '), phone = $('dPhone').value.trim(), city = $('dCity').value.trim();
+  if (phone && !/^[0-9+() -]{7,20}$/.test(phone)) return bad($('dPhone'), 'mDetails', 'Please enter a valid phone number (digits, + and spaces only).');
+  busy($('bDetails'), true);
+  const { error } = await sb.from('profiles').update({ full_name, phone, city }).eq('id', state.user.id);
+  if (!error) await sb.auth.updateUser({ data: { full_name } });
+  busy($('bDetails'), false);
+  if (error) return msg('mDetails', friendly(error, 'We couldn\'t save your details. Please try again.'));
+  $('pName').textContent = full_name ? 'Namaste, ' + full_name.split(' ')[0] : 'Namaste'; $('pAv').textContent = initials(full_name || state.email);
+  msg('mDetails', 'Saved. Your details are up to date.', 'ok');
+});
+$('fPw').addEventListener('submit', async e => {
+  e.preventDefault(); clearMsgs(); busy($('bPw'), true);
+  if (!(await pwGate($('pwNew'), chPw, 'mPw'))) return busy($('bPw'), false);
+  const { error } = await sb.auth.updateUser({ password: $('pwNew').value }); busy($('bPw'), false);
+  if (error) return msg('mPw', /reauth/i.test(error.message) ? 'For your security, please sign out and sign in again, then change your password.' : friendly(error, 'We couldn\'t update your password. Please try again.'));
+  $('pwNew').value = ''; $('pwMeter').dataset.s = 0; $('pwBreach').textContent = ''; msg('mPw', 'Password updated.', 'ok');
+});
+$('bOut').addEventListener('click', async () => { busy($('bOut'), true); await sb.auth.signOut({ scope: 'local' }); });
+$('bOutAll').addEventListener('click', async () => { busy($('bOutAll'), true); await sb.auth.signOut({ scope: 'global' }); });
+
+/* ---------- boot ---------- */
+function linkError() {
+  const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+  const code = h.get('error_code') || q.get('error_code'), desc = h.get('error_description') || q.get('error_description');
+  if (!code && !desc) return null;
+  history.replaceState(null, '', location.pathname);
+  return /expired/i.test(code + desc) ? 'That link has expired. Links work once and only for a short time. Sign in or request a new code below.' : 'That link didn\'t work. Please sign in, or request a new code below.';
+}
+sb.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') { state.recovery = true; state.email = session?.user?.email || ''; return show('reset'); }
+  if (event === 'SIGNED_IN' && !state.recovery) setTimeout(openProfile, 0);
+  if (event === 'SIGNED_OUT') { state.user = null; clearMsgs(); document.body.classList.remove('member'); tab('signin'); show('auth'); }
+});
+(async () => {
+  const err = linkError();
+  const q = new URLSearchParams(location.search);
+  if (q.get('token_hash') && q.get('type')) {                  // branded email links: ?token_hash=…&type=…
+    const { error } = await sb.auth.verifyOtp({ token_hash: q.get('token_hash'), type: q.get('type') });
+    history.replaceState(null, '', location.pathname);
+    if (error) { await show('auth'); return msg('mIn', friendly(error, 'That link has expired. Please sign in or request a new code.')); }
+    if (q.get('type') === 'recovery') { state.recovery = true; return show('reset'); }
+  }
+  const { data: { session } } = await sb.auth.getSession();
+  if (state.recovery) return;
+  if (session) return openProfile();
+  await show('auth');
+  if (location.hash === '#create') tab('signup');
+  if (err) msg('mIn', err, 'info');
+})();
+})();
+</script>
+</body>
+</html>

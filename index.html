@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://nygsftbcfhwblcfuucdx.supabase.co; frame-src https://www.youtube-nocookie.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<script>/* sign-in links (magic link, password reset) that land on the homepage go on to the admin page */
-(function(){var h=location.hash,q=location.search;if(/(^#|&)(access_token|error_code)=/.test(h)||/[?&]code=[^&]/.test(q)&&!/[?&](pay|id)=/.test(q))location.replace('admin.html'+q+h)})();</script>
+<script>/* sign-in links (one-time code, password reset) that land on the homepage go on to the account page */
+(function(){var h=location.hash,q=location.search;if(/(^#|&)(access_token|error_code)=/.test(h)||/[?&]token_hash=/.test(q)||/[?&]code=[^&]/.test(q)&&!/[?&](pay|id)=/.test(q))location.replace('account.html'+q+h)})();</script>
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#2a070b">
@@ -43,6 +43,8 @@
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+.acct{display:inline-flex;align-items:center;gap:8px}
+.acct-av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font:600 13px/1 'Cormorant Garamond',serif;color:var(--gold-hi);background:radial-gradient(circle at 50% 35%,#86222c,#2a070a 72%);box-shadow:inset 0 0 0 1.2px var(--gold),inset 0 0 0 3px rgba(28,4,7,.9)}
 </style>
 <style>
 /* =====================================================================
@@ -532,6 +534,7 @@ body.pf-open{overflow:hidden}
       <a href="#verify">Verify</a>
       <a href="#faq">Questions</a>
       <a href="#chat" data-open-chat>Ask us</a>
+      <a href="account.html" id="navAcct" class="acct">Sign in</a>
       <a href="#nominate" class="btn btn-sm">Nominate</a>
     </div>
     <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
@@ -1324,5 +1327,10 @@ cin.addEventListener('input',()=>{cin.style.height='auto';cin.style.height=Math.
 cin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();document.getElementById('chatForm').requestSubmit();}});
 document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=cin.value;if(!v.trim()||busyChat)return;cin.value='';cin.style.height='auto';csend.disabled=true;answer(v);});
 </script>
+<script>/* signed-in members see their initials in the menu (read from this browser's own session; no network call) */
+(function(){try{var s=JSON.parse(localStorage.getItem('sb-nygsftbcfhwblcfuucdx-auth-token')||'null'),u=s&&s.user;if(!u||!s.refresh_token)return;
+var n=((u.user_metadata&&u.user_metadata.full_name)||u.email||'').trim(),ini=n.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase();
+var a=document.getElementById('navAcct'),av=document.createElement('span'),t=document.createElement('span');av.className='acct-av';av.textContent=ini||'·';t.textContent='Account';
+a.textContent='';a.appendChild(av);a.appendChild(t);a.setAttribute('aria-label','Your account');}catch(_){}})();</script>
 </body>
 </html>
