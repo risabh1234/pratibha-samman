@@ -458,6 +458,11 @@ body.past-hero #chat-fab,#chat.open~#chat-fab{opacity:1;transform:none;pointer-e
   #chat-fab{right:16px;bottom:16px}
 }
 @media (prefers-reduced-motion:reduce){#chat-fab{transition:none}}
+/* ===== Page ground (after aroha-landing app/globals.css): the root is painted, so an elastic
+   overscroll on a Mac or iPhone shows the brand's night maroon, never the cream body; overflow-x:clip
+   on html+body stops sideways wobble without breaking position:sticky ===== */
+html{background:#160306;color-scheme:light;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;min-height:100vh}
 /* ===== Emblem family: metallic gold, one hue ===== */
 .brand svg{width:46px;height:46px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
 .brand b{font-weight:600;letter-spacing:.2em;color:#f6ead2}
