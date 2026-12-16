@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://nygsftbcfhwblcfuucdx.supabase.co; frame-src https://www.youtube-nocookie.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>/* sign-in links (magic link, password reset) that land on the homepage go on to the admin page */
+(function(){var h=location.hash,q=location.search;if(/(^#|&)(access_token|error_code)=/.test(h)||/[?&]code=[^&]/.test(q)&&!/[?&](pay|id)=/.test(q))location.replace('admin.html'+q+h)})();</script>
+
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#2a070b">
 <title>Bhaktivedanta Awards · Honouring talent &amp; service</title>
