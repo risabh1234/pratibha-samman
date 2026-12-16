@@ -25,75 +25,260 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 </style>
 <style>
+/* =====================================================================
+   Bhaktivedanta Awards · "Night & Gold"
+   One dark ground, one warm accent per screen (after the Āroha Omnis design
+   philosophy): quiet power, the 80/20 disclosure ladder, press fast and
+   release slow, hover only where there is hover, nothing moves while you read.
+   ===================================================================== */
 :root{
-  --maroon:#4a0f14; --maroon-2:#6b1820; --ink:#1d0a0c; --ivory:#fbf6ec; --paper:#f4ead6;
-  --gold:#c9993f; --gold-2:#e8c877; --gold-3:#9a6f22; --saffron:#d9772b; --muted:#7a5f55;
-  --radius:14px;
+  --night:#13050a; --night-2:#1a070c; --wine:#4a0f17;
+  --gold:#d6a84c; --gold-hi:#f3d890; --gold-lo:#8a5c16; --gold-2:#e8c877; --gold-3:#9a6f22;
+  --ivory:#f6ecd9; --text:#d8c7aa; --muted:#a8937a; --hair:rgba(214,168,76,.16); --hair-2:rgba(214,168,76,.34);
+  --paper:#f8f1e3; --ink:#24110e; --ink-2:#6d5548; --maroon:#4a0f14; --muted-ink:#7a5f55;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --t-fast:200ms; --t-base:400ms; --t-slow:900ms; --radius:8px; --wrap:1200px; --nav:72px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
-body{font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6;font-size:16px}
+html{background:var(--night);color-scheme:dark;overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 8px)}
+body{font:400 16px/1.65 Inter,system-ui,sans-serif;background:var(--night);color:var(--text);overflow-x:clip;min-height:100vh;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-.serif{font-family:"Cormorant Garamond",Georgia,serif}
-.caps{font-family:Cinzel,serif;letter-spacing:.14em;text-transform:uppercase}
-.gold-text{background:linear-gradient(180deg,var(--gold-2),var(--gold) 55%,var(--gold-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+fieldset{border:0;min-width:0}
+[hidden]{display:none!important}
+::selection{background:var(--gold-2);color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.caps{font-family:Cinzel,serif;text-transform:uppercase}
+.gold-text{background:linear-gradient(180deg,#fff2c4 0%,#e3bb5e 45%,#b3842f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:Cinzel,serif;font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:var(--ivory);letter-spacing:-.008em}
 
-/* nav */
-nav{position:sticky;top:0;z-index:40;background:rgba(74,15,20,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,153,63,.35)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ivory)}
-.brand svg{width:40px;height:40px}
-.brand b{font-family:Cinzel,serif;letter-spacing:.16em;font-size:15px;font-weight:600}
-.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--gold-2);font-family:Cinzel,serif}
-.navlinks{display:flex;gap:26px;align-items:center}
-.navlinks a{color:#f1e3c8;text-decoration:none;font-size:14px}
-.navlinks a:hover{color:var(--gold-2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 15px Inter,sans-serif;padding:13px 24px;border-radius:999px;text-decoration:none;transition:transform .15s, box-shadow .15s}
-.btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--ink);box-shadow:0 6px 18px rgba(201,153,63,.35)}
-.btn-gold:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(201,153,63,.45)}
-.btn-ghost{background:transparent;color:var(--ivory);border:1px solid rgba(232,200,119,.6)}
-.btn-sm{padding:9px 18px;font-size:14px}
-.menu-btn{display:none;background:none;border:0;color:var(--ivory);font-size:26px;cursor:pointer}
+/* ---------- buttons: press fast (40ms), release slow (260ms) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;cursor:pointer;font:600 14px/1 Inter,sans-serif;letter-spacing:.02em;
+  padding:17px 30px;border-radius:999px;text-decoration:none;white-space:nowrap;
+  transition:transform 260ms var(--ease-out),background-color var(--t-fast),color var(--t-fast),border-color var(--t-fast),box-shadow var(--t-base) var(--ease-out)}
+.btn:active{transform:scale(.97);transition-duration:40ms}
+.btn-gold{background:linear-gradient(180deg,#f3d890,#d6a84c);color:#1d0a06;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(0,0,0,.3)}
+.btn-ghost{background:transparent;color:var(--ivory);border-color:var(--hair-2)}
+.btn-sm{padding:11px 20px;font-size:13px}
+.btn-wa{background:#1f9d55;color:#fff}
+.btn-maroon{background:var(--maroon);color:var(--ivory)}
+.link{color:var(--gold-2);text-decoration:none;border-bottom:1px solid var(--hair-2);padding-bottom:3px;font-size:14px;font-weight:500;transition:border-color var(--t-fast),color var(--t-fast)}
+@media (hover:hover){
+  .btn-gold:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 32px -6px rgba(214,168,76,.45)}
+  .btn-ghost:hover{border-color:var(--gold-2)}
+  .link:hover{border-color:var(--gold-2);color:var(--gold-hi)}
+}
 
-/* hero */
-.hero{background:radial-gradient(120% 90% at 70% 20%,#7a1d26 0%,var(--maroon) 45%,#2a070a 100%);color:var(--ivory);position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23c9993f' stroke-opacity='.08'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='0' cy='0' r='30'/%3E%3Ccircle cx='80' cy='80' r='30'/%3E%3Ccircle cx='80' cy='0' r='30'/%3E%3Ccircle cx='0' cy='80' r='30'/%3E%3C/g%3E%3C/svg%3E")}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:84px}
-.eyebrow{font-family:Cinzel,serif;letter-spacing:.24em;font-size:12px;color:var(--gold-2);margin-bottom:18px}
-.hero h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(44px,6vw,76px);line-height:1.02;margin-bottom:22px}
+/* ---------- navigation ---------- */
+nav{position:sticky;top:0;z-index:40;background:#13050a;border-bottom:1px solid transparent;transition:border-color var(--t-base),background-color var(--t-base)}
+nav.scrolled{border-bottom-color:var(--hair)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ivory)}
+.brand svg{width:44px;height:44px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.brand b{display:block;font-family:Cinzel,serif;font-weight:600;font-size:15px;letter-spacing:.22em;color:#f6ead2;line-height:1.2}
+.brand small{display:block;font-family:Cinzel,serif;font-size:10px;font-weight:600;letter-spacing:.5em;margin-top:3px;
+  background:linear-gradient(90deg,#b8862e,#fff2c4 45%,#d6a84c 70%,#9a6f22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:34px;align-items:center}
+.navlinks a{color:var(--text);text-decoration:none;font-size:13px;letter-spacing:.04em;transition:color var(--t-fast)}
+.navlinks .btn{color:var(--gold-2);border-color:var(--hair-2)}
+
+@media (hover:hover){.navlinks a:not(.btn):hover{color:var(--gold-hi)}}
+.menu-btn{display:none;background:none;border:0;color:var(--ivory);width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round}
+
+/* ---------- hero: the one moment ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(80% 70% at 74% 40%,#4a0f17 0%,#2a080e 40%,var(--night) 76%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;
+  min-height:min(calc(100svh - var(--nav)),900px);padding-top:40px;padding-bottom:72px}
+.hero h1{font-size:clamp(54px,6.8vw,104px);line-height:.95;margin-bottom:28px}
 .hero h1 em{font-style:italic}
-.hero p.lead{font-size:18px;color:#ecdcc0;max-width:560px;margin-bottom:30px}
-.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
-.trust{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap;font-size:13px;color:#d9c39b}
-.trust span{display:flex;align-items:center;gap:7px}
-.trust i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
-.portrait{position:relative;justify-self:center;width:min(380px,100%)}
-.arch{aspect-ratio:3/4;border-radius:200px 200px 18px 18px;padding:10px;background:linear-gradient(180deg,var(--gold-2),var(--gold-3));box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.arch-inner{width:100%;height:100%;border-radius:190px 190px 12px 12px;background:radial-gradient(90% 70% at 50% 30%,#8c2a32,#3a0b10);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.hero .lead{font-size:clamp(17px,1.4vw,19px);line-height:1.7;color:#e2d2b6;max-width:480px;margin-bottom:40px}
+.hero .ctas{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;margin-top:48px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.trust span+span:before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--gold);margin:0 14px;vertical-align:middle}
+.portrait{position:relative;justify-self:center;width:min(400px,100%)}
+.halo{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(214,168,76,.2) 0%,rgba(214,168,76,.06) 36%,transparent 64%)}
+.halo:before,.halo:after{content:"";position:absolute;inset:15%;border-radius:50%;border:1px solid rgba(214,168,76,.16)}
+.halo:after{inset:25%;border-color:rgba(214,168,76,.09)}
+.arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 16px 16px;padding:8px;
+  background:linear-gradient(135deg,#7d5418,#f6e3a6 22%,#c9993f 45%,#fff2c4 56%,#b3842f 76%,#7d5418);box-shadow:0 60px 100px -40px rgba(0,0,0,.9)}
+.arch-inner{position:relative;width:100%;height:100%;border-radius:999px 999px 10px 10px;overflow:hidden;background:radial-gradient(90% 70% at 50% 30%,#8c2a32,#3a0b10);display:flex;align-items:center;justify-content:center}
+.arch-inner:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 74%,rgba(255,255,255,.06) 84%,rgba(255,255,255,0) 92%)}
 .arch-inner img{width:100%;height:100%;object-fit:cover}
-.arch-inner svg{width:62%}
-.portrait figcaption{text-align:center;margin-top:16px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:#ecdcc0}
+.arch-inner svg{width:60%}
+.portrait figcaption{text-align:center;margin-top:20px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--muted);white-space:nowrap}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes lift{from{transform:translateY(14px)}to{transform:none}}
+@keyframes bloom{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.hero .eyebrow,.hero .lead,.hero .ctas,.trust{animation:rise 1.1s var(--ease-out) both}
+.hero h1{animation:lift 1.1s var(--ease-out) .06s both}
+.hero .lead{animation-delay:.16s}.hero .ctas{animation-delay:.26s}.trust{animation-delay:.36s}
+.arch{animation:lift 1.3s var(--ease-out) .1s both}
+.halo{animation:bloom 2.4s var(--ease-out) .2s both}
 
-/* sections */
-section{padding:88px 0}
-.sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
-.sec-head .eyebrow{color:#7a5716}
-.sec-head h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(34px,4.4vw,50px);line-height:1.1;color:var(--maroon);margin-bottom:14px}
-.sec-head p{color:var(--muted);font-size:17px}
-.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 18px;color:var(--gold)}
-.divider:before,.divider:after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}
+/* ---------- section rhythm: one ground, separated by a gold horizon ---------- */
+section{padding:clamp(88px,11vw,148px) 0;position:relative}
+.sep:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1100px,86%);height:1px;background:linear-gradient(90deg,transparent,var(--hair-2),transparent)}
+.sec-head{text-align:center;max-width:740px;margin:0 auto clamp(48px,6vw,80px)}
+.sec-head h2{font-size:clamp(40px,5vw,64px);line-height:1.02;margin-bottom:20px}
+.sec-head p{font-size:17px;line-height:1.75}
+.divider{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 24px}
+.divider svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.divider:before,.divider:after{content:"";height:1px;width:80px;background:linear-gradient(90deg,transparent,rgba(214,168,76,.6))}
 .divider:after{transform:scaleX(-1)}
 
-/* story */
-.story{background:var(--paper)}
-.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.story blockquote{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.3;color:var(--maroon);border-left:3px solid var(--gold);padding-left:24px}
-.story p{color:#4b3530;margin-bottom:14px;font-size:17px}
+/* statement */
+.statement{text-align:center;padding-top:clamp(72px,9vw,120px)}
+.statement .medal{display:block;width:84px;height:84px;margin:0 auto 36px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.6))}
+.statement blockquote{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(30px,3.6vw,48px);line-height:1.22;color:var(--ivory);max-width:900px;margin:0 auto 28px}
+.statement blockquote em{font-style:normal;color:var(--gold-2)}
+.statement p{max-width:580px;margin:0 auto;font-size:17px}
 
-/* awards */
-.grid-awards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+/* honours: a ruled, numbered list */
+.grid-awards{display:grid;grid-template-columns:repeat(3,1fr);gap:0 56px;border-top:1px solid var(--hair)}
+.award{padding:38px 0 36px;border-bottom:1px solid var(--hair)}
+.award .ic{font:500 11px Inter,sans-serif;letter-spacing:.3em;color:var(--gold);margin-bottom:22px}
+.award h3{font-size:30px;line-height:1.08;margin-bottom:12px}
+.award h3 small{display:block;font-family:Cinzel,serif;font-size:10px;font-weight:600;letter-spacing:.32em;color:var(--muted);margin-bottom:10px;text-transform:uppercase}
+.award p{font-size:15px;line-height:1.65}
+
+/* picture, headline, one sentence, one button */
+.duo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.duo h2{font-size:clamp(40px,4.8vw,62px);line-height:1.02;margin-bottom:22px}
+.duo p{font-size:17px;line-height:1.75;max-width:470px;margin-bottom:34px}
+.showcase figure{position:relative;display:flex;justify-content:center}
+.showcase figure:before{content:"";position:absolute;left:50%;top:46%;width:110%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(214,168,76,.18),transparent 62%)}
+.showcase img{position:relative;width:min(360px,78%);height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))}
+
+/* packages */
+.pk-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
+.pk{position:relative;display:flex;flex-direction:column;padding:34px 22px 24px;border:1px solid var(--hair);border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));transition:border-color var(--t-base) var(--ease-out)}
+.pk.featured{border-color:rgba(232,200,119,.7);background:linear-gradient(180deg,rgba(214,168,76,.13),rgba(214,168,76,.02))}
+.pk .tag{position:absolute;top:-11px;left:22px;background:var(--gold-2);color:#1d0a06;font:700 9.5px/1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;padding:6px 10px;border-radius:2px}
+.pk h3{font-family:Cinzel,serif;font-weight:600;font-size:11.5px;letter-spacing:.24em;color:var(--gold-2);margin-bottom:14px;text-transform:uppercase}
+.pk .price{font-family:"Cormorant Garamond",serif;font-size:50px;font-weight:500;line-height:1;color:var(--ivory)}
+.pk .sub{font-size:13.5px;line-height:1.55;margin:12px 0 18px;min-height:4.65em}
+.pk details{border-top:1px solid var(--hair);margin-bottom:20px}
+.pk summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font:500 12.5px Inter,sans-serif;color:var(--muted)}
+.pk summary::-webkit-details-marker{display:none}
+.pk summary:after{content:"+";font-size:17px;line-height:1;color:var(--gold)}
+.pk details[open] summary:after{content:"–"}
+.pk ul{list-style:none;padding-bottom:4px}
+.pk li{position:relative;padding:6px 0 6px 16px;font-size:13.5px;line-height:1.5;color:#e6d8bd}
+.pk li:before{content:"";position:absolute;left:2px;top:13px;width:4px;height:4px;border-radius:50%;background:var(--gold-2)}
+.pk .btn{margin-top:auto;width:100%;padding:14px 16px}
+.pk-note{text-align:center;margin-top:36px;font-size:14px;color:var(--muted)}
+.pk-note b{color:var(--gold-2);font-weight:600}
+.swipe{display:none;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+@media (hover:hover){.pk:hover{border-color:var(--hair-2)}.pk.featured:hover{border-color:var(--gold-2)}.pk summary:hover{color:var(--gold-hi)}}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px;counter-reset:s}
+.step{border-top:1px solid var(--hair-2);padding-top:28px;counter-increment:s}
+.step:before{content:"0" counter(s);display:block;font:500 11px Inter,sans-serif;letter-spacing:.3em;color:var(--gold);margin-bottom:22px}
+.step h3{font-size:27px;line-height:1.1;margin-bottom:10px}
+.step p{font-size:15px;line-height:1.65}
+
+/* nomination: assurance at the moment of commitment, then a paper card */
+.assure{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 36px;margin:-28px auto 44px;font-size:13.5px}
+.assure span{display:inline-flex;align-items:center;gap:10px}
+.assure svg{width:16px;height:16px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.paper{color-scheme:light;background:var(--paper);color:var(--ink);border-radius:12px;box-shadow:0 50px 120px -40px rgba(0,0,0,.85),0 0 0 1px rgba(214,168,76,.28)}
+.form-card{max-width:820px;margin:0 auto;padding:clamp(26px,5vw,56px)}
+.progress{display:flex;margin:0 0 38px;padding:0}
+.progress li{list-style:none;flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;font:500 12px Inter,sans-serif;color:#8a7466;position:relative;text-align:center}
+.progress li:before{content:attr(data-n);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #d9c6a2;background:#fff;
+  color:#8a7466;font-weight:600;position:relative;z-index:1;transition:background-color var(--t-base) var(--ease-out),border-color var(--t-base),color var(--t-base)}
+.progress li:after{content:"";position:absolute;top:15px;left:calc(50% + 15px);width:calc(100% - 30px);height:1px;background:#d9c6a2;transition:background-color var(--t-base)}
+.progress li:last-child:after{display:none}
+.progress li.on{color:var(--ink)}
+.progress li.on:before{background:var(--maroon);border-color:var(--maroon);color:var(--gold-2)}
+.progress li.done:before{content:"✓";background:#d6a84c;border-color:#d6a84c;color:#1d0a06}
+.progress li.done:after{background:#d6a84c}
+.fstep{display:none}
+.fstep.on{display:block;animation:stepIn .5s var(--ease-out)}
+@keyframes stepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.fstep h3{font-size:32px;line-height:1.1;color:var(--maroon);margin-bottom:6px}
+.fstep .hint{color:var(--ink-2);font-size:15px;margin-bottom:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.row.one{grid-template-columns:1fr}
+.row.three{grid-template-columns:110px 1fr 1fr}
+.paper label{display:block;font-size:13px;font-weight:600;color:var(--maroon);margin-bottom:7px;letter-spacing:.01em}
+.paper input,.paper select,.paper textarea{width:100%;font:15px Inter,sans-serif;padding:13px 14px;border:1px solid #d9c6a2;border-radius:6px;background:#fffdf8;color:var(--ink);transition:border-color var(--t-fast),box-shadow var(--t-fast)}
+.paper input:focus,.paper select:focus,.paper textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,200,119,.45)}
+.paper textarea{min-height:140px;resize:vertical}
+.paper .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;color:#4b3530;margin:12px 0}
+.paper .check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--maroon)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.paper .seg label{position:relative;border:1px solid #d9c6a2;border-radius:8px;padding:13px 10px;cursor:pointer;font-weight:500;color:var(--ink);background:#fffdf8;margin:0;text-align:center;
+  transition:border-color var(--t-fast),background-color var(--t-fast),box-shadow var(--t-fast)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.paper .seg label:has(input:checked){border-color:var(--gold);background:#fbf1dc;box-shadow:inset 0 0 0 1px var(--gold)}
+.paper .seg label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.seg input:checked+span{color:var(--maroon);font-weight:700}
+.seg b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600}
+#pkgSeg{grid-template-columns:repeat(5,1fr)}
+.form-note{font-size:13px;color:var(--ink-2);margin-top:7px}
+.err{color:#a3241c;font-size:14px;margin-top:14px;display:none}
+.fnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px}
+.fnav .back{background:none;border:0;font:500 14px Inter,sans-serif;color:var(--ink-2);cursor:pointer;padding:12px 4px}
+.fnav .btn{margin-left:auto;min-width:210px}
+.paper .btn-gold{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px -8px rgba(138,92,22,.6)}
+.pay,.done{display:none;text-align:center}
+.done .medal,.pay .medal{display:block;width:96px;height:96px;margin:0 auto 20px;filter:drop-shadow(0 10px 20px rgba(90,50,5,.3))}
+.done .medal{animation:award 1.2s var(--ease-out) both}
+@keyframes award{0%{transform:scale(.6) rotate(-14deg);opacity:0}60%{transform:scale(1.06) rotate(0)}100%{transform:none;opacity:1}}
+.done h3,.pay h3{font-size:40px;color:var(--maroon);line-height:1.1;margin-bottom:6px}
+.done p,.pay p{color:#4b3530}
+.ref{font-family:Cinzel,serif;letter-spacing:.14em;background:#fbf1dc;border:1px dashed var(--gold);display:inline-block;padding:9px 18px;border-radius:6px;margin:10px 0 18px;color:var(--ink)}
+.done ol{text-align:left;max-width:460px;margin:10px auto 22px;padding-left:22px;color:#4b3530}
+.done ol li{margin:9px 0}
+.free{display:inline-block;background:#e9f6ee;color:#1f7a45;border:1px solid #9fd6b4;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin:4px 0 14px}
+.pay .amt{font-family:"Cormorant Garamond",serif;font-size:54px;font-weight:600;color:var(--maroon)}
+.pay .qr{width:220px;height:220px;margin:16px auto;border:8px solid #fbf1dc;border-radius:14px;background:#fff}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+
+/* verify */
+.verify figure img{width:100%;height:auto;border-radius:4px;transform:rotate(-2.5deg);box-shadow:0 0 0 6px rgba(246,227,166,.92),0 60px 100px -30px rgba(0,0,0,.9)}
+.vbox{display:flex;gap:10px;max-width:470px}
+.vbox input{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--hair-2);color:var(--ivory);border-radius:999px;padding:15px 22px;font:500 15px Inter,sans-serif;letter-spacing:.08em;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
+.vbox input::placeholder{color:#8f7b66}
+.vbox input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,168,76,.25)}
+.vbox .btn{flex:none}
+#vresult{margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* questions: five on the surface, the rest one tap away */
+.faq{max-width:820px;margin:0 auto;border-top:1px solid var(--hair)}
+.faq details{border-bottom:1px solid var(--hair)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 2px;
+  font-family:"Cormorant Garamond",serif;font-size:clamp(21px,2.2vw,25px);font-weight:500;color:var(--ivory);transition:color var(--t-fast)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:translateY(-3px) rotate(45deg);transition:transform var(--t-base) var(--ease-out)}
+.faq details[open] summary:after{transform:translateY(2px) rotate(-135deg)}
+.faq details p{padding:0 2px 26px;line-height:1.75;max-width:700px}
+.faq-more{text-align:center;margin-top:30px}
+@media (hover:hover){.faq summary:hover{color:var(--gold-hi)}}
+
+/* footer */
+footer{background:#0e0306;border-top:1px solid var(--hair);padding:76px 0 34px;font-size:14px;color:var(--muted)}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;margin-bottom:46px}
+footer h3{font-family:Cinzel,serif;font-size:11px;font-weight:600;letter-spacing:.3em;color:var(--gold);margin-bottom:16px;text-transform:uppercase}
+footer a{display:block;text-decoration:none;margin-bottom:10px;color:var(--text);transition:color var(--t-fast)}
+footer .brand{margin-bottom:18px}
+footer p{line-height:1.7}
+.disclaimer{border-top:1px solid var(--hair);padding-top:24px;font-size:12.5px;line-height:1.7;color:#8f7b66}
+@media (hover:hover){footer a:hover{color:var(--gold-hi)}}
+
+/* reveals: section heads and pictures arrive once, slowly; nothing you are reading moves */
+.rv{opacity:0;transform:translateY(14px);transition:opacity var(--t-slow) var(--ease-out),transform var(--t-slow) var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+
 /* honoree strip */
 .honorees{background:linear-gradient(180deg,#2a070a 0%,var(--maroon) 100%);color:var(--ivory);padding:64px 0 70px;overflow:hidden}
 .honorees .sec-head{margin-bottom:34px}.honorees .sec-head h2{color:var(--ivory)}.honorees .sec-head .eyebrow{color:var(--gold-2)}.honorees .sec-head p{color:#e3cfae}
@@ -123,101 +308,40 @@ section{padding:88px 0}
 .ah-grid .hc{width:auto}
 .ah-count{color:#cdb795;font-size:14px;margin:-20px 0 26px}
 @media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.track{animation:none!important}}
-.award{background:#fff;border:1px solid #ecdcbf;border-radius:var(--radius);padding:22px 20px;transition:transform .2s, box-shadow .2s;position:relative;overflow:hidden}
-.award:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(74,15,20,.10)}
-.award .ic{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,var(--gold-2),var(--gold));display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--maroon);font-family:Cinzel,serif;font-weight:700;font-size:15px}
-.award h3{font-family:"Cormorant Garamond",serif;font-size:23px;color:var(--maroon);line-height:1.15;margin-bottom:6px}
-.award p{font-size:14px;color:var(--muted)}
 
-/* packages */
-.packages{background:linear-gradient(180deg,var(--maroon),#2a070a);color:var(--ivory)}
-.packages .sec-head h2{color:var(--ivory)}
-.packages .sec-head p{color:#d9c39b}
-.packages .sec-head .eyebrow{color:var(--gold-2)}
-.grid-pk{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;align-items:stretch}
-.pk{flex:1 1 300px;max-width:360px;background:rgba(255,255,255,.04);border:1px solid rgba(232,200,119,.28);border-radius:20px;padding:34px 28px;display:flex;flex-direction:column}
-.pk.featured{background:linear-gradient(180deg,rgba(232,200,119,.16),rgba(232,200,119,.04));border:1.5px solid var(--gold-2);transform:translateY(-10px);position:relative}
-.pk .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--ink);font:600 11px Inter;letter-spacing:.12em;padding:6px 14px;border-radius:999px;text-transform:uppercase}
-.pk h3{font-family:Cinzel,serif;letter-spacing:.12em;font-size:16px;color:var(--gold-2);margin-bottom:8px}
-.pk .price{font-family:"Cormorant Garamond",serif;font-size:54px;font-weight:600;line-height:1}
-.pk .price small{font-size:16px;color:#d9c39b;font-family:Inter}
-.pk .sub{color:#d9c39b;font-size:14px;margin:8px 0 22px}
-.pk ul{list-style:none;margin-bottom:28px;flex:1}
-.pk li{padding:9px 0 9px 28px;position:relative;border-bottom:1px dashed rgba(232,200,119,.18);font-size:15px;color:#f3e6cc}
-.pk li:before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,var(--gold-2) 35%,transparent 40%),radial-gradient(circle,transparent 55%,var(--gold) 58%)}
-.pk .btn{width:100%}
-.fine{text-align:center;color:#c9b089;font-size:13px;margin-top:34px}
+/* ===== honoree profile (opened by certificate QR: ?id=BVA-27-0001) ===== */
+#profile{position:fixed;inset:0;z-index:80;overflow-y:auto;display:none;
+  background:radial-gradient(1200px 700px at 50% -10%,#7a1d26 0%,var(--maroon) 45%,#240609 100%);color:var(--ivory)}
+#profile.open{display:block}
+body.pf-open{overflow:hidden}
+.pf-top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:18px 22px}
+.pf-top .brand b{font-size:13px}
+.pf-close{background:none;border:1px solid rgba(232,200,119,.5);color:var(--gold-2);border-radius:999px;padding:8px 16px;font:500 13px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.pf{max-width:980px;margin:0 auto;padding:10px 22px 70px;text-align:center}
+.pf-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(31,122,69,.18);border:1px solid #3fae6e;color:#bff0cf;
+  border-radius:999px;padding:7px 16px;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px}
+.pf-badge.bad{background:rgba(163,36,28,.2);border-color:#e0594d;color:#ffd2cc}
+.pf-arch{width:min(300px,72vw);aspect-ratio:3/4;margin:0 auto 26px;border-radius:999px 999px 18px 18px;padding:6px;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 50%,var(--gold-3));box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.pf-arch>div{width:100%;height:100%;border-radius:999px 999px 13px 13px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#8d2a33,#3a0a0f);display:flex;align-items:center;justify-content:center}
+.pf-arch img{width:100%;height:100%;object-fit:cover}
+.pf-arch svg{width:55%;height:55%}
+.pf-honour{font-family:Cinzel,serif;letter-spacing:.2em;font-size:13px;color:var(--gold-2);text-transform:uppercase;margin-bottom:10px}
+.pf h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(40px,7vw,64px);line-height:1.02;margin-bottom:10px}
+.pf-meta{color:#e3cfae;font-size:16px;margin-bottom:6px}
+.pf-year{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold-2);font-size:20px;margin-bottom:34px}
+.pf-card{background:var(--ivory);color:var(--ink);border-radius:var(--radius);padding:30px 28px;text-align:left;margin:0 auto 26px;max-width:760px;
+  box-shadow:0 18px 50px rgba(0,0,0,.35);border-top:4px solid var(--gold)}
+.pf-card h2{font-family:Cinzel,serif;letter-spacing:.16em;font-size:13px;color:var(--gold-3);margin-bottom:12px;text-transform:uppercase}
+.pf-card p{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.5;white-space:pre-line}
+.pf-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.pf-video iframe,.pf-video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pf-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pf-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.pf-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0 26px}
+.pf-foot{font-size:13px;color:#cdb795;max-width:620px;margin:0 auto;line-height:1.6}
+.pf-loading{padding:120px 0;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--gold-2)}
 
-/* how */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
-.step{background:#fff;border:1px solid #ecdcbf;border-radius:var(--radius);padding:26px 22px;counter-increment:s;position:relative}
-.step:before{content:counter(s);font-family:"Cormorant Garamond",serif;font-size:56px;font-weight:700;line-height:1;color:var(--gold);opacity:.55;display:block;margin-bottom:6px}
-.step h3{font-size:17px;color:var(--maroon);margin-bottom:6px}
-.step p{font-size:14px;color:var(--muted)}
-
-/* why */
-.why{background:var(--paper)}
-.grid-why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.w{padding:8px}
-.w svg{width:44px;height:44px;margin-bottom:14px}
-.w h3{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--maroon);margin-bottom:6px;line-height:1.15}
-.w p{font-size:15px;color:#5a433c}
-
-/* form */
-.form-card{max-width:860px;margin:0 auto;background:#fff;border:1px solid #ecdcbf;border-radius:22px;padding:40px;box-shadow:0 20px 50px rgba(74,15,20,.08)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.row.one{grid-template-columns:1fr}
-.row.three{grid-template-columns:110px 1fr 1fr}
-label{display:block;font-size:13px;font-weight:600;color:var(--maroon);margin-bottom:6px}
-input,select,textarea{width:100%;font:15px Inter,sans-serif;padding:12px 14px;border:1px solid #dccaa8;border-radius:10px;background:#fffdf8;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-2);border-color:var(--gold)}
-textarea{min-height:120px;resize:vertical}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#4b3530;margin:10px 0}
-.check input{width:18px;height:18px;margin-top:3px;flex:none}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.seg label{border:1px solid #dccaa8;border-radius:12px;padding:12px;cursor:pointer;font-weight:500;color:var(--ink);background:#fffdf8;margin:0;text-align:center}
-.seg input{display:none}
-.seg input:checked+span{color:var(--maroon);font-weight:700}
-.seg label:has(input:checked){border-color:var(--gold);background:#fbf1dc;box-shadow:inset 0 0 0 1px var(--gold)}
-.seg b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px}
-.form-note{font-size:13px;color:var(--muted);margin-top:6px}
-.err{color:#a3241c;font-size:14px;margin-top:10px;display:none}
-.pay,.done{display:none;text-align:center}
-.done h3{font-family:"Cormorant Garamond",serif;font-size:36px;color:var(--maroon)}
-.done .ref{font-family:Cinzel,serif;letter-spacing:.12em;background:#fbf1dc;border:1px dashed var(--gold);display:inline-block;padding:8px 16px;border-radius:8px;margin:10px 0 18px}
-.done ol{text-align:left;max-width:460px;margin:8px auto 20px;padding-left:22px;color:#4b3530}
-.done ol li{margin:8px 0}
-.free{display:inline-block;background:#e9f6ee;color:#1f7a45;border:1px solid #9fd6b4;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin:4px 0 14px}
-.pay h3{font-family:"Cormorant Garamond",serif;font-size:36px;color:var(--maroon)}
-.pay .ref{font-family:Cinzel,serif;letter-spacing:.12em;background:#fbf1dc;border:1px dashed var(--gold);display:inline-block;padding:8px 16px;border-radius:8px;margin:10px 0 18px}
-.pay .amt{font-family:"Cormorant Garamond",serif;font-size:48px;font-weight:700;color:var(--maroon)}
-.pay .qr{width:220px;height:220px;margin:16px auto;border:8px solid #fbf1dc;border-radius:14px;background:#fff}
-.pay .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.btn-maroon{background:var(--maroon);color:var(--ivory)}
-.btn-wa{background:#1f9d55;color:#fff}
-
-/* verify */
-.verify{background:var(--paper)}
-.vbox{max-width:620px;margin:0 auto;display:flex;gap:10px}
-.vbox input{flex:1}
-#vresult{max-width:620px;margin:18px auto 0;text-align:center;font-size:15px}
-
-/* faq */
-.faq{max-width:820px;margin:0 auto}
-details{border-bottom:1px solid #e6d5b5;padding:18px 4px}
-summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:23px;color:var(--maroon);list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--gold);font-size:28px;line-height:1}
-details[open] summary:after{content:"–"}
-details p{margin-top:10px;color:#4b3530}
-
-/* footer */
-footer{background:#1d0508;color:#cdb68f;padding:56px 0 30px;font-size:14px}
-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:34px}
-footer h3{font-family:Cinzel,serif;letter-spacing:.14em;color:var(--gold-2);font-size:13px;margin-bottom:12px}
-footer a{text-decoration:none;display:block;margin-bottom:6px}
-footer a:hover{color:var(--gold-2)}
-.disclaimer{border-top:1px solid rgba(232,200,119,.2);padding-top:22px;font-size:12.5px;color:#a8916d}
 
 /* chat */
 #chat-fab{position:fixed;right:22px;bottom:22px;z-index:60;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -276,202 +400,7 @@ footer a:hover{color:var(--gold-2)}
 @media (max-width:600px){#chat{right:0;left:0;bottom:0;width:100%;height:min(88dvh,720px);border-radius:18px 18px 0 0;transform-origin:bottom center}body.chat-open #chat-fab{opacity:0;pointer-events:none}}
 @media (prefers-reduced-motion:reduce){#chat,.cx-m,.cx-w{transition:none!important;animation:none!important}}
 
-@media (max-width:960px){
-  .hero .wrap,.story .wrap{grid-template-columns:1fr}
-  .portrait{order:-1;width:min(300px,80%)}
-  .grid-awards{grid-template-columns:repeat(2,1fr)}
-  .pk{max-width:none}
-  .pk.featured{transform:none}
-  .steps,.grid-why{grid-template-columns:repeat(2,1fr)}
-  footer .cols{grid-template-columns:1fr}
-  .navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--maroon);flex-direction:column;padding:20px;gap:16px}
-  .navlinks.open{display:flex}
-  .menu-btn{display:block}
-}
-@media (max-width:900px){ #pkgSeg{grid-template-columns:repeat(2,1fr)!important} }
-@media (max-width:600px){
-  section{padding:64px 0}
-  .row,.row.three{grid-template-columns:1fr}
-  .seg{grid-template-columns:1fr}
-  .form-card{padding:24px}
-  .grid-awards,.steps,.grid-why{grid-template-columns:1fr}
-  .hero .wrap{padding-top:28px;padding-bottom:56px;gap:22px}
-  .portrait{width:min(210px,58%)}
-  .portrait figcaption{font-size:15px;margin-top:10px}
-}
 
-/* ===== honoree profile (opened by certificate QR: ?id=BVA-27-0001) ===== */
-#profile{position:fixed;inset:0;z-index:80;overflow-y:auto;display:none;
-  background:radial-gradient(1200px 700px at 50% -10%,#7a1d26 0%,var(--maroon) 45%,#240609 100%);color:var(--ivory)}
-#profile.open{display:block}
-body.pf-open{overflow:hidden}
-.pf-top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:18px 22px}
-.pf-top .brand b{font-size:13px}
-.pf-close{background:none;border:1px solid rgba(232,200,119,.5);color:var(--gold-2);border-radius:999px;padding:8px 16px;font:500 13px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.pf{max-width:980px;margin:0 auto;padding:10px 22px 70px;text-align:center}
-.pf-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(31,122,69,.18);border:1px solid #3fae6e;color:#bff0cf;
-  border-radius:999px;padding:7px 16px;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px}
-.pf-badge.bad{background:rgba(163,36,28,.2);border-color:#e0594d;color:#ffd2cc}
-.pf-arch{width:min(300px,72vw);aspect-ratio:3/4;margin:0 auto 26px;border-radius:999px 999px 18px 18px;padding:6px;
-  background:linear-gradient(180deg,var(--gold-2),var(--gold) 50%,var(--gold-3));box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.pf-arch>div{width:100%;height:100%;border-radius:999px 999px 13px 13px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#8d2a33,#3a0a0f);display:flex;align-items:center;justify-content:center}
-.pf-arch img{width:100%;height:100%;object-fit:cover}
-.pf-arch svg{width:55%;height:55%}
-.pf-honour{font-family:Cinzel,serif;letter-spacing:.2em;font-size:13px;color:var(--gold-2);text-transform:uppercase;margin-bottom:10px}
-.pf h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(40px,7vw,64px);line-height:1.02;margin-bottom:10px}
-.pf-meta{color:#e3cfae;font-size:16px;margin-bottom:6px}
-.pf-year{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold-2);font-size:20px;margin-bottom:34px}
-.pf-card{background:var(--ivory);color:var(--ink);border-radius:var(--radius);padding:30px 28px;text-align:left;margin:0 auto 26px;max-width:760px;
-  box-shadow:0 18px 50px rgba(0,0,0,.35);border-top:4px solid var(--gold)}
-.pf-card h2{font-family:Cinzel,serif;letter-spacing:.16em;font-size:13px;color:var(--gold-3);margin-bottom:12px;text-transform:uppercase}
-.pf-card p{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.5;white-space:pre-line}
-.pf-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
-.pf-video iframe,.pf-video video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.pf-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.pf-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
-.pf-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0 26px}
-.pf-foot{font-size:13px;color:#cdb795;max-width:620px;margin:0 auto;line-height:1.6}
-.pf-loading{padding:120px 0;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--gold-2)}
-
-/* motion */
-.btn:active{transform:translateY(0) scale(.97)}
-nav{transition:box-shadow .3s ease,background-color .3s ease}
-nav.scrolled{box-shadow:0 8px 30px rgba(20,4,6,.35)}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
-.hero .eyebrow,.hero p.lead,.hero .ctas,.trust{animation:heroUp .9s cubic-bezier(.2,.7,.2,1) both}
-.hero p.lead{animation-delay:.12s}.hero .ctas{animation-delay:.22s}.trust{animation-delay:.32s}
-.portrait .arch{animation:archIn 1.1s cubic-bezier(.2,.7,.2,1) both}
-@keyframes heroUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes archIn{from{transform:translateY(14px) scale(.97)}to{transform:none}}
-.award,.pk,.w{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
-@media (hover:hover){.award:hover,.w:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(74,15,20,.12)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style>
-<style>
-/* ===== Premium layer, after the Āroha Omnis design philosophy =====
-   quiet power · one ember per screen · press fast, release slow · hover only where there is hover */
-:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--t-fast:200ms;--t-base:400ms;--t-slow:900ms;--radius:6px;--hair:rgba(154,111,34,.28);--hair-d:rgba(232,200,119,.2)}
-body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-::selection{background:#e8c877;color:#1d0a0c}
-:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1200px;padding:0 clamp(20px,5vw,56px)}
-/* nav */
-nav{background:rgba(36,6,9,.94);backdrop-filter:none;border-bottom:1px solid var(--hair-d);transition:box-shadow var(--t-base) var(--ease-out)}
-nav.scrolled{box-shadow:0 1px 0 rgba(232,200,119,.12),0 12px 32px rgba(0,0,0,.25)}
-nav .wrap{height:72px}
-.navlinks{gap:32px}
-.navlinks a{font-size:13px;letter-spacing:.05em;color:#e6d8bd;transition:color var(--t-fast) var(--ease-out)}
-nav .btn-gold{background:transparent;color:var(--gold-2);border:1px solid rgba(232,200,119,.55);box-shadow:none;padding:10px 20px;font-size:13px}
-body.past-hero nav .btn-gold{background:linear-gradient(180deg,#f0d58a,#d6ab52);color:var(--ink);border-color:transparent}
-/* buttons: press fast (40ms), release slow (260ms) */
-.btn{font:600 14px Inter,sans-serif;letter-spacing:.02em;padding:15px 30px;transition:transform 260ms var(--ease-out),background-color var(--t-fast),color var(--t-fast),border-color var(--t-fast),box-shadow var(--t-base) var(--ease-out)}
-.btn:active{transform:scale(.97);transition-duration:40ms}
-.btn-gold{background:linear-gradient(180deg,#f0d58a,#d6ab52);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.18)}
-.btn-gold:hover{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.18)}
-.btn-ghost{border-color:rgba(232,200,119,.45)}
-@media (hover:hover){
-  .btn-gold:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 28px rgba(201,153,63,.25)}
-  .btn-ghost:hover{border-color:var(--gold-2);color:#fff}
-  .navlinks a:not(.btn):hover{color:var(--gold-2)}
-  .pk:hover{border-color:rgba(232,200,119,.5)}
-  .hc:hover{transform:translateY(-4px)}
-}
-.hc:hover{transform:none}
-/* hero */
-.hero{background:radial-gradient(120% 90% at 72% 18%,#6e1a22 0%,#3f0c11 46%,#1f0508 100%)}
-.hero:before{opacity:.35}
-.hero .wrap{min-height:min(84svh,820px);padding-top:48px;padding-bottom:72px}
-.hero .eyebrow{font-size:11px;letter-spacing:.34em;margin-bottom:26px}
-.hero h1{font-size:clamp(52px,6.6vw,100px);line-height:.96;letter-spacing:-.012em;font-weight:500;margin-bottom:28px}
-.hero p.lead{font-size:18.5px;line-height:1.7;color:#e6d8bd;max-width:520px;margin-bottom:36px}
-.trust{gap:0;margin-top:40px;font-size:12px;letter-spacing:.08em;color:#bfa77f;text-transform:uppercase}
-.trust span+span:before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--gold);margin:0 14px;vertical-align:middle}
-.arch{box-shadow:0 50px 90px -30px rgba(0,0,0,.7)}
-.portrait figcaption{font-size:16px;color:#cdb795;letter-spacing:.02em;white-space:nowrap}
-/* section rhythm */
-section{padding:clamp(76px,10vw,132px) 0}
-.sec-head{margin-bottom:clamp(44px,5.5vw,72px)}
-.eyebrow{font-size:11px;letter-spacing:.32em}
-.sec-head h2{font-weight:500;font-size:clamp(38px,4.8vw,60px);line-height:1.03;letter-spacing:-.008em;margin-bottom:18px}
-.sec-head p{font-size:17px;line-height:1.75}
-.divider{margin-bottom:22px}
-/* honours: a ruled, numbered list instead of white cards */
-.grid-awards{gap:0 56px;border-top:1px solid var(--hair)}
-.award{background:none;border:0;border-bottom:1px solid var(--hair);border-radius:0;padding:36px 0 34px;overflow:visible}
-.award:hover{transform:none;box-shadow:none}
-.award .ic{background:none;width:auto;height:auto;border-radius:0;justify-content:flex-start;font:500 11px Inter,sans-serif;letter-spacing:.28em;color:var(--gold-3);margin-bottom:20px}
-.award h3{font-size:29px;font-weight:500;line-height:1.1;margin-bottom:10px}
-.award h3 small{display:block;font-family:Cinzel,serif;font-size:10px;font-weight:600;letter-spacing:.3em;color:var(--gold-3);margin-bottom:8px;text-transform:uppercase}
-.award p{font-size:15px;line-height:1.65}
-/* packages */
-.packages{background:linear-gradient(180deg,#3f0c11,#1f0508)}
-.pk{border-radius:var(--radius);border-color:var(--hair-d);background:rgba(255,255,255,.025);padding:40px 30px 32px;transition:border-color var(--t-base) var(--ease-out)}
-.pk.featured{transform:none;border:1px solid rgba(232,200,119,.7);background:linear-gradient(180deg,rgba(232,200,119,.09),rgba(232,200,119,.02))}
-.pk .tag{border-radius:2px;font-size:10px;letter-spacing:.26em;padding:6px 14px;background:#e8c877}
-.pk h3{font-size:13px;letter-spacing:.24em}
-.pk .price{font-size:60px;font-weight:500;letter-spacing:-.01em;margin-top:6px}
-.pk li{border-bottom:1px solid rgba(232,200,119,.1);font-size:14.5px;padding:11px 0 11px 22px;color:#eadcc0}
-.pk li:before{width:5px;height:5px;top:20px;left:4px;border-radius:50%;background:var(--gold-2)}
-.fine{letter-spacing:.02em}
-/* how it works + why: ruled columns, no boxes */
-.steps{gap:0 40px}
-.step{background:none;border:0;border-top:1px solid var(--hair);border-radius:0;padding:30px 0 10px}
-.step:before{content:"0" counter(s);font:500 11px Inter,sans-serif;letter-spacing:.28em;color:var(--gold-3);opacity:1;margin-bottom:22px}
-.step h3{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:500;line-height:1.1;margin-bottom:10px}
-.step p{font-size:15px;line-height:1.65}
-.w svg{width:36px;height:36px;margin-bottom:20px;opacity:.9}
-.w h3{font-weight:500;font-size:26px}
-.w p{line-height:1.65}
-/* form */
-.form-card{border-radius:var(--radius);border-color:#eadbbd;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 80px -30px rgba(74,15,20,.18);padding:clamp(24px,5vw,52px)}
-input,select,textarea{border-radius:4px;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,200,119,.35)}
-.seg label{border-radius:4px;transition:border-color var(--t-fast),background-color var(--t-fast)}
-label{letter-spacing:.01em}
-/* faq + footer */
-summary{font-weight:500;font-size:24px;transition:color var(--t-fast)}
-details p{line-height:1.75}
-footer{background:#160306}
-/* honoree strip */
-.honorees{background:linear-gradient(180deg,#1f0508 0%,#2e080c 100%);padding:clamp(64px,8vw,104px) 0}
-.hc-ph{box-shadow:0 24px 50px -20px rgba(0,0,0,.7)}
-/* chat button: small, quiet, appears once the hero has passed (never covers the main button) */
-#chat-fab{width:52px;height:52px;background:#2a070a;border:1px solid rgba(232,200,119,.6);box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;transition:opacity var(--t-base) var(--ease-out),transform var(--t-base) var(--ease-out)}
-#chat-fab svg{width:22px;height:22px;fill:var(--gold-2)}
-body.past-hero #chat-fab,#chat.open~#chat-fab{opacity:1;transform:none;pointer-events:auto}
-
-/* scroll reveals: deliberate, not bouncy */
-.rv{transform:translateY(16px);transition:opacity var(--t-slow) var(--ease-out),transform var(--t-slow) var(--ease-out);transition-delay:var(--d,0s)}
-/* profile overlay */
-.pf-card{border-radius:var(--radius)}
-@media (max-width:960px){.grid-awards{gap:0 40px}.steps{gap:0 32px}}
-@media (max-width:600px){
-  .hero .wrap{min-height:auto;padding-top:24px;padding-bottom:56px}
-  .portrait{width:min(180px,48%)}
-  .hero h1{font-size:clamp(46px,13vw,60px)}
-  .hero p.lead{font-size:17px}
-  .hero .ctas .btn{width:100%}
-  .trust{font-size:10.5px;margin-top:28px}
-  .trust span+span:before{margin:0 9px}
-  .award{padding:28px 0}
-  #chat-fab{right:16px;bottom:16px}
-}
-@media (prefers-reduced-motion:reduce){#chat-fab{transition:none}}
-/* ===== Page ground (after aroha-landing app/globals.css): the root is painted, so an elastic
-   overscroll on a Mac or iPhone shows the brand's night maroon, never the cream body; overflow-x:clip
-   on html+body stops sideways wobble without breaking position:sticky ===== */
-html{background:#160306;color-scheme:light;overflow-x:clip;-webkit-text-size-adjust:100%}
-body{overflow-x:clip;min-height:100vh}
-/* ===== Emblem family: metallic gold, one hue ===== */
-.brand svg{width:46px;height:46px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
-.brand b{font-weight:600;letter-spacing:.2em;color:#f6ead2}
-.brand small{background:linear-gradient(90deg,#b8862e,#fff2c4 45%,#d6a84c 70%,#9a6f22);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.46em;font-weight:600}
-.arch-inner svg,.pf-arch svg{filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
-.divider{gap:14px}
-.divider svg{width:28px;height:28px;flex:none;filter:drop-shadow(0 1px 2px rgba(90,50,5,.25))}
-.divider:before,.divider:after{width:72px}
-.done>svg,.pay>svg{filter:drop-shadow(0 4px 10px rgba(90,50,5,.25))}
 /* the assistant's own mark: a gold-rimmed chip with the lotus spark */
 .cx-av{border-radius:32%;background:radial-gradient(circle at 50% 36%,#7e1f29,#2a070a 70%,#1c0407);box-shadow:inset 0 0 0 1.5px #d6a84c,inset 0 0 0 3px rgba(28,4,7,.9),0 2px 6px rgba(29,5,8,.25)}
 .cx-av svg{width:74%;height:74%}
@@ -483,6 +412,69 @@ body{overflow-x:clip;min-height:100vh}
 @media (hover:hover){#chat-fab:hover svg{transform:rotate(45deg)}}
 #chat-fab svg{transition:transform 600ms cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:reduce){.cx-av.think svg{animation:none}}
+
+.honorees{background:transparent}
+#chat{color-scheme:light}
+/* chat button: appears once the hero has passed, so it never covers the main button */
+#chat-fab{width:56px;height:56px;border:0;background:radial-gradient(circle at 50% 36%,#7e1f29,#2a070a 70%);
+  box-shadow:inset 0 0 0 1.5px #d6a84c,inset 0 0 0 3px rgba(28,4,7,.9),0 14px 34px rgba(0,0,0,.45);
+  opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;transition:opacity var(--t-base) var(--ease-out),transform var(--t-base) var(--ease-out)}
+body.past-hero #chat-fab{opacity:1;transform:none;pointer-events:auto}
+body.in-form:not(.chat-open) #chat-fab{opacity:0;transform:translateY(14px) scale(.96);pointer-events:none}
+#chat-fab svg{width:34px;height:34px;transition:transform 600ms var(--ease-out)}
+@media (hover:hover){#chat-fab:hover svg{transform:rotate(45deg)}.hc:hover{transform:translateY(-4px)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .pk-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:16px clamp(20px,5vw,56px) 20px;margin:0 calc(-1 * clamp(20px,5vw,56px));scrollbar-width:none;overscroll-behavior-x:contain}
+  .pk-rail::-webkit-scrollbar{display:none}
+  .pk{flex:0 0 min(300px,78%);scroll-snap-align:center}
+  .swipe{display:block}
+}
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;min-height:auto;padding-top:28px;padding-bottom:64px;gap:28px}
+  .portrait{order:-1;width:min(240px,58%)}
+  .grid-awards{grid-template-columns:repeat(2,1fr);gap:0 40px}
+  .steps{grid-template-columns:repeat(2,1fr);gap:32px 32px}
+  .duo .wrap{grid-template-columns:1fr;text-align:center}
+  .duo p,.vbox{margin-left:auto;margin-right:auto}
+  .duo figure{order:-1}
+  #pkgSeg{grid-template-columns:repeat(3,1fr)}
+  footer .cols{grid-template-columns:1fr 1fr}
+  footer .cols>div:first-child{grid-column:1/-1}
+  .navlinks{display:none;position:absolute;top:var(--nav);left:0;right:0;background:#13050a;flex-direction:column;align-items:stretch;gap:0;
+    padding:8px clamp(20px,5vw,56px) 24px;border-bottom:1px solid var(--hair);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:15px 0;border-bottom:1px solid var(--hair);font-size:15px}
+  .navlinks .btn{margin-top:18px;border:1px solid var(--hair-2);padding:15px}
+  .menu-btn{display:flex}
+}
+@media (max-width:600px){
+  .portrait{width:min(200px,54%)}
+  .portrait figcaption{font-size:15px;margin-top:14px}
+  .hero h1{font-size:clamp(46px,13vw,62px);margin-bottom:22px}
+  .hero .lead{font-size:16.5px;margin-bottom:30px}
+  .hero .ctas{flex-direction:column;align-items:stretch;gap:18px;text-align:center}
+  .hero .ctas .link{align-self:center}
+  .trust{font-size:10px;letter-spacing:.12em;margin-top:32px}
+  .trust span+span:before{margin:0 9px}
+  .grid-awards,.steps{grid-template-columns:1fr}
+  .award{padding:30px 0}
+  .row,.row.three{grid-template-columns:1fr}
+  .seg,#pkgSeg{grid-template-columns:1fr 1fr}
+  .seg label:first-child:nth-last-child(3){grid-column:1/-1}
+  .progress li{font-size:11px}
+  .fnav .btn{min-width:0;flex:1}
+  .assure{flex-direction:column;align-items:center;gap:10px}
+  .verify figure img{transform:rotate(-1.5deg)}
+  footer .cols{grid-template-columns:1fr}
+  #chat-fab{right:16px;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -506,43 +498,38 @@ body{overflow-x:clip;min-height:100vh}
 
 <nav>
   <div class="wrap">
-    <a href="#top" class="brand" aria-label="Bhaktivedanta Awards home">
-      <svg><use href="#lotus"/></svg>
-      <span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span>
-    </a>
+    <a href="#top" class="brand" aria-label="Bhaktivedanta Awards home"><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span></a>
     <div class="navlinks" id="navlinks">
-      <a href="#awards">Awards</a>
+      <a href="#awards">Honours</a>
       <a href="#packages">Packages</a>
       <a href="#how">How it works</a>
       <a href="#verify">Verify</a>
-      <a href="#faq">FAQ</a>
-      <a href="#nominate" class="btn btn-gold btn-sm">Nominate now</a>
+      <a href="#faq">Questions</a>
+      <a href="#nominate" class="btn btn-sm">Nominate</a>
     </div>
-    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div>
-      <div class="eyebrow">NOMINATIONS OPEN · 2027 HONOURS</div>
+    <div class="hero-copy">
+      <div class="eyebrow">Nominations open · 2027 honours</div>
       <h1>For a life given<br>in <em class="gold-text">service.</em></h1>
-      <p class="lead">Honouring the teachers, sevaks, artists, healers and builders whose work quietly lifts others. In the spirit of Śrīla Prabhupāda, who crossed the ocean at sixty-nine with a trunk of books and unshakeable faith.</p>
+      <p class="lead">Honouring the teachers, sevaks, artists, healers and builders whose work quietly lifts others, in the spirit of Śrīla Prabhupāda.</p>
       <div class="ctas">
         <a href="#nominate" class="btn btn-gold" id="heroCta">Nominate someone inspiring</a>
-        <a href="#honorees" class="btn btn-ghost" id="heroHonLink">Meet our honorees</a>
+        <a href="#honorees" class="link" id="heroHonLink">Meet our honorees</a>
       </div>
-      <div class="trust">
-        <span>Free to nominate</span><span>Pay only if selected</span><span>QR-verified certificates</span>
-      </div>
+      <div class="trust"><span>Free to nominate</span><span>Pay only if selected</span><span>QR-verified</span></div>
     </div>
     <figure class="portrait">
+      <div class="halo" aria-hidden="true"></div>
       <div class="arch"><div class="arch-inner">
-        <!-- PHOTO: prabhupada.jpg (lotus shows if it is missing) -->
-        <svg><use href="#lotus"/></svg>
-        <img src="prabhupada.jpg" srcset="prabhupada-640.jpg 646w, prabhupada.jpg 850w" sizes="(max-width: 600px) 210px, (max-width: 960px) 300px, 380px" alt="Śrīla Prabhupāda" width="850" height="1000" fetchpriority="high" decoding="async" style="position:absolute;inset:0;object-position:40% 35%" onerror="this.remove()">
+        <svg aria-hidden="true"><use href="#lotus"/></svg>
+        <img src="prabhupada.jpg" srcset="prabhupada-640.jpg 646w, prabhupada.jpg 850w" sizes="(max-width: 600px) 200px, (max-width: 960px) 240px, 400px" alt="Śrīla Prabhupāda" width="850" height="1000" fetchpriority="high" decoding="async" style="position:absolute;inset:0;object-position:40% 35%" onerror="this.remove()">
       </div></div>
-      <figcaption>In the spirit of Śrīla Prabhupāda</figcaption>
+      <figcaption>Śrīla Prabhupāda · 1896–1977</figcaption>
     </figure>
   </div>
 </header>
@@ -551,288 +538,273 @@ body{overflow-x:clip;min-height:100vh}
   <div class="wrap">
     <div class="sec-head">
       <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
-      <div class="eyebrow caps">Our Honorees</div>
+      <div class="eyebrow">Our honorees</div>
       <h2>Honoured by the Bhaktivedanta Awards</h2>
       <p>Every person here was nominated, reviewed and selected. Tap a portrait to read their story.</p>
     </div>
   </div>
   <div class="marquee" id="mq1" aria-label="Featured honorees"><div class="track" id="track1"></div></div>
   <div class="marquee rev" id="mq2" aria-label="More honorees" hidden><div class="track" id="track2"></div></div>
-  <div class="hon-more"><a href="?honorees" class="btn btn-ghost" id="allHonBtn">View all honorees →</a></div>
+  <div class="hon-more"><a href="?honorees" class="btn btn-ghost" id="allHonBtn">View all honorees</a></div>
 </section>
 
-<section class="story">
+<section class="statement">
   <div class="wrap">
-    <blockquote>Śrīla Prabhupāda gave the world his talent in full, and asked nothing for himself. The Bhaktivedanta Awards honour people who live the same way.</blockquote>
-    <div>
-      <p>Most awards celebrate fame. These honour <strong>sevā</strong>: the teacher who stays late, the volunteer who feeds a whole street, the artist keeping a tradition alive, the founder who builds with integrity.</p>
-      <p>Every honoree is reviewed by our team, receives a certificate with a unique, scannable verification ID, and has their story shared with our community, so the recognition carries real meaning.</p>
-      <p>Trophy and Samāroh honours arrive with a copy of the <em>Bhagavad-gītā</em>, the book that started it all.</p>
-    </div>
+    <svg class="medal" viewBox="0 0 200 200" aria-hidden="true"><use href="#medallion"/></svg>
+    <blockquote>At sixty-nine, Śrīla Prabhupāda crossed the ocean with a trunk of books, and gave his talent in full to <em>the service of others.</em></blockquote>
+    <p>Most awards celebrate fame. These honour sevā: the teacher who stays late, the volunteer who feeds a whole street, the founder who builds with integrity.</p>
   </div>
 </section>
 
-<section id="awards">
+<section id="awards" class="sep">
   <div class="wrap">
     <div class="sec-head">
       <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
-      <div class="eyebrow caps">The Honours</div>
+      <div class="eyebrow">The honours</div>
       <h2>Six honours, one ideal</h2>
-      <p>Choose the honour closest to the work you, or your nominee, have given a life to. Our team confirms the final honour on selection.</p>
+      <p>Choose the one closest to the life's work. Our team confirms the final honour on selection.</p>
     </div>
     <div class="grid-awards" id="awardGrid"></div>
   </div>
 </section>
 
-<section class="packages" id="packages">
+<section class="duo showcase sep">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
-      <div class="eyebrow caps">Honour Packages</div>
-      <h2>Choose how your honour arrives</h2>
-      <p>Nominating is free. If you are selected, you pay a one-time recognition fee for the package you chose. It covers the certificate, keepsakes, Gītā and shipping, with no hidden charges.</p>
+    <figure><img src="img/trophy.webp" alt="The Lotus Arch trophy: a gold-rimmed arch with Śrīla Prabhupāda's portrait, on a dark wood base with a gold name plate" width="688" height="1078" loading="lazy" decoding="async"></figure>
+    <div>
+      <div class="eyebrow">The Lotus Arch</div>
+      <h2>Made to stand<br>where it's seen.</h2>
+      <p>A gold-mirror arch on a teak base with your name in gold, delivered home with a hardbound certificate and a copy of the Bhagavad-gītā.</p>
+      <a href="#packages" class="btn btn-ghost">See the packages</a>
     </div>
-    <div class="grid-pk">
-      <div class="pk">
-        <h3>E-CERTIFICATE</h3>
-        <div class="price">₹499</div>
-        <div class="sub">Digital honour · within 48 hours</div>
-        <ul>
-          <li>Personalised e-certificate (PDF, print-ready)</li>
-          <li>Unique verification ID + QR code</li>
-          <li>E-letter of recognition</li>
-          <li>Name and story on our Honorees page</li>
-        </ul>
-        <a href="#nominate" class="btn btn-ghost" data-pick="E-Certificate">Choose E-Certificate</a>
-      </div>
-      <div class="pk">
-        <h3>HARDBOUND</h3>
-        <div class="price">₹1,499</div>
-        <div class="sub">Everything in E-Certificate, plus</div>
-        <ul>
-          <li>Hardbound certificate, couriered home</li>
-          <li>Printed award letter on letterhead</li>
-          <li>Honoree feature on our Instagram</li>
-          <li>Tracking on WhatsApp</li>
-        </ul>
-        <a href="#nominate" class="btn btn-ghost" data-pick="Hardbound">Choose Hardbound</a>
-      </div>
-      <div class="pk">
-        <h3>FEATURE FILM</h3>
-        <div class="price">₹1,999</div>
-        <div class="sub">E-Certificate, plus</div>
-        <ul>
-          <li>A 2–3 minute film on your life &amp; work</li>
-          <li>Scripted from your story by our team</li>
-          <li>Yours to post on YouTube, Instagram, WhatsApp</li>
-          <li>Premiered on our Instagram</li>
-        </ul>
-        <a href="#nominate" class="btn btn-ghost" data-pick="Feature Film">Choose Feature Film</a>
-      </div>
-      <div class="pk featured">
-        <div class="tag">Most chosen</div>
-        <h3>TROPHY</h3>
-        <div class="price">₹2,999</div>
-        <div class="sub">Everything in Hardbound, plus</div>
-        <ul>
-          <li>Lotus-arch Bhaktivedanta Awards trophy with name plate</li>
-          <li>Award medal with ribbon</li>
-          <li><strong>Bhagavad-gītā</strong> with your trophy</li>
-          <li>Home delivery across India</li>
-        </ul>
-        <a href="#nominate" class="btn btn-gold" data-pick="Trophy">Choose Trophy</a>
-      </div>
-      <div class="pk">
-        <h3>SAMMĀN SAMĀROH</h3>
-        <div class="price">₹4,999</div>
-        <div class="sub">Everything in Trophy, plus</div>
-        <ul>
-          <li>Honoured on stage at a Sunday community programme in your city</li>
-          <li>A 2-minute address to the gathering</li>
-          <li>Event photos for your socials</li>
-          <li>Date confirmed with you on WhatsApp</li>
-        </ul>
-        <a href="#nominate" class="btn btn-ghost" data-pick="Sammān Samāroh">Choose Samāroh</a>
-      </div>
-    </div>
-    <p class="fine" style="margin-top:26px;font-size:15px;color:#e8c877">Add a Feature Film to any package for ₹1,499 more.</p>
-    <p class="fine">This is a paid recognition programme, and you pay only after you are selected. The fee covers production and delivery of your honour. Physical items ship in 7–12 working days across India.</p>
   </div>
 </section>
 
-<section id="how">
+<section class="packages sep" id="packages">
   <div class="wrap">
     <div class="sec-head">
       <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
-      <div class="eyebrow caps">How it works</div>
-      <h2>Four steps to your honour</h2>
+      <div class="eyebrow">Honour packages</div>
+      <h2>Choose how your honour arrives</h2>
+      <p>Nominating is free. If you are selected, you pay once for the package you chose. No hidden charges.</p>
+    </div>
+    <div class="pk-rail" id="pkRail">
+      <article class="pk">
+        <h3>E-Certificate</h3><div class="price">₹499</div>
+        <p class="sub">A verifiable digital honour, within 48 hours.</p>
+        <details><summary>What's included</summary><ul><li>Personalised e-certificate, print-ready</li><li>Unique ID and QR code</li><li>E-letter of recognition</li><li>Name and story on our Honorees page</li></ul></details>
+        <a href="#nominate" class="btn btn-ghost" data-pick="E-Certificate">Choose<span class="sr"> E-Certificate</span></a>
+      </article>
+      <article class="pk">
+        <h3>Hardbound</h3><div class="price">₹1,499</div>
+        <p class="sub">A hardbound certificate and award letter, couriered home.</p>
+        <details><summary>What's included</summary><ul><li>Everything in E-Certificate</li><li>Hardbound certificate</li><li>Printed award letter</li><li>Feature on our Instagram</li></ul></details>
+        <a href="#nominate" class="btn btn-ghost" data-pick="Hardbound">Choose<span class="sr"> Hardbound</span></a>
+      </article>
+      <article class="pk">
+        <h3>Feature Film</h3><div class="price">₹1,999</div>
+        <p class="sub">A 2–3 minute film on the honoree's life and work.</p>
+        <details><summary>What's included</summary><ul><li>Scripted from the story by our team</li><li>Ready in 5–7 days</li><li>Yours to share anywhere</li><li>Includes the e-certificate</li></ul></details>
+        <a href="#nominate" class="btn btn-ghost" data-pick="Feature Film">Choose<span class="sr"> Feature Film</span></a>
+      </article>
+      <article class="pk featured">
+        <div class="tag">Recommended</div>
+        <h3>Trophy</h3><div class="price">₹2,999</div>
+        <p class="sub">The Lotus Arch trophy, a medal and a Bhagavad-gītā, at home.</p>
+        <details><summary>What's included</summary><ul><li>Everything in Hardbound</li><li>Lotus Arch trophy with name plate</li><li>Award medal with ribbon</li><li>A copy of the Bhagavad-gītā</li></ul></details>
+        <a href="#nominate" class="btn btn-gold" data-pick="Trophy">Choose<span class="sr"> Trophy</span></a>
+      </article>
+      <article class="pk">
+        <h3>Sammān Samāroh</h3><div class="price">₹4,999</div>
+        <p class="sub">Honoured on stage in your city, with a 2-minute address.</p>
+        <details><summary>What's included</summary><ul><li>Everything in Trophy</li><li>Felicitation at a Sunday community programme</li><li>Event photographs</li><li>Date fixed with you on WhatsApp</li></ul></details>
+        <a href="#nominate" class="btn btn-ghost" data-pick="Sammān Samāroh">Choose<span class="sr"> Sammān Samāroh</span></a>
+      </article>
+    </div>
+    <p class="swipe" aria-hidden="true">Swipe to compare</p>
+    <p class="pk-note">Add a <b>Feature Film</b> to any package for ₹1,499. Physical honours ship across India in 7–12 working days.</p>
+  </div>
+</section>
+
+<section id="how" class="sep">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
+      <div class="eyebrow">How it works</div>
+      <h2>Four steps to an honour</h2>
     </div>
     <div class="steps">
-      <div class="step"><h3>Nominate, free</h3><p>Fill the short form below for yourself or someone whose work inspires you. Nothing to pay. You get a reference ID instantly.</p></div>
-      <div class="step"><h3>We review</h3><p>A real person reads every story within 24 hours and selects the honorees on merit.</p></div>
-      <div class="step"><h3>If selected, pay</h3><p>We congratulate you on WhatsApp with a secure payment link for the package you chose. Pay by any UPI app.</p></div>
-      <div class="step"><h3>Receive &amp; be featured</h3><p>E-certificate within 48 hours of payment; physical honours couriered in 7–12 working days. Your profile goes on our Honorees page.</p></div>
+      <div class="step"><h3>Nominate, free</h3><p>Three minutes, for yourself or someone whose work inspires you. You get a reference ID at once.</p></div>
+      <div class="step"><h3>We review</h3><p>A real person reads every story within 24 hours and selects honorees on merit.</p></div>
+      <div class="step"><h3>If selected, pay</h3><p>We congratulate you on WhatsApp with a secure link for the package you chose.</p></div>
+      <div class="step"><h3>Be honoured</h3><p>Your honour arrives, and your profile goes on our Honorees page for good.</p></div>
     </div>
   </div>
 </section>
 
-<section class="why">
+<section id="nominate" class="sep">
   <div class="wrap">
     <div class="sec-head">
       <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
-      <div class="eyebrow caps">Why these awards</div>
-      <h2>Recognition you can stand behind</h2>
-    </div>
-    <div class="grid-why">
-      <div class="w">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#9a6f22" stroke-width="2.4"><rect x="6" y="6" width="14" height="14" rx="2"/><rect x="28" y="6" width="14" height="14" rx="2"/><rect x="6" y="28" width="14" height="14" rx="2"/><path d="M28 28h6v6h-6zM38 38h4v4h-4zM28 40h4M40 28v6"/></svg>
-        <h3>Verifiable, not just printable</h3><p>Every certificate carries a unique ID and QR code. Anyone can scan it and confirm it on this website.</p>
-      </div>
-      <div class="w">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#9a6f22" stroke-width="2.4"><path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2z"/><path d="M24 12v28"/></svg>
-        <h3>A Gītā with your trophy</h3><p>Trophy and Samāroh honours arrive with the Bhagavad-gītā: a gift of wisdom to keep for life.</p>
-      </div>
-      <div class="w">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#9a6f22" stroke-width="2.4"><circle cx="24" cy="18" r="8"/><path d="M10 42c2-8 8-12 14-12s12 4 14 12"/></svg>
-        <h3>Selected on merit</h3><p>A real person reviews each nomination. You pay only after you are selected, never before.</p>
-      </div>
-      <div class="w">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#9a6f22" stroke-width="2.4"><path d="M24 6l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/></svg>
-        <h3>Honest by design</h3><p>No borrowed government logos, no inflated claims. A transparent fee for a beautifully made honour.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="nominate">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
-      <div class="eyebrow caps">Nomination Form</div>
+      <div class="eyebrow">Nomination</div>
       <h2>Nominate someone inspiring</h2>
-      <p>Takes about three minutes. <strong>Nominating is free:</strong> you pay only if our team selects the nomination.</p>
+      <p>Three short steps, about three minutes. Free: you pay only if our team selects the nomination.</p>
     </div>
-    <div class="form-card">
+    <div class="assure" id="assure">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6"/></svg>Read by a real person within 24 hours</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Nothing to pay unless selected</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/></svg>Every certificate QR-verified</span>
+    </div>
+    <div class="form-card paper">
       <form id="nomForm" novalidate>
-        <div class="row one">
-          <label>This nomination is for</label>
-          <div class="seg">
-            <label><input type="radio" name="nominating" value="Myself" checked><span>Myself</span></label>
-            <label><input type="radio" name="nominating" value="Someone else"><span>Someone else</span></label>
-            <label><input type="radio" name="nominating" value="An organisation"><span>An organisation</span></label>
-          </div>
-        </div>
-        <div class="row" id="nominatorRow" style="display:none">
-          <div><label for="nominatorName">Your name (nominator)</label><input id="nominatorName" name="nominatorName"></div>
-          <div><label for="nominatorPhone">Your WhatsApp</label><input id="nominatorPhone" name="nominatorPhone" inputmode="tel"></div>
-        </div>
-        <div class="row three">
-          <div><label for="title">Title</label><select id="title" name="title"><option>Mr.</option><option>Ms.</option><option>Mrs.</option><option>Dr.</option><option>Prof.</option><option>Shri</option><option>Smt.</option><option>—</option></select></div>
-          <div><label for="name">Honoree's full name *</label><input id="name" name="name" required placeholder="As it should appear on the certificate"></div>
-          <div><label for="profession">Profession / role *</label><input id="profession" name="profession" required placeholder="e.g. School teacher, NGO founder"></div>
-        </div>
-        <div class="row">
-          <div><label for="phone">WhatsApp number *</label><input id="phone" name="phone" required inputmode="tel" placeholder="+91"></div>
-          <div><label for="email">Email *</label><input id="email" name="email" type="email" required></div>
-        </div>
-        <div class="row">
-          <div><label for="category">Honour *</label><select id="category" name="category" required></select></div>
-          <div><label for="city">City &amp; state *</label><input id="city" name="city" required placeholder="e.g. Bhubaneswar, Odisha"></div>
-        </div>
-        <div class="row one">
-          <div><label>Package *</label>
-            <div class="seg" id="pkgSeg" style="grid-template-columns:repeat(5,1fr)">
-              <label><input type="radio" name="package" value="E-Certificate" data-amt="499"><span>E-Certificate<b>₹499</b></span></label>
-              <label><input type="radio" name="package" value="Hardbound" data-amt="1499"><span>Hardbound<b>₹1,499</b></span></label>
-              <label><input type="radio" name="package" value="Feature Film" data-amt="1999"><span>Feature Film<b>₹1,999</b></span></label>
-              <label><input type="radio" name="package" value="Trophy" data-amt="2999" checked><span>Trophy<b>₹2,999</b></span></label>
-              <label><input type="radio" name="package" value="Sammān Samāroh" data-amt="4999"><span>Samāroh<b>₹4,999</b></span></label>
+        <ol class="progress" aria-hidden="true"><li data-n="1" class="on">The person</li><li data-n="2">Their story</li><li data-n="3">Honour &amp; contact</li></ol>
+
+        <fieldset class="fstep on" data-step="1">
+          <legend class="sr">Step 1 of 3: the person</legend>
+          <h3>Who are you honouring?</h3>
+          <p class="hint">Yourself, someone you admire, or an organisation.</p>
+          <div class="row one">
+            <div class="seg" role="radiogroup" aria-label="This nomination is for">
+              <label><input type="radio" name="nominating" value="Myself" checked><span>Myself</span></label>
+              <label><input type="radio" name="nominating" value="Someone else"><span>Someone else</span></label>
+              <label><input type="radio" name="nominating" value="An organisation"><span>An organisation</span></label>
             </div>
-            <label class="check" id="filmAdd"><input type="checkbox" name="addFilm" value="yes"> Add a Feature Film (+₹1,499)</label>
           </div>
+          <div class="row" id="nominatorRow" style="display:none">
+            <div><label for="nominatorName">Your name (nominator)</label><input id="nominatorName" name="nominatorName" autocomplete="name"></div>
+            <div><label for="nominatorPhone">Your WhatsApp</label><input id="nominatorPhone" name="nominatorPhone" inputmode="tel" autocomplete="tel"></div>
+          </div>
+          <div class="row three">
+            <div><label for="title">Title</label><select id="title" name="title"><option>Mr.</option><option>Ms.</option><option>Mrs.</option><option>Dr.</option><option>Prof.</option><option>Shri</option><option>Smt.</option><option>—</option></select></div>
+            <div><label for="name">Honoree's full name</label><input id="name" name="name" required placeholder="As it should appear on the certificate"></div>
+            <div><label for="profession">Profession or role</label><input id="profession" name="profession" required placeholder="e.g. School teacher"></div>
+          </div>
+          <div class="row one">
+            <div><label for="city">City and state</label><input id="city" name="city" required placeholder="e.g. Bhubaneswar, Odisha"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="2">
+          <legend class="sr">Step 2 of 3: their story</legend>
+          <h3>Tell us their story</h3>
+          <p class="hint">A few honest lines are enough. This is what our team reads.</p>
+          <div class="row one">
+            <div><label for="category">Honour</label><select id="category" name="category" required></select></div>
+          </div>
+          <div class="row one">
+            <div><label for="story">The story of their sevā</label><textarea id="story" name="story" required placeholder="What have they done, for whom, and for how long?"></textarea>
+            <div class="form-note" id="storyNote">At least 60 characters.</div></div>
+          </div>
+          <div class="row one">
+            <div><label for="links">Instagram, website or news link (optional)</label><input id="links" name="links" placeholder="https://"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="3">
+          <legend class="sr">Step 3 of 3: honour and contact</legend>
+          <h3>The honour, and how to reach you</h3>
+          <p class="hint">Nothing to pay now. If selected, we message you on WhatsApp.</p>
+          <div class="row one">
+            <div><label id="pkgLabel">Package, if selected</label>
+              <div class="seg" id="pkgSeg" role="radiogroup" aria-labelledby="pkgLabel">
+                <label><input type="radio" name="package" value="E-Certificate" data-amt="499"><span>E-Certificate<b>₹499</b></span></label>
+                <label><input type="radio" name="package" value="Hardbound" data-amt="1499"><span>Hardbound<b>₹1,499</b></span></label>
+                <label><input type="radio" name="package" value="Feature Film" data-amt="1999"><span>Feature Film<b>₹1,999</b></span></label>
+                <label><input type="radio" name="package" value="Trophy" data-amt="2999" checked><span>Trophy<b>₹2,999</b></span></label>
+                <label><input type="radio" name="package" value="Sammān Samāroh" data-amt="4999"><span>Samāroh<b>₹4,999</b></span></label>
+              </div>
+              <label class="check" id="filmAdd"><input type="checkbox" name="addFilm" value="yes"> Add a Feature Film (+₹1,499)</label>
+            </div>
+          </div>
+          <div class="row one" id="addrRow">
+            <div><label for="address">Delivery address with PIN</label><textarea id="address" name="address" style="min-height:84px" autocomplete="street-address"></textarea></div>
+          </div>
+          <div class="row">
+            <div><label for="phone">WhatsApp number</label><input id="phone" name="phone" required inputmode="tel" placeholder="+91" autocomplete="tel"></div>
+            <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="c1" required> I understand nominating is free, and that if selected, I pay for my chosen package only after selection.</label>
+          <label class="check"><input type="checkbox" id="c2" required> The details are true, and the honoree is happy for their name, photo and story to be featured.</label>
+        </fieldset>
+
+        <div class="err" id="err" role="alert"></div>
+        <div class="fnav">
+          <button type="button" class="back" id="fBack" hidden>← Back</button>
+          <button type="button" class="btn btn-gold" id="fNext">Continue</button>
+          <button type="submit" class="btn btn-gold" id="fSubmit" hidden>Submit nomination</button>
         </div>
-        <div class="row one" id="addrRow">
-          <div><label for="address">Full delivery address with PIN *</label><textarea id="address" name="address" style="min-height:80px"></textarea></div>
-        </div>
-        <div class="row one">
-          <div><label for="story">The story of their sevā *</label><textarea id="story" name="story" required placeholder="What have they done, for whom, and for how long? A few honest lines are enough."></textarea>
-          <div class="form-note">Minimum 60 characters. This is what our team reviews.</div></div>
-        </div>
-        <div class="row one">
-          <div><label for="links">Instagram / website / news link (optional)</label><input id="links" name="links" placeholder="https://"></div>
-        </div>
-        <label class="check"><input type="checkbox" id="c1" required> I understand nominating is free, and that if selected, this is a paid recognition: I pay the fee for my chosen package only after selection.</label>
-        <label class="check"><input type="checkbox" id="c2" required> I confirm the details are true and the honoree consents to their name, photo and story being featured.</label>
-        <div class="err" id="err"></div>
-        <button class="btn btn-gold" type="submit" style="width:100%;margin-top:18px">Submit nomination (free)</button>
       </form>
 
       <div class="done" id="done">
-        <svg width="70" height="70" style="margin:0 auto"><use href="#lotus"/></svg>
+        <svg class="medal" viewBox="0 0 200 200" aria-hidden="true"><use href="#medallion"/></svg>
         <h3>Nomination received</h3>
-        <p>Your reference ID</p>
+        <p>Thank you for honouring someone's sevā. Your reference ID</p>
         <div class="ref" id="doneRef">—</div><br>
         <div class="free">Nothing to pay now</div>
         <ol>
           <li>Our team reads the story within 24 hours.</li>
-          <li>If selected, we congratulate you on WhatsApp with the honour and a payment link for <b id="donePkg">your package</b>.</li>
-          <li>After payment, the honour is prepared, delivered, and featured on our Honorees page.</li>
+          <li>If selected, we congratulate you on WhatsApp with a payment link for <b id="donePkg">your package</b>.</li>
+          <li>After payment, the honour is prepared, delivered and featured on our Honorees page.</li>
         </ol>
-        <div class="btns" style="display:flex;justify-content:center"><a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener">Send the honoree's photo on WhatsApp</a></div>
+        <div class="btns"><a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener">Send the honoree's photo on WhatsApp</a></div>
         <p class="form-note" style="margin-top:14px">Optional, but a clear photo helps us review faster.</p>
       </div>
 
       <div class="pay" id="pay">
-        <svg width="70" height="70" style="margin:0 auto"><use href="#lotus"/></svg>
+        <svg class="medal" viewBox="0 0 200 200" aria-hidden="true"><use href="#medallion"/></svg>
         <h3 id="payH">Congratulations</h3>
-        <p id="payWho" style="max-width:520px;margin:0 auto 6px;color:#4b3530"></p>
+        <p id="payWho" style="max-width:520px;margin:0 auto 6px"></p>
         <p>Reference ID</p>
         <div class="ref" id="refId">—</div>
         <p>Amount to pay</p>
         <div class="amt" id="payAmt">₹—</div>
         <div class="qr" id="qr" style="display:flex;align-items:center;justify-content:center"></div>
-        <p style="font-size:14px;color:var(--muted)" id="upiNote">Scan with any UPI app — or pay to <strong id="upiText"></strong></p>
+        <p style="font-size:14px;color:var(--muted-ink)" id="upiNote">Scan with any UPI app, or pay to <strong id="upiText"></strong></p>
         <div class="btns">
           <a class="btn btn-maroon" id="upiLink" href="#">Pay with UPI app</a>
-          <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener">Send screenshot &amp; photo on WhatsApp</a>
+          <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a>
         </div>
-        <p class="form-note" style="margin-top:18px">After payment, send the screenshot and a clear photo of the honoree on WhatsApp with your reference ID. Your e-certificate follows within 48 hours of review.</p>
+        <p class="form-note" style="margin-top:18px">After payment, send the screenshot on WhatsApp with your reference ID.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="verify" id="verify">
+<section class="duo verify sep" id="verify">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
-      <div class="eyebrow caps">Verify a certificate</div>
-      <h2>Scan the QR, or enter the ID</h2>
-      <p>Every Bhaktivedanta Awards certificate carries an ID like <strong>BVA-27-0001</strong>.</p>
+    <figure><img src="img/certificate.webp" alt="A sample Bhaktivedanta Awards certificate, with its QR code and certificate ID" width="1400" height="990" loading="lazy" decoding="async"></figure>
+    <div>
+      <div class="eyebrow">Verify a certificate</div>
+      <h2>Proof anyone<br>can check.</h2>
+      <p>Every certificate carries an ID like <strong>BVA-27-0001</strong> and a QR code. Scan it, or enter the ID, to open the honoree's official page.</p>
+      <form class="vbox" id="vform"><input id="vid" placeholder="BVA-27-0001" aria-label="Certificate ID" autocomplete="off" spellcheck="false"><button class="btn btn-ghost" type="submit">Verify</button></form>
+      <div id="vresult"></div>
     </div>
-    <form class="vbox" id="vform"><input id="vid" placeholder="BVA-27-0001" aria-label="Certificate ID"><button class="btn btn-maroon" type="submit">Verify</button></form>
-    <div id="vresult"></div>
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" class="sep">
   <div class="wrap">
     <div class="sec-head">
       <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
-      <div class="eyebrow caps">Questions</div>
-      <h2>Frequently asked</h2>
+      <div class="eyebrow">Questions</div>
+      <h2>Asked often</h2>
     </div>
     <div class="faq">
-      <details><summary>Is this a paid award?</summary><p>Yes, but only if you are selected. Nominating is free. Once our team selects a nomination, the honoree pays the fee for the package they chose. It covers the certificate, trophy, film or felicitation, and delivery. We say this upfront because honesty is the point.</p></details>
-      <details><summary>Is every nomination accepted?</summary><p>No. Every story is reviewed by a person within 24 hours, and honorees are selected on merit. Since you pay only after selection, nobody pays for a nomination that isn't accepted.</p></details>
+      <details><summary>Is nominating really free?</summary><p>Yes. Nominating costs nothing. Every story is read by a person, and only if our team selects the nomination does the honoree pay for the package they chose.</p></details>
+      <details><summary>Is this a paid award?</summary><p>Yes, after selection. The fee covers the certificate, trophy, film or felicitation, and delivery. We say this upfront because honesty is the point.</p></details>
       <details><summary>When and how do I pay?</summary><p>Only after you are selected. We message you on WhatsApp with a secure payment link showing the exact amount and a UPI QR code. Pay with any UPI app and send the screenshot.</p></details>
-      <details><summary>Where will my name appear?</summary><p>Every honoree gets an official profile page on this website, which their certificate's QR code opens, and appears on our Honorees page.</p></details>
-      <details><summary>Is this a government award?</summary><p>No. The Bhaktivedanta Awards is an independent initiative and does not claim recognition or endorsement from any government body.</p></details>
-      <details><summary>Can I nominate someone else?</summary><p>Absolutely. That's our favourite kind of nomination. Choose “Someone else” on the form and tell us their story.</p></details>
-      <details><summary>When will I receive my honour?</summary><p>The e-certificate arrives within 48 hours of review. Hardbound and Trophy honours ship by courier in 7–12 working days, with a tracking number on WhatsApp.</p></details>
-      <details><summary>How do people know my certificate is genuine?</summary><p>Each certificate has a unique ID and QR code. Anyone can scan it or enter the ID in the Verify section to confirm it.</p></details>
-      <details><summary>Do you ship outside India?</summary><p>E-Certificates work anywhere. For international shipping of physical honours, message us on WhatsApp for a quote.</p></details>
+      <details><summary>Can I nominate someone else?</summary><p>Absolutely. That's our favourite kind of nomination. Choose “Someone else” in the first step and tell us their story.</p></details>
+      <details><summary>How do people know a certificate is genuine?</summary><p>Each certificate has a unique ID and QR code. Anyone can scan it or enter the ID in the Verify section to open the honoree's official page.</p></details>
+      <div id="faqMore" hidden>
+        <details><summary>Is every nomination accepted?</summary><p>No. Honorees are selected on merit. Since you pay only after selection, nobody pays for a nomination that isn't accepted.</p></details>
+        <details><summary>Where will my name appear?</summary><p>Every honoree gets an official profile page on this website, which their certificate's QR code opens, and appears on our Honorees page.</p></details>
+        <details><summary>Is this a government award?</summary><p>No. The Bhaktivedanta Awards is an independent initiative and does not claim recognition or endorsement from any government body.</p></details>
+        <details><summary>When will the honour arrive?</summary><p>The e-certificate arrives within 48 hours of payment. Hardbound and Trophy honours ship by courier in 7–12 working days, with tracking on WhatsApp.</p></details>
+        <details><summary>Do you ship outside India?</summary><p>E-certificates work anywhere. For physical honours abroad, message us on WhatsApp for a shipping quote.</p></details>
+      </div>
     </div>
+    <div class="faq-more"><button type="button" class="btn btn-ghost btn-sm" id="faqMoreBtn" aria-expanded="false" aria-controls="faqMore">More questions</button></div>
   </div>
 </section>
 
@@ -840,15 +812,16 @@ body{overflow-x:clip;min-height:100vh}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a href="#top" class="brand" style="margin-bottom:14px"><svg><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span></a>
-        <p>Honouring talent and service, in the spirit of Śrīla Prabhupāda.</p><p id="initLine" style="margin-top:8px;color:#a8916d"></p>
+        <a href="#top" class="brand"><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span></a>
+        <p>Honouring talent and service, in the spirit of Śrīla Prabhupāda.</p><p id="initLine" style="margin-top:8px"></p>
       </div>
-      <div><h3>Explore</h3><a href="#awards">The Honours</a><a href="#packages">Packages</a><a href="#nominate">Nominate</a><a href="#verify">Verify a certificate</a></div>
+      <div><h3>Explore</h3><a href="#awards">The honours</a><a href="#packages">Packages</a><a href="#nominate">Nominate</a><a href="#verify">Verify a certificate</a></div>
       <div><h3>Contact</h3><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp us</a><a id="ftMail" href="#">Email</a><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a></div>
     </div>
     <div class="disclaimer">The Bhaktivedanta Awards is an independent, paid recognition programme. It is not a government award and is not affiliated with or endorsed by any government body, religious institution or publisher. Śrīla Prabhupāda's name is used respectfully to honour his example. © <span id="yr"></span> Bhaktivedanta Awards.</div>
   </div>
 </footer>
+
 
 <!-- Chat assistant -->
 <button id="chat-fab" aria-label="Ask the Bhaktivedanta Awards assistant" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#ai-spark"/></svg></button>
@@ -975,13 +948,13 @@ document.getElementById('nomForm').addEventListener('submit', async e=>{
   document.getElementById('donePkg').textContent=`${data.package} (₹${Number(amt).toLocaleString('en-IN')})`;
   document.getElementById('doneWa').href=wa(`Namaste! Nomination ref ${ref}\nHonoree: ${data.title} ${data.name}\nHonour: ${data.category}\nPackage: ${data.package}\nCity: ${data.city}\n\nSharing the honoree's photo here.`);
   f.style.display='none'; document.getElementById('done').style.display='block';
-  document.getElementById('nominate').scrollIntoView({behavior:'smooth'});
+  document.getElementById('done').closest('.form-card').scrollIntoView({behavior:'smooth',block:'start'});
 });
 
 /* payment page: ?pay=REF (works only after the team marks the nomination "selected") */
 async function openPay(ref){
   const f=document.getElementById('nomForm'), pay=document.getElementById('pay');
-  f.style.display='none'; pay.style.display='block';
+  f.style.display='none'; pay.style.display='block'; document.getElementById('assure').hidden=true;
   document.querySelector('#nominate .sec-head .eyebrow').textContent='Payment';
   document.querySelector('#nominate .sec-head h2').textContent='Complete your honour';
   document.querySelector('#nominate .sec-head p').textContent='Thank you for your patience. Here are your payment details.';
@@ -1064,21 +1037,57 @@ document.getElementById('vform').addEventListener('submit',e=>{
   if(!id){out.textContent='Enter a certificate ID.';return;}
   out.textContent=''; openProfile(id);
 });
-/* reveal sections as they scroll into view */
+/* reveals: section heads and pictures arrive once; cards and text never move */
 (()=>{
+  const nav=document.querySelector('nav'), hero=document.querySelector('.hero'); let tick=false;
+  const onScroll=()=>{nav.classList.toggle('scrolled',scrollY>10);document.body.classList.toggle('past-hero',scrollY>hero.offsetHeight-80);tick=false;};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true}); onScroll();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
-  const els=document.querySelectorAll('section .sec-head, .award, .pk, .step, .w, .story blockquote, .story p, #faq details, .pay, #nominate form, #verify form');
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.classList.remove('rv','in');t.style.removeProperty('--d');},1300);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  els.forEach(el=>{
-    if(el.getBoundingClientRect().top<innerHeight) return;           // already on screen: leave as is
-    const sib=[...el.parentElement.children].filter(c=>c.matches('.award,.pk,.step,.w,details'));
-    const i=sib.indexOf(el); if(i>0) el.style.setProperty('--d',Math.min(i%4,3)*0.08+'s');
-    el.classList.add('rv'); io.observe(el);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.classList.remove('rv','in'),1200);}}),{rootMargin:'0px 0px -8% 0px',threshold:.1});
+  document.querySelectorAll('section:not(#chat) .sec-head, .statement .medal, .statement blockquote, .duo figure').forEach(el=>{
+    if(el.getBoundingClientRect().top<innerHeight) return; el.classList.add('rv'); io.observe(el);
   });
-  const nav=document.querySelector('nav'); let tick=false;
-  const heroH=()=>document.querySelector('.hero').offsetHeight;
-  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{nav.classList.toggle('scrolled',scrollY>10);document.body.classList.toggle('past-hero',scrollY>heroH()-80);tick=false;});}},{passive:true});
 })();
+/* while someone is filling the form, the chat button steps aside (focus at the moment of commitment) */
+(()=>{if(!('IntersectionObserver' in window))return;const card=document.querySelector('#nominate .form-card');
+  new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('in-form',e.isIntersecting)),{threshold:.15}).observe(card);})();
+/* mobile menu */
+(()=>{const b=document.getElementById('menuBtn'),m=document.getElementById('navlinks');
+  b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  m.addEventListener('click',e=>{if(e.target.closest('a')){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+/* questions: five on the surface, the rest one tap away */
+(()=>{const b=document.getElementById('faqMoreBtn'),m=document.getElementById('faqMore');
+  b.addEventListener('click',()=>{m.hidden=false;b.parentElement.remove();m.querySelector('summary').focus({preventScroll:true});});})();
+/* packages: on a phone the rail opens on the recommended honour (centre stage) */
+(()=>{const r=document.getElementById('pkRail'),f=r.querySelector('.featured');
+  const centre=()=>{if(r.scrollWidth>r.clientWidth+4) r.scrollLeft=f.offsetLeft-(r.clientWidth-f.offsetWidth)/2;};
+  if(document.readyState==='complete') centre(); else addEventListener('load',centre,{once:true});})();
+/* the nomination form, in three steps: small steps feel easy, and each finished one pulls you forward */
+(()=>{
+  const f=document.getElementById('nomForm'), steps=[...f.querySelectorAll('.fstep')], dots=[...f.querySelectorAll('.progress li')];
+  const next=document.getElementById('fNext'), back=document.getElementById('fBack'), sub=document.getElementById('fSubmit'), err=document.getElementById('err');
+  const v=k=>String((f.elements[k]&&f.elements[k].value)||'').trim();
+  const need=[
+    ()=>[!v('name')&&"the honoree's name",!v('profession')&&'their profession or role',!v('city')&&'their city and state'].filter(Boolean),
+    ()=>{const n=v('story').length;return n<60?[n?`a little more of the story (${60-n} more characters)`:'their story']:[];}
+  ];
+  let i=0;
+  function show(n,move){
+    i=n; steps.forEach((x,k)=>x.classList.toggle('on',k===n)); dots.forEach((d,k)=>{d.classList.toggle('on',k===n);d.classList.toggle('done',k<n);});
+    back.hidden=n===0; next.hidden=n===steps.length-1; sub.hidden=n!==steps.length-1; err.style.display='none';
+    if(move){ const card=f.closest('.form-card'), top=card.getBoundingClientRect().top;
+      if(top<0||top>innerHeight*.35) card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+      const first=steps[n].querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea');
+      if(first&&matchMedia('(hover:hover)').matches) setTimeout(()=>first.focus({preventScroll:true}),380); }
+  }
+  next.addEventListener('click',()=>{const p=(need[i]||(()=>[]))(); if(p.length){err.textContent='Please add '+p.join(', ')+'.';err.style.display='block';return;} show(i+1,true);});
+  back.addEventListener('click',()=>show(i-1,true));
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'&&i<steps.length-1){e.preventDefault();next.click();}});
+  const note=document.getElementById('storyNote'), story=document.getElementById('story');
+  story.addEventListener('input',()=>{const n=story.value.trim().length;note.textContent=n>=60?'That is enough for our team to review. Add more if you like.':`${60-n} more characters, please.`;});
+  window.formStep=show;
+})();
+
 /* ---- honorees: moving strip after the hero + "All honorees" page ---- */
 const DEMO_HON=[
   ["Dr. Ananya Mishra","Bhaktivedanta Vidyā Gaurav Sammān","Professor of Sanskrit","Bhubaneswar, Odisha",1],
