@@ -1,4 +1,4 @@
-# Security headers for when the site moves to Cloudflare Pages (bhaktivedantaawards.com).
+# Security headers for Cloudflare Pages (bhaktivedantaawards.com), if hosting moves there from GitHub Pages.
 # GitHub Pages ignores this file; until then the pages carry a CSP <meta> tag.
 # Modelled on arohaomniscorp.com's public/_headers.
 /*
