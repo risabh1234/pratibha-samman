@@ -284,7 +284,7 @@ body.member .card:before{display:none}
       <!-- the sign-in code -->
       <div class="view" data-view="code" hidden>
         <h2>Check your email</h2>
-        <p class="sub">Enter the <span id="codeN">8</span>-digit code we sent to</p>
+        <p class="sub">Enter the <span id="codeN">6</span>-digit code we sent to</p>
         <span class="mail" id="codeMail"></span>
         <form id="fCode" novalidate>
           <div class="code" id="codeBoxes" role="group" aria-label="Sign-in code"></div>
@@ -443,7 +443,7 @@ $('fIn').addEventListener('submit', async e => {
 });
 
 /* ---------- the sign-in code ---------- */
-const CODE_LEN = 8;                                                  // = Supabase → Auth → Email → "Email OTP Length"
+const CODE_LEN = 6;                                                  // = Supabase → Auth → Email → "Email OTP Length"
 $('codeN').textContent = CODE_LEN; $('codeBoxes').style.setProperty('--n', CODE_LEN);
 $('codeBoxes').innerHTML = Array.from({ length: CODE_LEN }, (_, i) => `<input inputmode="numeric" ${i ? 'maxlength="1"' : `autocomplete="one-time-code" maxlength="${CODE_LEN}"`} aria-label="Digit ${i + 1}">`).join('');
 const boxes = [...$('codeBoxes').querySelectorAll('input')];
