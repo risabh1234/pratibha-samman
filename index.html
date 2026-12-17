@@ -456,6 +456,8 @@ body.pf-open{overflow:hidden}
 #wa-fab svg{width:26px;height:26px;fill:#25d366}
 @media (hover:hover){#wa-fab:hover{transform:translateY(-2px)}}
 body.chat-open #wa-fab{opacity:0;pointer-events:none}
+body.paying #wa-fab{display:none}   /* the payment page has its own WhatsApp button */
+@media (max-width:600px){body.paying #pay{padding-bottom:84px}}
 @media (prefers-reduced-motion:reduce){#wa-fab{animation:none}}
 @media (prefers-reduced-motion:reduce){#chat-fab{animation:none}}
 #chat-fab svg{width:34px;height:34px;transition:transform 600ms var(--ease-out)}
@@ -1015,7 +1017,7 @@ document.getElementById('nomForm').addEventListener('submit', async e=>{
 /* payment page: ?pay=REF (works only after the team marks the nomination "selected") */
 async function openPay(ref){
   const f=document.getElementById('nomForm'), pay=document.getElementById('pay');
-  f.style.display='none'; pay.style.display='block'; document.getElementById('assure').hidden=true;
+  f.style.display='none'; pay.style.display='block'; document.getElementById('assure').hidden=true; document.body.classList.add('paying');
   document.querySelector('#nominate .sec-head .eyebrow').textContent='Payment';
   document.querySelector('#nominate .sec-head h2').textContent='Complete your honour';
   document.querySelector('#nominate .sec-head p').textContent='Thank you for your patience. Here are your payment details.';
