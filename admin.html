@@ -83,6 +83,9 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
 .wa-item:hover,.wa-item.on{background:#fbf1dc}
 .wa-item b{display:block}.wa-item span{font-size:12.5px;color:#7a5f55;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wa-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f9d55;margin-left:6px}
+.wa-want{display:inline-block;font-style:normal;margin-left:8px;background:#b3261e;color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:10px;vertical-align:1px}
+.wa-item.want{background:#fdecea}
+#tabWa .wa-want{margin-left:6px}
 .wa-thread{display:flex;flex-direction:column;min-height:420px}
 .wa-body{flex:1;overflow:auto;max-height:56vh;padding:10px 4px;display:flex;flex-direction:column;gap:8px}
 .wa-m{max-width:78%;padding:8px 12px;border-radius:12px;font-size:14px;white-space:pre-wrap;line-height:1.45}
@@ -543,19 +546,24 @@ $('oBody').addEventListener('click',async e=>{
 });
 
 /* ---------- WhatsApp inbox (Meta Cloud API via the 'whatsapp' function) ---------- */
-const WA_FN=SUPABASE_URL+'/functions/v1/whatsapp'; let WA=[], WA_SEL=null, WA_ON=false, waTimer=null;
+const WA_FN=SUPABASE_URL+'/functions/v1/whatsapp'; let WA=[], WA_SEL=null, WA_ON=false, waTimer=null, waBg=null;
 async function waCall(body){const {data:{session}}=await sb.auth.getSession();
   const r=await fetch(WA_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+(session?session.access_token:'')},body:JSON.stringify(body)});
   return r.json().catch(()=>({ok:false,error:'HTTP '+r.status}));}
 async function waStatus(){ if(DEMO) return; const j=await waCall({action:'status'}); WA_ON=!!j.configured; if('bot' in j) $('waBot').checked=!!j.bot;
+  if(WA_ON&&!waBg){ waBg=setInterval(()=>{ if($('tWa').classList.contains('hide')) loadWa(); },60000); loadWa(); }
   $('waSub').textContent=WA_ON?'Connected · messages to the Bhaktivedanta Awards number':'Not connected yet: add the Meta secrets in Supabase, then this inbox goes live.'; }
 $('waBot').addEventListener('change',async e=>{ if(DEMO) return; const j=await waCall({action:'bot',on:e.target.checked}); if(!j.ok){alert('Could not change: '+(j.error||'error'));e.target.checked=!e.target.checked;} });
 async function loadWa(){ if(DEMO) return drawWa();
   const {data,error}=await sb.from('wa_messages').select('*').order('created_at',{ascending:true}).limit(2000);
   if(error){say('waMsg','Could not load messages: '+error.message,'err');return;} WA=data; drawWa(); }
+const wantsPerson=ms=>{ for(let i=ms.length-1;i>=0;i--){ const m=ms[i]; if(m.direction!=='out') continue; if(m.kind==='text') return false;
+  if(m.kind==='bot:handoff') return Date.now()-new Date(m.created_at)<12*3600e3; } return false; };
 function drawWa(){ const by={}; WA.forEach(m=>{(by[m.phone]=by[m.phone]||[]).push(m);});
-  const convs=Object.entries(by).map(([ph,ms])=>({ph,ms,last:ms[ms.length-1],name:(ms.find(m=>m.name)||{}).name})).sort((a,b)=>new Date(b.last.created_at)-new Date(a.last.created_at));
-  $('waList').innerHTML=convs.length?convs.map(c=>`<div class="wa-item${c.ph===WA_SEL?' on':''}" data-ph="${esc(c.ph)}"><b>${esc(c.name||'+'+c.ph)}${c.last.direction==='in'?'<i class="wa-dot"></i>':''}</b><span>${esc(c.last.body||'')}</span></div>`).join(''):'<p class="muted">No messages yet.</p>';
+  const convs=Object.entries(by).map(([ph,ms])=>({ph,ms,want:wantsPerson(ms),last:ms[ms.length-1],name:(ms.find(m=>m.name)||{}).name})).sort((a,b)=>(b.want-a.want)||(new Date(b.last.created_at)-new Date(a.last.created_at)));
+  const nWant=convs.filter(c=>c.want).length;
+  $('tabWa').innerHTML='WhatsApp'+(nWant?`<i class="wa-want">${nWant}</i>`:''); document.title=(nWant?`(${nWant}) `:'')+document.title.replace(/^\(\d+\) /,'');
+  $('waList').innerHTML=convs.length?convs.map(c=>`<div class="wa-item${c.ph===WA_SEL?' on':''}${c.want?' want':''}" data-ph="${esc(c.ph)}"><b>${esc(c.name||'+'+c.ph)}${c.want?'<i class="wa-want">Wants a person</i>':c.last.direction==='in'?'<i class="wa-dot"></i>':''}</b><span>${esc(c.last.body||'')}</span></div>`).join(''):'<p class="muted">No messages yet.</p>';
   if(WA_SEL){ const ms=by[WA_SEL]||[]; const nm=(ms.find(m=>m.name)||{}).name;
     $('waHead').innerHTML=`<b>${esc(nm||'')}</b> <span class="muted">+${esc(WA_SEL)}</span>`;
     $('waBody').innerHTML=ms.map(m=>`<div class="wa-m ${m.direction}">${esc(m.body||'')}<small>${new Date(m.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}${m.direction==='out'&&m.status?' · '+esc(m.status):''}</small></div>`).join('');
