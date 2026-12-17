@@ -124,6 +124,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:v
 .trust{display:flex;flex-wrap:wrap;margin-top:48px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .trust span+span:before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--gold);margin:0 14px;vertical-align:middle}
 .trust .pair{display:inline-flex;align-items:center;white-space:nowrap}
+.trk{margin:22px auto 4px;max-width:520px;text-align:center}.trk-h{font-weight:600;margin-bottom:12px}.trk ol{display:flex;list-style:none;padding:0;margin:0;gap:0;counter-reset:t}.trk li{flex:1;position:relative;font-size:12.5px;color:var(--muted-ink);padding-top:26px}.trk li:before{content:"";position:absolute;top:6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:1.5px solid #c9993f;background:#fff;z-index:1}.trk li:after{content:"";position:absolute;top:12px;left:-50%;width:100%;height:1.5px;background:#e2d3b3}.trk li:first-child:after{display:none}.trk li.past:before,.trk li.now:before{background:#c9993f}.trk li.past:after,.trk li.now:after{background:#c9993f}.trk li.now{color:var(--ink,#2a0c10);font-weight:600}.trk-line{font-size:14px;margin-top:12px}
 .trust{row-gap:9px}.trust.wrapped .pair{flex-basis:100%}.trust.wrapped .pair:before{display:none}
 .portrait{position:relative;justify-self:center;width:min(400px,100%)}
 .halo{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
@@ -451,6 +452,11 @@ body.pf-open{overflow:hidden}
   box-shadow:inset 0 0 0 1.5px #d6a84c,inset 0 0 0 3px rgba(28,4,7,.9),0 14px 34px rgba(0,0,0,.45);
   transition:opacity var(--t-base) var(--ease-out),transform var(--t-base) var(--ease-out);animation:fabIn 420ms var(--ease-out) 250ms both}
 @keyframes fabIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+#wa-fab{position:fixed;right:24px;bottom:92px;z-index:60;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,#7e1f29,#2a070a 70%);box-shadow:inset 0 0 0 1.5px #d6a84c,inset 0 0 0 3px rgba(28,4,7,.9),0 14px 34px rgba(0,0,0,.45);transition:opacity var(--t-base) var(--ease-out),transform var(--t-base) var(--ease-out);animation:fabIn 420ms var(--ease-out) 330ms both}
+#wa-fab svg{width:26px;height:26px;fill:#25d366}
+@media (hover:hover){#wa-fab:hover{transform:translateY(-2px)}}
+body.chat-open #wa-fab{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#wa-fab{animation:none}}
 @media (prefers-reduced-motion:reduce){#chat-fab{animation:none}}
 #chat-fab svg{width:34px;height:34px;transition:transform 600ms var(--ease-out)}
 @media (hover:hover){#chat-fab:hover svg{transform:rotate(45deg)}.hc:hover{transform:translateY(-4px)}}
@@ -499,6 +505,7 @@ body.pf-open{overflow:hidden}
   .assure{flex-direction:column;align-items:center;gap:10px}
   footer .cols{grid-template-columns:1fr}
   #chat-fab{right:16px;bottom:16px}
+  #wa-fab{right:18px;bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -553,6 +560,7 @@ body.pf-open{overflow:hidden}
         <a href="#nominate" class="btn btn-gold" id="heroCta">Nominate someone inspiring</a>
         <a href="#honorees" class="link" id="heroHonLink">Meet our honorees</a>
         <a href="#chat" class="link" data-open-chat>Ask a question</a>
+        <a href="#" class="link" id="heroWa" target="_blank" rel="noopener">WhatsApp us</a>
       </div>
       <div class="trust"><span>Free to nominate</span><span class="pair"><span>Honours from ₹499</span><span>Pay only if selected</span></span></div>
     </div>
@@ -607,7 +615,7 @@ body.pf-open{overflow:hidden}
     <div>
       <div class="eyebrow">The Lotus Arch</div>
       <h2>Made to stand<br>where it's seen.</h2>
-      <p>A gold-mirror arch on a teak base with your name in gold, delivered home with a hardbound certificate and a copy of the Bhagavad-gītā.</p>
+      <p>A gold-mirror arch on a teak base with your name in gold, delivered home with a medal, a laminated certificate and your award letter, tied with a ribbon.</p>
       <a href="#packages" class="btn btn-ghost">See the packages</a>
     </div>
   </div>
@@ -625,37 +633,38 @@ body.pf-open{overflow:hidden}
       <article class="pk">
         <h3>E-Certificate</h3><div class="price">₹499</div>
         <p class="sub">A verifiable digital honour, within 48 hours.</p>
-        <details><summary>What's included</summary><ul><li>Personalised e-certificate, print-ready</li><li>Unique ID and QR code</li><li>E-letter of recognition</li><li>Name and story on our Honorees page</li></ul></details>
+        <details><summary>What's included</summary><ul><li>Personalised e-certificate, print-ready</li><li>Unique ID and QR code</li><li>Authorised e-letter of recognition</li><li>Written feature on our website</li><li>Feature on our Instagram</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="E-Certificate">Choose<span class="sr"> E-Certificate</span></a>
       </article>
       <article class="pk">
-        <h3>Hardbound</h3><div class="price">₹1,499</div>
-        <p class="sub">A hardbound certificate and award letter, couriered home.</p>
-        <details><summary>What's included</summary><ul><li>Everything in E-Certificate</li><li>Hardbound certificate</li><li>Printed award letter</li><li>Feature on our Instagram</li></ul></details>
+        <h3>Hardbound</h3><div class="price">₹1,999</div>
+        <p class="sub">A laminated certificate, a medal and your award letter as a ribbon-tied scroll, couriered home.</p>
+        <details><summary>What's included</summary><ul><li>Everything in E-Certificate</li><li>Laminated certificate</li><li>Award medal with ribbon</li><li>Authorised award letter, rolled as a scroll and tied with a ribbon</li><li>Couriered to your home</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="Hardbound">Choose<span class="sr"> Hardbound</span></a>
       </article>
-      <article class="pk">
-        <h3>Feature Film</h3><div class="price">₹1,999</div>
-        <p class="sub">A 2–3 minute film on the honoree's life and work, also featured on our platforms.</p>
-        <details><summary>What's included</summary><ul><li>Scripted from the story by our team</li><li>Ready in 5–7 days</li><li>Yours to share anywhere</li><li>Also featured on our Instagram, Facebook and website</li><li>Includes the e-certificate</li></ul></details>
-        <a href="#nominate" class="btn btn-ghost" data-pick="Feature Film">Choose<span class="sr"> Feature Film</span></a>
-      </article>
       <article class="pk featured">
-        <div class="tag">Recommended</div>
-        <h3>Trophy</h3><div class="price">₹2,999</div>
-        <p class="sub">The Lotus Arch trophy, a medal and a Bhagavad-gītā, at home.</p>
-        <details><summary>What's included</summary><ul><li>Everything in Hardbound</li><li>Lotus Arch trophy with name plate</li><li>Award medal with ribbon</li><li>A copy of the Bhagavad-gītā</li></ul></details>
+        <div class="tag">Most chosen</div>
+        <h3>Trophy</h3><div class="price">₹3,499</div>
+        <p class="sub">The Lotus Arch trophy, with everything in Hardbound.</p>
+        <details><summary>What's included</summary><ul><li>Everything in Hardbound</li><li>Lotus Arch trophy with your name plate</li></ul></details>
         <a href="#nominate" class="btn btn-gold" data-pick="Trophy">Choose<span class="sr"> Trophy</span></a>
       </article>
       <article class="pk">
+        <h3>Signature</h3><div class="price">₹4,999</div>
+        <p class="sub">The complete honour: the trophy, your own film, a framed certificate and a gift from us.</p>
+        <details><summary>What's included</summary><ul><li>Everything in Trophy</li><li>Framed certificate, in place of the laminated one</li><li>Feature Film: 2–3 minutes on the honoree's life and work, also featured on our platforms</li><li>A token gift from us</li></ul></details>
+        <a href="#nominate" class="btn btn-ghost" data-pick="Signature">Choose<span class="sr"> Signature</span></a>
+      </article>
+      <article class="pk">
         <h3>Sammān Samāroh</h3><div class="price">₹9,999</div>
-        <p class="sub">Honoured on stage in the city of your choice, with a 2-minute address.</p>
-        <details><summary>What's included</summary><ul><li>Honoured on stage in the city of your choice</li><li>Felicitation at an event programme, before the gathering</li><li>A 2-minute address to the audience</li><li>Lotus Arch trophy, medal and hardbound certificate</li><li>A copy of the Bhagavad-gītā</li><li>Event photographs for your socials</li><li>Date fixed with you on WhatsApp</li></ul></details>
+        <p class="sub">Everything in Signature, honoured on stage in your city, with a lunch for your family.</p>
+        <details><summary>What's included</summary><ul><li>Everything in Signature</li><li>Honoured on stage in the city of your choice</li><li>Felicitation at an event programme, before the gathering</li><li>A 2-minute address to the audience</li><li>Event photographs for your socials</li><li>A family lunch on the day</li><li>Date fixed with you on WhatsApp</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="Sammān Samāroh">Choose<span class="sr"> Sammān Samāroh</span></a>
       </article>
     </div>
     <p class="swipe" aria-hidden="true">Swipe to compare</p>
-    <p class="pk-note">Add a <b>Feature Film</b> to any package for ₹1,499. Physical honours ship across India in 7–12 working days.</p>
+    <p class="pk-note">Every package includes a <b>written feature on our website and Instagram</b>, free. Add a <b>Feature Film</b> (2–3 minutes, also featured on our platforms) to E-Certificate, Hardbound or Trophy for ₹1,499. Physical honours ship across India in 7–12 working days.</p>
+    <p class="pk-note fee"><b>Where your fee goes:</b> it covers making and delivering your honour and paying the staff who prepare it. The rest goes to charity.</p>
   </div>
 </section>
 
@@ -741,9 +750,9 @@ body.pf-open{overflow:hidden}
             <div><label id="pkgLabel">Package, if selected</label>
               <div class="seg" id="pkgSeg" role="radiogroup" aria-labelledby="pkgLabel">
                 <label><input type="radio" name="package" value="E-Certificate" data-amt="499"><span>E-Certificate<b>₹499</b></span></label>
-                <label><input type="radio" name="package" value="Hardbound" data-amt="1499"><span>Hardbound<b>₹1,499</b></span></label>
-                <label><input type="radio" name="package" value="Feature Film" data-amt="1999"><span>Feature Film<b>₹1,999</b></span></label>
-                <label><input type="radio" name="package" value="Trophy" data-amt="2999" checked><span>Trophy<b>₹2,999</b></span></label>
+                <label><input type="radio" name="package" value="Hardbound" data-amt="1999"><span>Hardbound<b>₹1,999</b></span></label>
+                <label><input type="radio" name="package" value="Trophy" data-amt="3499" checked><span>Trophy<b>₹3,499</b></span></label>
+                <label><input type="radio" name="package" value="Signature" data-amt="4999"><span>Signature<b>₹4,999</b></span></label>
                 <label><input type="radio" name="package" value="Sammān Samāroh" data-amt="9999"><span>Samāroh<b>₹9,999</b></span></label>
               </div>
               <label class="check" id="filmAdd"><input type="checkbox" name="addFilm" value="yes"> Add a Feature Film (+₹1,499)</label>
@@ -781,7 +790,7 @@ body.pf-open{overflow:hidden}
         <ol>
           <li>Our team reads the story within 24 hours.</li>
           <li>If selected, we congratulate you on WhatsApp with a payment link for <b id="donePkg">your package</b>.</li>
-          <li>After payment, the honour is prepared, delivered and featured on our Honorees page.</li>
+          <li>After payment, your e-certificate and award letter arrive at once; anything physical is prepared and couriered, and you are featured on our website and Instagram.</li>
         </ol>
         <div class="btns"><a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener">Send the honoree's photo on WhatsApp</a></div>
         <p class="form-note" style="margin-top:14px">Optional, but a clear photo helps us review faster.</p>
@@ -829,20 +838,21 @@ body.pf-open{overflow:hidden}
     </div>
     <div class="faq">
       <details><summary>Is nominating really free?</summary><p>Yes. Nominating costs nothing. Every story is read by a person, and only if our team selects the nomination does the honoree pay for the package they chose.</p></details>
-      <details><summary>Is this a paid award?</summary><p>Yes, after selection. The fee covers the certificate, trophy, film or felicitation, and delivery. We say this upfront because honesty is the point.</p></details>
+      <details><summary>Is this a paid award?</summary><p>Yes, after selection. We say this upfront because honesty is the point.</p></details>
+      <details><summary>Where does my fee go?</summary><p>It covers making and delivering your honour (certificate, medal, trophy, film or felicitation) and paying the staff who prepare it. The rest goes to charity.</p></details>
       <details><summary>When and how do I pay?</summary><p>Only after you are selected. We message you on WhatsApp with a secure payment link showing the exact amount and a UPI QR code. Pay with any UPI app and send the screenshot.</p></details>
       <details><summary>Can I nominate someone else?</summary><p>Absolutely. That's our favourite kind of nomination. Choose “Someone else” in the first step and tell us their story.</p></details>
       <details><summary>How do people know a certificate is genuine?</summary><p>Each certificate has a unique ID and QR code. Anyone can scan it or enter the ID in the Verify section to open the honoree's official page.</p></details>
       <div id="faqMore" hidden>
         <details><summary>Where is the Sammān Samāroh held?</summary><p>In the city of your choice. Type your city in the form; we arrange the felicitation at an event programme there and fix the date with you on WhatsApp.</p></details>
         <details><summary>Is every nomination accepted?</summary><p>No. Honorees are selected on merit. Since you pay only after selection, nobody pays for a nomination that isn't accepted.</p></details>
-        <details><summary>Where will my name appear?</summary><p>Every honoree gets an official profile page on this website, which their certificate's QR code opens, and appears on our Honorees page.</p></details>
+        <details><summary>Where will my name appear?</summary><p>Every honoree, in every package, gets a written feature: an official profile page on this website, which their certificate's QR code opens, and a feature on our Instagram. Both are free.</p></details>
         <details><summary>Is this a government award?</summary><p>No. The Bhaktivedanta Awards is an independent initiative and does not claim recognition or endorsement from any government body.</p></details>
-        <details><summary>When will the honour arrive?</summary><p>The e-certificate is ready the moment your payment is confirmed: it appears on your personal link, ready to download. Hardbound and Trophy honours ship by courier in 7–12 working days, with tracking on WhatsApp.</p></details>
+        <details><summary>When will the honour arrive?</summary><p>The e-certificate is ready the moment your payment is confirmed: it appears on your personal link, ready to download. Hardbound, Trophy and Signature honours ship by courier in 7–12 working days, and the same link shows the tracking. Feature films are ready in 5–7 days.</p></details>
         <details><summary>Do you ship outside India?</summary><p>E-certificates work anywhere. For physical honours abroad, message us on WhatsApp for a shipping quote.</p></details>
       </div>
     </div>
-    <div class="faq-more"><button type="button" class="btn btn-ghost btn-sm" id="faqMoreBtn" aria-expanded="false" aria-controls="faqMore">More questions</button><button type="button" class="btn btn-ghost btn-sm" data-open-chat>Ask our assistant</button></div>
+    <div class="faq-more"><button type="button" class="btn btn-ghost btn-sm" id="faqMoreBtn" aria-expanded="false" aria-controls="faqMore">More questions</button><button type="button" class="btn btn-ghost btn-sm" data-open-chat>Ask our assistant</button><a class="btn btn-ghost btn-sm" id="faqWa" href="#" target="_blank" rel="noopener">WhatsApp us</a></div>
   </div>
 </section>
 
@@ -860,6 +870,9 @@ body.pf-open{overflow:hidden}
   </div>
 </footer>
 
+
+<!-- WhatsApp: always one tap away -->
+<a id="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></svg></a>
 
 <!-- Chat assistant -->
 <button id="chat-fab" aria-label="Ask the Bhaktivedanta Awards assistant" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#ai-spark"/></svg></button>
@@ -895,7 +908,7 @@ function drawQR(el,text,size){var q=qrcode(0,'M');q.addData(unescape(encodeURICo
 const CONFIG = {
   UPI_ID: "",                        // ← your UPI ID (empty = payment details are sent on WhatsApp)
   PAYEE_NAME: "Bhaktivedanta Awards",
-  WHATSAPP: "916370507337",          // ← WhatsApp number, country code, no +
+  WHATSAPP: "917735315201",          // ← official WhatsApp number (+91 77353 15201), country code, no +
   EMAIL: "hello@bhaktivedantaawards.com",  // ← contact email (empty = Email link hidden)
   INSTAGRAM: "https://www.instagram.com/pratibha.samman/",
   INITIATIVE_LINE: "",
@@ -940,6 +953,7 @@ function loadCities(){ if(window._cities) return; window._cities=1;
 document.getElementById('initLine').textContent = CONFIG.INITIATIVE_LINE;
 const wa = (t)=>`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t)}`;
 document.getElementById('ftWa').href = wa("Namaste! I'd like to know more about the Bhaktivedanta Awards.");
+['waFab','heroWa','faqWa'].forEach(id=>{const a=document.getElementById(id==='waFab'?'wa-fab':id); if(a) a.href=wa("Namaste! I'd like to know more about the Bhaktivedanta Awards.");});
 if(CONFIG.EMAIL) document.getElementById('ftMail').href = "mailto:"+CONFIG.EMAIL; else document.getElementById('ftMail').remove();
 if(CONFIG.INSTAGRAM) document.getElementById('ftIg').href = CONFIG.INSTAGRAM; else document.getElementById('ftIg').remove();
 
@@ -953,7 +967,8 @@ document.querySelectorAll('input[name=nominating]').forEach(r=>r.addEventListene
 }));
 function toggleAddr(){
   const p=document.querySelector('input[name=package]:checked').value;
-  document.getElementById('addrRow').style.display = (p==='E-Certificate'||p==='Feature Film')?'none':'grid';
+  document.getElementById('addrRow').style.display = p==='E-Certificate'?'none':'grid';
+  const fa=document.getElementById('filmAdd'); fa.hidden = p==='Signature'||p==='Sammān Samāroh'; if(fa.hidden) fa.querySelector('input').checked=false;
   document.getElementById('samRow').hidden = p!=='Sammān Samāroh';
   if(p==='Sammān Samāroh') loadCities();
 }
@@ -968,12 +983,12 @@ document.getElementById('nomForm').addEventListener('submit', async e=>{
   const problems=[];
   ['name','profession','phone','email','city','story'].forEach(k=>{ if(!String(data[k]||'').trim()) problems.push(k); });
   if((data.story||'').trim().length<60) problems.push('story (60+ characters)');
-  if(!['E-Certificate','Feature Film'].includes(pk.value) && !(data.address||'').trim()) problems.push('delivery address');
+  if(pk.value!=='E-Certificate' && !(data.address||'').trim()) problems.push('delivery address');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email||'')) problems.push('valid email');
   if(!document.getElementById('c1').checked||!document.getElementById('c2').checked) problems.push('both confirmations');
   if(problems.length){err.textContent='Please complete: '+[...new Set(problems)].join(', ');err.style.display='block';return;}
   err.style.display='none';
-  const film=document.querySelector('input[name=addFilm]').checked && pk.value!=='Feature Film';
+  const film=document.querySelector('input[name=addFilm]').checked && ['E-Certificate','Hardbound','Trophy'].includes(pk.value);
   let amt=String(Number(pk.dataset.amt)+(film?1499:0)); data.package=pk.value+(film?' + Feature Film':'');
   let ref='BVA'+Date.now().toString(36).toUpperCase().slice(-6);
   const btn=f.querySelector('button[type=submit]'); const btnTxt=btn?btn.textContent:'';
@@ -1006,8 +1021,8 @@ async function openPay(ref){
   document.querySelector('#nominate .sec-head p').textContent='Thank you for your patience. Here are your payment details.';
   document.getElementById('nominate').scrollIntoView();
   let r=null;
-  if(DEMO) r={ref:'BVA7K2Q9X',name:'Dr. Ananya Mishra',category:'Bhaktivedanta Vidyā Gaurav Sammān',package:'Trophy',amount:2999,status:/ready/.test(ref)?'approved':'selected',cert_id:/ready/.test(ref)?'SAMPLE-1':null};
-  else try{ const rows=await rpc('order_status',{p_ref:ref}); r=rows&&rows[0]; }catch(_){}
+  if(DEMO) r={ref:'BVA7K2Q9X',name:'Dr. Ananya Mishra',category:'Bhaktivedanta Vidyā Gaurav Sammān',package:'Trophy',amount:3499,status:/ready/.test(ref)?'approved':'selected',cert_id:/ready/.test(ref)?'SAMPLE-1':null,fulfil_stage:/ready/.test(ref)?'dispatched':null,courier:/ready/.test(ref)?'DTDC':null,tracking:/ready/.test(ref)?'D12345678':null};
+  else try{ const rows=await rpc('order_track',{p_ref:ref}); r=rows&&rows[0]; }catch(_){}
   if(r&&r.status!=='selected'){
     // paid: the honour is ready, no one had to lift a finger
     document.querySelector('#nominate .sec-head .eyebrow').textContent='Your honour';
@@ -1019,9 +1034,11 @@ async function openPay(ref){
     ['payAmt','qr','upiNote','upiLink'].forEach(i=>document.getElementById(i).style.display='none');
     pay.querySelectorAll('p').forEach(p=>{if(/^(Amount to pay)$/.test(p.textContent))p.style.display='none';if(p.textContent==='Reference ID')p.textContent='Certificate ID';});
     const box=pay.querySelector('.btns'); box.innerHTML='';
-    if(r.cert_id){ box.insertAdjacentHTML('beforeend',`<a class="btn btn-gold" href="certificate.html?id=${encodeURIComponent(r.cert_id)}" target="_blank" rel="noopener">Download your certificate</a><a class="btn btn-maroon" href="?id=${encodeURIComponent(r.cert_id)}${DEMO?'&demo':''}">Your official page</a>`); }
+    if(r.cert_id){ box.insertAdjacentHTML('beforeend',`<a class="btn btn-gold" href="certificate.html?id=${encodeURIComponent(r.cert_id)}" target="_blank" rel="noopener">Download your certificate</a><a class="btn btn-maroon" href="letter.html?id=${encodeURIComponent(r.cert_id)}" target="_blank" rel="noopener">Your award letter</a><a class="btn btn-maroon" href="?id=${encodeURIComponent(r.cert_id)}${DEMO?'&demo':''}">Your official page</a>`); }
     if(r.video_url) box.insertAdjacentHTML('beforeend',`<a class="btn btn-maroon" href="${esc(r.video_url)}" target="_blank" rel="noopener">Watch your film</a>`);
-    document.querySelector('#pay .form-note').textContent=/Trophy|Hardbound|Samāroh/.test(r.package)?'Your physical honour is being prepared. We share the courier tracking on WhatsApp.':'Share your official page with family and friends. Its QR code is on your certificate.';
+    const note=document.querySelector('#pay .form-note'), physical=r.package!=='E-Certificate';
+    note.textContent=physical?'':'Share your official page with family and friends. Its QR code is on your certificate.';
+    if(physical) note.insertAdjacentHTML('beforebegin',trackHtml(r));
     return;
   }
   const amt=r.amount, noUpi=!CONFIG.UPI_ID;
@@ -1035,7 +1052,19 @@ async function openPay(ref){
     document.getElementById('upiText').textContent=CONFIG.UPI_ID; document.getElementById('upiLink').href=upi; makeQR(document.getElementById('qr'),upi,200); }
   const w=document.getElementById('waLink'); w.textContent=noUpi?'Get UPI details on WhatsApp':'Send payment screenshot on WhatsApp';
   w.href=wa(`Namaste! Payment for ref ${r.ref}\nHonoree: ${r.name}\nPackage: ${r.package} (₹${amt})\n\n${noUpi?'Please share the UPI details.':'Attaching the payment screenshot.'}`);
-  document.querySelector('#pay .form-note').textContent='After payment, send the screenshot on WhatsApp with your reference ID. Your e-certificate follows within 48 hours.';
+  document.querySelector('#pay .form-note').textContent='After payment, send the screenshot on WhatsApp with your reference ID. Your e-certificate and award letter follow within 48 hours.';
+  if(!document.getElementById('payFee')) document.querySelector('#pay .form-note').insertAdjacentHTML('afterend','<p class="form-note" id="payFee">Where your fee goes: it covers making and delivering your honour and paying the staff who prepare it. The rest goes to charity.</p>');
+}
+/* delivery progress for physical honours and films (stage set by the team in the admin "Orders" tab) */
+function trackHtml(r){
+  const sam=/Samāroh/.test(r.package);
+  const steps=sam?[['preparing','Preparing'],['ready','Date fixed'],['delivered','Honoured']]:[['preparing','Preparing'],['ready','Ready'],['dispatched','Dispatched'],['delivered','Delivered']];
+  const at=Math.max(0,steps.findIndex(x=>x[0]===(r.fulfil_stage||'preparing')));
+  const li=steps.map((x,i)=>`<li class="${i<at?'past':i===at?'now':''}">${x[1]}</li>`).join('');
+  let extra='';
+  if(r.tracking) extra+=`<p class="trk-line">Courier: <b>${esc(r.courier||'')}</b> · Tracking no. <b>${esc(r.tracking)}</b></p>`;
+  if(sam&&r.event_date) extra+=`<p class="trk-line">Your Samāroh: <b>${new Date(r.event_date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</b></p>`;
+  return `<div class="trk"><p class="trk-h">${sam?'Your Samāroh':'Your honour is on its way'}</p><ol>${li}</ol>${extra}</div>`;
 }
 
 /* verify */
@@ -1214,8 +1243,8 @@ if(QS.get('pay')) openPay(QS.get('pay'));
 /* chat assistant: AI first (Supabase function "chat"), polished quick answers when the AI is off */
 const KB=[
   {k:/sam[aā]roh|stage|event|ceremony|felicit|function|मंच|समारोह/i, a:"The Sammān Samāroh (₹9,999) is our most personal honour, held in the city of your choice. You are felicitated on stage at an event programme and give a 2-minute address to the gathering. It includes the Lotus Arch trophy, medal, hardbound certificate, a Bhagavad-gītā and event photographs. We fix the date with you on WhatsApp."},
-  {k:/film|video|reel|movie|फिल्म|वीडियो/i, a:"The Feature Film (₹1,999) is a 2 to 3 minute film on your life and work, scripted by our team from your story and ready in 5 to 7 days. It is yours to share anywhere, and we also feature it on our Instagram, Facebook and website. You can also add a film to any other package for ₹1,499."},
-  {k:/price|cost|fee|charge|kitna|kitne|rate|package|plan|paisa|पैसे|कितना|शुल्क/i, a:"Nominating is free. If you are selected, you choose how your honour arrives:\n• E-Certificate, ₹499: verifiable e-certificate and e-letter\n• Hardbound, ₹1,499: hardbound certificate and award letter, couriered\n• Feature Film, ₹1,999: a short film on your work\n• Trophy, ₹2,999: lotus trophy, medal and a Bhagavad-gītā at home\n• Sammān Samāroh, ₹9,999: honoured on stage in your city\nWould you like help choosing?"},
+  {k:/film|video|reel|movie|फिल्म|वीडियो/i, a:"The Feature Film is a 2 to 3 minute film on your life and work, scripted by our team from your story, ready in 5 to 7 days and also featured on our platforms. It is included in Signature (₹4,999) and Sammān Samāroh (₹9,999), or you can add it to E-Certificate, Hardbound or Trophy for ₹1,499."},
+  {k:/price|cost|fee|charge|kitna|kitne|rate|package|plan|paisa|पैसे|कितना|शुल्क/i, a:"Nominating is free. If you are selected, you choose how your honour arrives:\n• E-Certificate, ₹499: e-certificate and authorised e-letter\n• Hardbound, ₹1,999: laminated certificate, medal and a ribbon-tied award letter, couriered\n• Trophy, ₹3,499: everything in Hardbound plus the Lotus Arch trophy\n• Signature, ₹4,999: trophy, framed certificate, your own film and a gift from us\n• Sammān Samāroh, ₹9,999: everything, honoured on stage in your city, with a family lunch\nEvery package includes a written feature on our website and Instagram. Where your fee goes: making and delivering your honour and paying our staff; the rest goes to charity."},
   {k:/paid|free|genuine|real|fake|scam|fraud|legit|trust|government|govt|niti|sarkari|recogni|सरकार|असली/i, a:"A fair question. Nominating is completely free. Every story is read by a real person, and only if you are selected do you pay for the package you chose. The Bhaktivedanta Awards are an independent recognition, not a government award, and every certificate carries a QR code that anyone can verify on this website."},
   {k:/teacher|teach|shikshak|professor|tutor|lecturer|principal|scholar|writer|author|शिक्षक|अध्यापक/i, a:"For a teacher, the Bhaktivedanta Vidyā Gaurav Sammān is the natural fit. It honours teachers, professors, scholars and writers who spread knowledge and values. If they have taught for decades, the Vibhūti Sammān for a lifetime of contribution may suit them too. Nominating is free, so tap “Nominate now” and tell us their story."},
   {k:/doctor|nurse|ngo|social work|volunteer|seva|sevak|feed|food|health|डॉक्टर|सेवा/i, a:"That sounds like the Bhaktivedanta Sevā Ratna Puraskār, our honour for social workers, volunteers, NGO leaders and people who feed, heal and serve communities. Nominating is free and takes about three minutes."},

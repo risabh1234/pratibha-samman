@@ -127,6 +127,7 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
   <section id="vApp" class="hide">
     <div class="tabs">
       <button class="tab on" data-tab="tNoms">Nominations</button>
+      <button class="tab" data-tab="tOrd">Orders</button>
       <button class="tab" data-tab="tHon">Honorees</button>
       <button class="tab" data-tab="tEdit" id="tabEdit">+ New honoree</button>
       <button class="tab" data-tab="tRep">Profit report</button>
@@ -143,6 +144,19 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
         </div>
       </div>
       <div class="card" style="padding:8px 14px"><table><thead><tr><th>Received</th><th>Ref</th><th>Honoree</th><th class="hide-m">Honour</th><th class="hide-m">Package</th><th>₹</th><th>Status</th></tr></thead><tbody id="nBody"></tbody></table></div>
+    </div>
+
+    <div id="tOrd" class="hide">
+      <div class="toolbar">
+        <h2 style="margin:0">Orders</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="oFilter" style="width:auto"><option value="open">To do (not yet delivered)</option><option value="all">All paid orders</option><option value="preparing">Preparing</option><option value="ready">Ready / date fixed</option><option value="dispatched">Dispatched</option><option value="delivered">Delivered / honoured</option><option value="await">Selected · awaiting payment</option></select>
+          <input id="oSearch" placeholder="Search name, ref, city…">
+        </div>
+      </div>
+      <div class="kpis" id="oKpis"></div>
+      <p class="muted small">E-certificates, award letters and website pages go out by themselves the moment an order is paid. This list is everything that needs hands: printing, medals, trophies, films, gifts, couriers and Samārohs. The honoree sees the stage you set here on their personal link.</p>
+      <div class="card" style="padding:8px 14px"><table><thead><tr><th>Paid</th><th>Ref</th><th>Honoree</th><th class="hide-m">Package</th><th>Done</th><th>Stage</th></tr></thead><tbody id="oBody"></tbody></table></div>
     </div>
 
     <div id="tHon" class="hide">
@@ -203,7 +217,8 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
 
     <div id="tWa" class="hide">
       <div class="toolbar"><div><h2 style="margin:0">WhatsApp inbox</h2><div class="muted small" id="waSub">Messages to the Bhaktivedanta Awards number</div></div>
-        <button class="btn btn-line btn-sm" type="button" id="waRefresh">Refresh</button></div>
+        <div style="display:flex;gap:10px;align-items:center"><label class="check" style="margin:0"><input type="checkbox" id="waBot" checked> Automatic assistant replies</label><button class="btn btn-line btn-sm" type="button" id="waRefresh">Refresh</button></div></div>
+      <p class="muted small">The assistant answers every message instantly: questions, prices, order status, payment links and certificates. It goes quiet for 2 hours whenever you reply by hand, and for 12 hours when someone asks for a person.</p>
       <div class="msg" id="waMsg"></div>
       <div class="wa">
         <div class="card wa-list" id="waList"><p class="muted">No messages yet.</p></div>
@@ -325,8 +340,9 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
 }));
 function openTab(id){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));
-  ['tNoms','tHon','tEdit','tRep','tWa'].forEach(x=>$(x).classList.toggle('hide',x!==id));
+  ['tNoms','tOrd','tHon','tEdit','tRep','tWa'].forEach(x=>$(x).classList.toggle('hide',x!==id));
   if(id==='tRep') drawReport();
+  if(id==='tOrd') drawOrders();
   window.scrollTo(0,0);
 }
 
@@ -336,7 +352,7 @@ async function loadNoms(){
   $('nBody').innerHTML='<tr><td colspan="7" class="muted">Loading…</td></tr>';
   const {data,error}=await sb.from('nominations').select('*').order('created_at',{ascending:false});
   if(error){$('nBody').innerHTML=`<tr><td colspan="7" class="muted">Could not load: ${esc(error.message)}</td></tr>`;return;}
-  NOMS=data; drawNoms();
+  NOMS=data; drawNoms(); drawOrders();
 }
 function drawNoms(){
   const q=$('nSearch').value.trim().toLowerCase(), f=$('nFilter').value;
@@ -348,7 +364,7 @@ function drawNoms(){
       <td><b>${esc(n.ref)}</b></td>
       <td>${esc([n.title&&n.title!=='—'?n.title:'',n.name].join(' ').trim())}<div class="small muted">${esc(n.city)}</div></td>
       <td class="hide-m">${esc(n.category)}</td>
-      <td class="hide-m">${esc(n.package)}${n.add_film?' + film':''}</td>
+      <td class="hide-m">${esc(pkgLabel(n))}</td>
       <td>${esc(n.amount)}</td>
       <td><span class="pill ${esc(n.status)}">${esc(SSHORT[n.status]||n.status)}</span></td>
     </tr>
@@ -358,7 +374,7 @@ function drawNoms(){
         <dt>Phone / email</dt><dd><a href="https://wa.me/${esc(String(n.phone).replace(/\D/g,'').replace(/^(\d{10})$/,'91$1'))}" target="_blank" rel="noopener">${esc(n.phone)}</a> · <a href="mailto:${esc(n.email)}">${esc(n.email)}</a></dd>
         <dt>Nominated by</dt><dd>${n.nominating==='Myself'||!n.nominator_name?'Self':esc(n.nominator_name)+' · '+esc(n.nominator_phone||'')}</dd>
         <dt>Honour</dt><dd>${esc(n.category)}</dd>
-        <dt>Package</dt><dd>${esc(n.package)}${n.add_film?' + feature film':''} · ₹${esc(n.amount)}</dd>
+        <dt>Package</dt><dd>${esc(pkgLabel(n))} · ₹${esc(n.amount)}</dd>
         ${n.address?`<dt>Address</dt><dd>${esc(n.address)}</dd>`:''}
         <dt>Story</dt><dd>${esc(n.story)}</dd>
         ${n.links?`<dt>Links</dt><dd>${esc(n.links)}</dd>`:''}
@@ -389,20 +405,33 @@ $('nBody').addEventListener('change',async e=>{
   const nn=NOMS.find(n=>n.ref===ref); nn.status=status;
   if(status==='paid'||status==='approved'){ if(!nn.paid_at) nn.paid_at=new Date().toISOString(); } else nn.paid_at=null;
   const pill=s.closest('tr').previousElementSibling.querySelector('.pill'); pill.className='pill '+status; pill.textContent=SSHORT[status]||status;
-  if(status==='paid'&&!DEMO){ await loadNoms(); await loadHonorees(); }   // the database issues the certificate itself
+  if(status==='paid'&&!DEMO){ await loadNoms(); await loadHonorees(); sendReady(ref); }   // the database issues the certificate itself; then the honoree gets their links
 });
+
+/* payment confirmed: the honoree receives certificate, award letter and page links on WhatsApp */
+async function sendReady(ref){
+  const n=NOMS.find(x=>x.ref===ref); if(!n) return;
+  const who=(n.title&&n.title!=='—'?n.title+' ':'')+n.name, payer=n.nominating!=='Myself'&&n.nominator_phone?n.nominator_phone:n.phone;
+  if(WA_ON){
+    const j=await waCall({action:'notify_paid',ref});                       // the honoree: their links (template if needed)
+    if(payer!==n.phone) await waCall({action:'send',to:waNum(payer),ref,text:`Namaste 🙏 Thank you, the payment for ${who}'s honour is confirmed. Their certificate, award letter and official page: ${SITE}?pay=${encodeURIComponent(n.ref)}`});
+    if(j.ok) return;
+  }
+  const msg=`Namaste ${who} 🙏\n\nThank you, your payment is confirmed and your honour is ready.\n\nYour certificate, award letter and official page: ${SITE}?pay=${encodeURIComponent(n.ref)}\n${n.package!=='E-Certificate'?'\nYour '+pkgLabel(n)+' is now being prepared; the same link shows its progress and courier tracking.\n':''}\nWith respect,\nTeam Bhaktivedanta Awards`;
+  window.open(`https://wa.me/${waNum(payer)}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+}
 
 /* select a nomination: open WhatsApp with the congratulations + payment link, and mark it "selected" */
 const waNum=p=>String(p||'').replace(/\D/g,'').replace(/^0+/,'').replace(/^(\d{10})$/,'91$1');
 async function selectAndSend(ref){
   const n=NOMS.find(x=>x.ref===ref); if(!n) return;
   const who=(n.title&&n.title!=='—'?n.title+' ':'')+n.name;
-  const msg=`Namaste ${who} 🙏\n\nCongratulations! You have been selected for the *${n.category}* 2027 by the Bhaktivedanta Awards.\n\nYour package: ${n.package}${n.add_film?' + Feature Film':''} (₹${Number(n.amount).toLocaleString('en-IN')}).\nYour personal link: ${SITE}?pay=${encodeURIComponent(n.ref)}\nPay there by UPI. As soon as the payment is confirmed, the same link shows your certificate, ready to download, and your official honoree page goes live.\n\nWith respect,\nTeam Bhaktivedanta Awards`;
+  const msg=`Namaste ${who} 🙏\n\nCongratulations! You have been selected for the *${n.category}* 2027 by the Bhaktivedanta Awards.\n\nYour package: ${pkgLabel(n)} (₹${Number(n.amount).toLocaleString('en-IN')}).\nYour personal link: ${SITE}?pay=${encodeURIComponent(n.ref)}\nPay there by UPI. As soon as the payment is confirmed, the same link shows your certificate, ready to download, and your official honoree page goes live.\n\nWith respect,\nTeam Bhaktivedanta Awards`;
   const to=n.nominating!=='Myself'&&n.nominator_phone?n.nominator_phone:n.phone;
   let sent=false;
   if(WA_ON&&!DEMO){ // official number: approved template, sent automatically
     const j=await waCall({action:'send',to:waNum(to),template:'bva_selected',ref:n.ref,preview:msg,
-      params:[who,n.category,n.package+(n.add_film?' + Feature Film':''),Number(n.amount).toLocaleString('en-IN'),SITE+'?pay='+encodeURIComponent(n.ref)]});
+      params:[who,n.category,pkgLabel(n),Number(n.amount).toLocaleString('en-IN'),SITE+'?pay='+encodeURIComponent(n.ref)]});
     sent=!!j.ok; if(!sent) alert('Automatic WhatsApp failed ('+(j.error||'error')+'). Opening WhatsApp instead.');
   }
   if(!sent) window.open(`https://wa.me/${waNum(to)}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
@@ -413,13 +442,114 @@ async function selectAndSend(ref){
   }
 }
 
+/* ---------- Orders: everything that needs hands after payment ---------- */
+function pkgLabel(n){return /Feature Film/.test(n.package)||!n.add_film?n.package:n.package+' + Feature Film';}
+const baseOf=pkg=>String(pkg||'').replace(/ \+ Feature Film$/,'');
+const STAGES={preparing:'Preparing',ready:'Ready',dispatched:'Dispatched',delivered:'Delivered'};
+const SAM_STAGES={preparing:'Preparing',ready:'Date fixed',delivered:'Honoured'};
+function itemsFor(pkg){
+  const b=baseOf(pkg), L=['Instagram feature post'];
+  if(b!=='E-Certificate') L.push(['Signature','Sammān Samāroh'].includes(b)?'Framed certificate':'Laminated certificate','Medal with ribbon','Award letter scroll, tied with ribbon');
+  if(['Trophy','Signature','Sammān Samāroh'].includes(b)) L.push('Lotus Arch trophy with name plate');
+  if(['Signature','Sammān Samāroh'].includes(b)||/Feature Film/.test(pkg)) L.push('Feature Film made and added to the profile');
+  if(['Signature','Sammān Samāroh'].includes(b)) L.push('Token gift');
+  if(b==='Sammān Samāroh') L.push('Date and venue fixed with the honoree','Family lunch arranged','Event photographs shared');
+  else if(b!=='E-Certificate') L.push('Packed and couriered');
+  return L;
+}
+function drawOrders(){
+  if(!$('oBody')) return;
+  const q=$('oSearch').value.trim().toLowerCase(), f=$('oFilter').value;
+  const paid=NOMS.filter(n=>n.status==='paid'||n.status==='approved');
+  const stage=n=>n.fulfil_stage||(n.package==='E-Certificate'?'delivered':'preparing');
+  const sam=n=>baseOf(n.package)==='Sammān Samāroh';
+  const k=[['To prepare',paid.filter(n=>stage(n)==='preparing').length],['Ready to send',paid.filter(n=>stage(n)==='ready'&&!sam(n)).length],['On the way',paid.filter(n=>stage(n)==='dispatched').length],['Samārohs to fix',paid.filter(n=>sam(n)&&!n.event_date).length],['Awaiting payment',NOMS.filter(n=>n.status==='selected').length]];
+  $('oKpis').innerHTML=k.map(([a,b],i)=>`<div class="kpi${i===0?' hl':''}"><small>${a}</small><b>${b}</b></div>`).join('');
+  let rows=f==='await'?NOMS.filter(n=>n.status==='selected'):paid.filter(n=>f==='all'||(f==='open'?stage(n)!=='delivered':stage(n)===f));
+  rows=rows.filter(n=>!q||[n.ref,n.name,n.city,n.phone,n.package].join(' ').toLowerCase().includes(q));
+  rows.sort((a,b)=>new Date(a.paid_at||a.created_at)-new Date(b.paid_at||b.created_at));   // oldest first: first paid, first served
+  if(!rows.length){$('oBody').innerHTML='<tr><td colspan="6" class="muted">Nothing here. 🙏</td></tr>';return;}
+  $('oBody').innerHTML=rows.map(n=>{
+    const its=itemsFor(n.package), got=n.fulfil_items||{}, done=its.filter(x=>got[x]).length, st=stage(n), S=sam(n)?SAM_STAGES:STAGES;
+    return `<tr class="row" data-oref="${esc(n.ref)}">
+      <td>${n.paid_at?new Date(n.paid_at).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'<span class="muted">unpaid</span>'}</td>
+      <td><b>${esc(n.ref)}</b></td>
+      <td>${esc(n.name)}<div class="small muted">${esc(n.city)}</div></td>
+      <td class="hide-m">${esc(pkgLabel(n))}</td>
+      <td>${done}/${its.length}</td>
+      <td>${n.status==='selected'?'<span class="pill selected">awaiting payment</span>':`<span class="pill ${st==='delivered'?'approved':st==='dispatched'?'paid':'selected'}">${esc(S[st]||st)}</span>`}</td>
+    </tr>
+    <tr class="detail hide" id="o-${esc(n.ref)}"><td colspan="6">
+      <dl>
+        <dt>Deliver to</dt><dd>${esc((n.title&&n.title!=='—'?n.title+' ':'')+n.name)} · ${esc(n.phone)}${n.address?'\n'+esc(n.address):''}</dd>
+        ${n.notes?`<dt>Notes</dt><dd>${esc(n.notes)}</dd>`:''}
+        <dt>Automatic</dt><dd>${n.status==='approved'?'✓ E-certificate, award letter and website page are live':n.status==='selected'?'Starts the moment payment is confirmed':'Issuing…'}</dd>
+      </dl>
+      <label>Checklist</label>
+      <div class="olist">${its.map(x=>`<label class="check" style="margin-top:6px"><input type="checkbox" data-item="${esc(x)}"${got[x]?' checked':''}> ${esc(x)}</label>`).join('')}</div>
+      <div class="grid2">
+        <div><label>Stage (the honoree sees this)</label><select data-f="fulfil_stage">${Object.entries(S).map(([v,l])=>`<option value="${v}"${v===st?' selected':''}>${l}</option>`).join('')}</select></div>
+        ${sam(n)?`<div><label>Samāroh date</label><input type="date" data-f="event_date" value="${esc(n.event_date||'')}"></div>`:`<div><label>Courier</label><input data-f="courier" value="${esc(n.courier||'')}" placeholder="DTDC, India Post, Delhivery…"></div>`}
+        ${sam(n)?'':`<div><label>Tracking number</label><input data-f="tracking" value="${esc(n.tracking||'')}"></div>`}
+        <div><label>Team note (private)</label><input data-f="fulfil_note" value="${esc(n.fulfil_note||'')}"></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-gold btn-sm" data-osave="${esc(n.ref)}">Save</button>
+        <button class="btn btn-wa btn-sm" data-onotify="${esc(n.ref)}">Send update on WhatsApp</button>
+        <a class="btn btn-line btn-sm" href="${SITE}?pay=${encodeURIComponent(n.ref)}" target="_blank" rel="noopener">Honoree's view ↗</a>
+        <span class="small muted" id="om-${esc(n.ref)}"></span>
+      </div>
+    </td></tr>`;}).join('');
+}
+$('oSearch').addEventListener('input',drawOrders);
+$('oFilter').addEventListener('change',drawOrders);
+function orderForm(ref){
+  const box=$('o-'+ref), v={fulfil_items:{}};
+  box.querySelectorAll('[data-item]').forEach(c=>{if(c.checked)v.fulfil_items[c.dataset.item]=true;});
+  box.querySelectorAll('[data-f]').forEach(i=>v[i.dataset.f]=i.value.trim()||null);
+  return v;
+}
+function updateText(n){
+  const who=(n.title&&n.title!=='—'?n.title+' ':'')+n.name, link=SITE+'?pay='+encodeURIComponent(n.ref), st=n.fulfil_stage||'preparing';
+  if(baseOf(n.package)==='Sammān Samāroh'){
+    if(st==='ready'&&n.event_date) return `Namaste ${who} 🙏\n\nYour Sammān Samāroh is fixed for *${new Date(n.event_date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}*. We will share the venue and timing here.\n\nYour personal link: ${link}\n\nWith respect,\nTeam Bhaktivedanta Awards`;
+    if(st==='delivered') return `Namaste ${who} 🙏\n\nThank you for letting us honour your sevā at the Sammān Samāroh. Your photographs and film will be on your official page.\n\n${link}\n\nWith respect,\nTeam Bhaktivedanta Awards`;
+    return `Namaste ${who} 🙏\n\nWe are preparing your Sammān Samāroh. We will fix the date with you shortly.\n\nYour personal link: ${link}`;
+  }
+  if(st==='dispatched') return `Namaste ${who} 🙏\n\nYour Bhaktivedanta Awards honour has been dispatched${n.courier?' by '+n.courier:''}${n.tracking?', tracking no. *'+n.tracking+'*':''}.\n\nTrack it any time: ${link}\n\nWith respect,\nTeam Bhaktivedanta Awards`;
+  if(st==='delivered') return `Namaste ${who} 🙏\n\nWe hope your honour reached you safely. We would be grateful for a photo of you with it, to share on our page.\n\nWith respect,\nTeam Bhaktivedanta Awards`;
+  if(st==='ready') return `Namaste ${who} 🙏\n\nYour honour is ready and will be couriered shortly. Your personal link: ${link}`;
+  return `Namaste ${who} 🙏\n\nYour honour is being prepared. You can follow its progress here: ${link}`;
+}
+$('oBody').addEventListener('click',async e=>{
+  const sv=e.target.closest('[data-osave]'), nt=e.target.closest('[data-onotify]');
+  if(sv||nt){
+    const ref=(sv||nt).dataset.osave||(sv||nt).dataset.onotify, n=NOMS.find(x=>x.ref===ref), v=orderForm(ref);
+    if(sv){
+      v.fulfil_updated=new Date().toISOString();
+      if(v.fulfil_stage==='dispatched'&&!v.tracking&&baseOf(n.package)!=='Sammān Samāroh'&&!confirm('No tracking number yet. Save anyway?')) return;
+      const {error}=DEMO?{}:await sb.from('nominations').update(v).eq('ref',ref);
+      if(error){$('om-'+ref).textContent='Could not save: '+error.message;return;}
+      Object.assign(n,v); $('om-'+ref).textContent='Saved ✓'; setTimeout(()=>{drawOrders();$('o-'+ref)&&$('o-'+ref).classList.remove('hide');},700);
+    } else {
+      Object.assign(n,v); const msg=updateText(n); let sent=false;
+      if(WA_ON&&!DEMO){ const j=await waCall({action:'send',to:waNum(n.phone),text:msg,ref:n.ref}); sent=!!j.ok; $('om-'+ref).textContent=sent?'Sent on WhatsApp ✓':'Automatic send failed, opening WhatsApp…'; }
+      if(!sent) window.open(`https://wa.me/${waNum(n.phone)}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+    }
+    return;
+  }
+  if(e.target.closest('.detail')) return;
+  const tr=e.target.closest('tr.row'); if(tr) $('o-'+tr.dataset.oref).classList.toggle('hide');
+});
+
 /* ---------- WhatsApp inbox (Meta Cloud API via the 'whatsapp' function) ---------- */
 const WA_FN=SUPABASE_URL+'/functions/v1/whatsapp'; let WA=[], WA_SEL=null, WA_ON=false, waTimer=null;
 async function waCall(body){const {data:{session}}=await sb.auth.getSession();
   const r=await fetch(WA_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+(session?session.access_token:'')},body:JSON.stringify(body)});
   return r.json().catch(()=>({ok:false,error:'HTTP '+r.status}));}
-async function waStatus(){ if(DEMO) return; const j=await waCall({action:'status'}); WA_ON=!!j.configured;
+async function waStatus(){ if(DEMO) return; const j=await waCall({action:'status'}); WA_ON=!!j.configured; if('bot' in j) $('waBot').checked=!!j.bot;
   $('waSub').textContent=WA_ON?'Connected · messages to the Bhaktivedanta Awards number':'Not connected yet: add the Meta secrets in Supabase, then this inbox goes live.'; }
+$('waBot').addEventListener('change',async e=>{ if(DEMO) return; const j=await waCall({action:'bot',on:e.target.checked}); if(!j.ok){alert('Could not change: '+(j.error||'error'));e.target.checked=!e.target.checked;} });
 async function loadWa(){ if(DEMO) return drawWa();
   const {data,error}=await sb.from('wa_messages').select('*').order('created_at',{ascending:true}).limit(2000);
   if(error){say('waMsg','Could not load messages: '+error.message,'err');return;} WA=data; drawWa(); }
@@ -634,9 +764,9 @@ function drawReport(){
     <span style="margin-top:10px">${esc(SPLIT.b_name)}: ${bp}% of profit</span><span class="num" style="margin-top:10px">${inr(f.b)}</span>
     <span>+ money they spent on the business</span><span class="num">${inr(sbb)}</span>
     <span class="tot">Pay ${esc(SPLIT.b_name)}</span><span class="num tot">${inr(f.b+sbb)}</span></div>`;
-  const byPk={}; f.pay.forEach(n=>{const key=n.package+(n.add_film?' + film':'');byPk[key]=byPk[key]||{c:0,s:0};byPk[key].c++;byPk[key].s+=+n.amount;});
+  const byPk={}; f.pay.forEach(n=>{const key=pkgLabel(n);byPk[key]=byPk[key]||{c:0,s:0};byPk[key].c++;byPk[key].s+=+n.amount;});
   $('rPk').innerHTML=Object.keys(byPk).length?Object.entries(byPk).sort((a,b)=>b[1].s-a[1].s).map(([k2,v])=>`<tr><td>${esc(k2)}</td><td class="muted">× ${v.c}</td><td class="num"><b>${inr(v.s)}</b></td></tr>`).join(''):'<tr><td class="muted">No payments this month yet.</td></tr>';
-  $('rPay').innerHTML=f.pay.length?f.pay.sort((a,b)=>new Date(a.paid_at||a.created_at)-new Date(b.paid_at||b.created_at)).map(n=>`<tr><td>${new Date(n.paid_at||n.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</td><td>${esc(n.ref)}</td><td>${esc(n.name)}</td><td class="hide-m">${esc(n.package)}${n.add_film?' + film':''}</td><td class="num">${inr(n.amount)}</td></tr>`).join('')+`<tr><td colspan="4"><b>Total</b></td><td class="num"><b>${inr(f.inn)}</b></td></tr>`:'<tr><td colspan="5" class="muted">No payments this month yet. Mark a nomination "paid" in the Nominations tab.</td></tr>';
+  $('rPay').innerHTML=f.pay.length?f.pay.sort((a,b)=>new Date(a.paid_at||a.created_at)-new Date(b.paid_at||b.created_at)).map(n=>`<tr><td>${new Date(n.paid_at||n.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</td><td>${esc(n.ref)}</td><td>${esc(n.name)}</td><td class="hide-m">${esc(pkgLabel(n))}</td><td class="num">${inr(n.amount)}</td></tr>`).join('')+`<tr><td colspan="4"><b>Total</b></td><td class="num"><b>${inr(f.inn)}</b></td></tr>`:'<tr><td colspan="5" class="muted">No payments this month yet. Mark a nomination "paid" in the Nominations tab.</td></tr>';
   $('rExp').innerHTML=f.exp.length?f.exp.map(x=>`<tr><td>${new Date(x.spent_on+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</td><td>${esc(x.category)}</td><td class="hide-m">${esc(x.description||'')}</td><td>${esc(x.paid_by)}</td><td class="num">${inr(x.amount)}</td><td class="noprint"><button class="btn btn-link btn-sm" style="color:var(--bad)" data-del="${x.id}">Remove</button></td></tr>`).join('')+`<tr><td colspan="4"><b>Total</b></td><td class="num"><b>${inr(f.out)}</b></td><td></td></tr>`:'<tr><td colspan="6" class="muted">No expenses added for this month.</td></tr>';
   const months=[...new Set([...paidRows().map(n=>monthKey(n.paid_at||n.created_at)),...EXP.map(x=>String(x.spent_on).slice(0,7)),k])].sort().reverse();
   $('rAll').innerHTML=months.map(m=>{const g=monthFigures(m);return `<tr${m===k?' style="background:#fdf7ea"':''}><td>${monthName(m)}</td><td class="num">${inr(g.inn)}</td><td class="num">${inr(g.out)}</td><td class="num${neg(g.profit)}"><b>${inr(g.profit)}</b></td><td class="num">${inr(g.a)}</td><td class="num">${inr(g.b)}</td></tr>`;}).join('');
@@ -677,13 +807,13 @@ function startDemo(){
   $('demoBar').classList.remove('hide'); $('who').innerHTML='<span>Sample mode</span>'; show('vApp');
   const now=new Date(), y=now.getFullYear(), m=now.getMonth();
   const d=(dd,mo=m)=>new Date(y,mo,dd,11,30).toISOString();
-  const P=[['E-Certificate',499],['Hardbound',1499],['Feature Film',1999],['Trophy',2999],['Sammān Samāroh',9999]];
+  const P=[['E-Certificate',499],['Hardbound',1999],['Signature',4999],['Trophy',3499],['Sammān Samāroh',9999]];
   const people=[['Smt.','Sarojini Das','School teacher','Cuttack, Odisha','Bhaktivedanta Vidyā Gaurav Sammān',3,'paid'],['Dr.','Bikash Nayak','Rural physician','Koraput, Odisha','Bhaktivedanta Sevā Ratna Puraskār',4,'approved'],
     ['Shri','Manoj Pattnaik','Runs a free kitchen','Puri, Odisha','Bhaktivedanta Sevā Ratna Puraskār',3,'approved'],['Ms.','Ananya Mishra','Odissi dancer','Bhubaneswar, Odisha','Bhaktivedanta Utkarṣa Puraskār',2,'paid'],
     ['Mr.','Rohit Sahu','Founder, solar startup','Sambalpur, Odisha','Bhaktivedanta Utkarṣa Puraskār',1,'approved'],['Smt.','Kamala Behera','Self-help group leader','Balasore, Odisha','Bhaktivedanta Preraṇā Puraskār',0,'paid'],
     ['Shri','Gopal Rath','Retired headmaster, 40 yrs','Berhampur, Odisha','Bhaktivedanta Vibhūti Sammān',3,'approved'],['Ms.','Priya Jena','Animal rescue volunteer','Bhubaneswar, Odisha','Bhaktivedanta Sevā Ratna Puraskār',0,'selected'],
     ['Mr.','Subrat Das','Youth kīrtana leader','Rourkela, Odisha','Bhaktivedanta Preraṇā Puraskār',1,'new'],['Dr.','Lipika Mohanty','Author & columnist','Cuttack, Odisha','Bhaktivedanta Vidyā Gaurav Sammān',2,'declined']];
-  NOMS=people.map((p,i)=>({ref:'BVA'+(0xA1B2C3+i*7919).toString(16).toUpperCase().slice(-6),title:p[0],name:p[1],profession:p[2],city:p[3],category:p[4],package:P[p[5]][0],amount:P[p[5]][1]+(i===2?1499:0),add_film:i===2,
+  NOMS=people.map((p,i)=>({ref:'BVA'+(0xA1B2C3+i*7919).toString(16).toUpperCase().slice(-6),title:p[0],name:p[1],profession:p[2],city:p[3],category:p[4],package:P[p[5]][0]+(i===2?' + Feature Film':''),amount:P[p[5]][1]+(i===2?1499:0),add_film:i===2,fulfil_stage:[null,'dispatched','delivered','ready',null,'preparing','ready'][i]||null,courier:i===1?'DTDC':null,tracking:i===1?'D40021234':null,fulfil_items:i===1?{'Instagram feature post':true,'Laminated certificate':true,'Medal with ribbon':true}:{},
     status:p[6],created_at:d(2+i*2),paid_at:['paid','approved'].includes(p[6])?d(3+i*2):null,phone:'98XXXXXX'+(10+i),email:'sample'+i+'@example.com',nominating:i%3?'Myself':'Someone else',nominator_name:i%3?null:'A. Friend',
     story:'Sample story: what they did, for whom, and for how long. This text is made up for the demo.'}));
   NOMS.push(...[['Smt.','Rekha Panda','Anganwadi worker','Jajpur, Odisha','Bhaktivedanta Sevā Ratna Puraskār',1],['Mr.','Arjun Swain','Under-30 coder','Bhubaneswar, Odisha','Bhaktivedanta Yuva Pratibhā Puraskār',0],['Shri','Hari Sethi','Organic farmer','Kendrapara, Odisha','Bhaktivedanta Sevā Ratna Puraskār',3]]

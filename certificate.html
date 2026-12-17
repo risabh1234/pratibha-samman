@@ -93,7 +93,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(90% 70% at 50% 0%,#7a1
 </style>
 </head>
 <body>
-<div class="bar"><b>BHAKTIVEDANTA AWARDS</b><div class="acts"><a id="pf" href="./">View the official page</a><button class="gold" type="button" onclick="print()">Download PDF</button></div></div>
+<div class="bar"><b>BHAKTIVEDANTA AWARDS</b><div class="acts"><a id="lt" href="letter.html">Award letter</a><a id="pf" href="./">View the official page</a><button class="gold" type="button" onclick="print()">Download PDF</button></div></div>
 <div class="wrapper" id="wrap"><div class="stage" id="stage">
 <div class="page">
   <div class="b1"></div><div class="b2"></div><div class="b3"></div>
@@ -136,7 +136,7 @@ function fill(r){
   const sm=document.createElement('small'); sm.textContent=r.year; document.getElementById('award').append(sm);
   document.getElementById('cid').textContent=r.id;
   if(r.issued_on) document.getElementById('date').textContent=new Date(r.issued_on+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-  const url=SITE+'?id='+encodeURIComponent(r.id); document.getElementById('pf').href=url;
+  const url=SITE+'?id='+encodeURIComponent(r.id); document.getElementById('pf').href=url; document.getElementById('lt').href='letter.html?id='+encodeURIComponent(r.id);
   const qr=qrcode(0,'M'); qr.addData(url); qr.make(); document.getElementById('qr').innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
   document.title=r.name+' · '+r.honour+' '+r.year+' · Certificate';
   const n=document.getElementById('name'); let fs=68; while(n.scrollWidth>860&&fs>36){fs-=2;n.style.fontSize=fs+'px';}

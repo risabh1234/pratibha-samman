@@ -32,13 +32,15 @@
 
   /* ---------- facts used in answers ---------- */
   const P = {
-    e: 'E-Certificate, ₹499: a verifiable e-certificate and e-letter, ready to download the moment payment is confirmed',
-    h: 'Hardbound, ₹1,499: a hardbound certificate and award letter, couriered to you',
-    f: 'Feature Film, ₹1,999: a 2–3 minute film on your life and work, written by our team from your story, ready in 5–7 days and also featured on our Instagram, Facebook and website (or add a film to any package for ₹1,499)',
-    t: 'Trophy, ₹2,999: the Lotus Arch trophy, medal, hardbound certificate and a Bhagavad-gītā, delivered home',
-    s: 'Sammān Samāroh, ₹9,999: honoured on stage in the city of your choice, with a 2-minute address, trophy, medal, hardbound certificate, Bhagavad-gītā and event photographs',
+    e: 'E-Certificate, ₹499: a verifiable e-certificate and an authorised e-letter, ready the moment payment is confirmed',
+    h: 'Hardbound, ₹1,999: a laminated certificate, a medal, and your authorised award letter rolled as a scroll and tied with a ribbon, couriered to you',
+    t: 'Trophy, ₹3,499: everything in Hardbound, plus the Lotus Arch trophy with your name plate',
+    g: 'Signature, ₹4,999: everything in Trophy, with a framed certificate in place of the laminated one, your own Feature Film and a token gift from us',
+    s: 'Sammān Samāroh, ₹9,999: everything in Signature, plus being honoured on stage in the city of your choice, a 2-minute address, event photographs and a family lunch',
+    f: 'The Feature Film is a 2–3 minute film on your life and work, written by our team from your story, ready in 5–7 days and also featured on our platforms. It is included in Signature (₹4,999) and Sammān Samāroh (₹9,999), or you can add it to E-Certificate, Hardbound or Trophy for ₹1,499',
   };
-  const ALLP = `• ${P.e}\n• ${P.h}\n• ${P.f}\n• ${P.t}\n• ${P.s}`;
+  const FEE = 'Where your fee goes: it covers making and delivering your honour and paying the staff who prepare it. The rest goes to charity.';
+  const ALLP = `• ${P.e}\n• ${P.h}\n• ${P.t}\n• ${P.g}\n• ${P.s}\nEvery package includes a written feature on our website and Instagram, free. A Feature Film can be added for ₹1,499.`;
   const HON = {
     seva: ['Bhaktivedanta Sevā Ratna Puraskār', 'for social workers, volunteers, NGO leaders and those who feed, heal and serve'],
     vidya: ['Bhaktivedanta Vidyā Gaurav Sammān', 'for teachers, professors, scholars and writers who spread knowledge and values'],
@@ -156,31 +158,35 @@
       hi: ['हाँ, नामांकन बिल्कुल मुफ़्त है। चयन होने पर ही, अपने चुने पैकेज के लिए भुगतान करें, ₹499 से शुरू।'], or: ['ହଁ, ନାମାଙ୍କନ ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣା। ଚୟନ ହେଲେ ହିଁ ପ୍ୟାକେଜ୍ ଅନୁଯାୟୀ ଦେୟ, ₹୪୯୯ ରୁ।'], c: ['What do the packages include?', 'How does it work?'] },
     { id: 'price', k: [['price', 5], ['cost', 5], ['fee', 4], ['fees', 4], ['charge', 4], ['how much', 5], ['rate', 3], ['amount', 4], ['package', 5], ['packages', 5], ['plan', 3], ['options', 2], ['kitna', 5], ['kitne', 5], ['kitni', 5], ['paisa', 4], ['paise', 4], ['shulk', 5], ['कितना', 5], ['शुल्क', 5], ['dam', 2], ['kete', 4], ['pricing', 5], ['rupees', 3], ['rs', 2], ['inr', 3]], topic: 'price',
       a: [`Nominating is free. If selected, you choose how your honour arrives:\n${ALLP}`],
-      hi: ['नामांकन मुफ़्त है। चयन होने पर पैकेज चुनें:\n• ई-प्रमाणपत्र ₹499\n• हार्डबाउंड प्रमाणपत्र ₹1,499\n• फ़ीचर फ़िल्म ₹1,999\n• ट्रॉफ़ी + भगवद्-गीता, घर तक ₹2,999\n• सम्मान समारोह, आपकी पसंद के शहर में मंच पर सम्मान ₹9,999'],
-      c: ['Which package do you recommend?', 'Tell me about the trophy', 'What is the Samāroh?'] },
+      hi: ['नामांकन मुफ़्त है। चयन होने पर पैकेज चुनें:\n• ई-प्रमाणपत्र + ई-पत्र ₹499\n• हार्डबाउंड: लैमिनेटेड प्रमाणपत्र, मेडल, रिबन वाला सम्मान-पत्र ₹1,999\n• ट्रॉफ़ी: हार्डबाउंड + लोटस आर्च ट्रॉफ़ी ₹3,499\n• सिग्नेचर: ट्रॉफ़ी, फ़्रेम किया प्रमाणपत्र, आपकी फ़िल्म और हमारी ओर से एक उपहार ₹4,999\n• सम्मान समारोह: सब कुछ, आपके शहर में मंच पर सम्मान और परिवार के साथ भोजन ₹9,999\nहर पैकेज में वेबसाइट और Instagram पर आपका परिचय मुफ़्त।'],
+      c: ['Which package do you recommend?', 'Where does my fee go?', 'What is the Samāroh?'] },
     { id: 'recommend', k: [['which package', 6], ['recommend', 5], ['suggest', 4], ['best package', 6], ['best option', 5], ['most popular', 5], ['should i choose', 5], ['konsa', 4], ['kaunsa', 4], ['compare', 4], ['difference', 4], ['worth', 3]],
-      a: ['Most honorees choose the Trophy (₹2,999): something to keep on the shelf, with the medal, hardbound certificate and a Bhagavad-gītā, delivered home. If it\'s a gift for parents or a teacher, the Trophy is lovely. For a once-in-a-lifetime moment before family and community, choose the Sammān Samāroh (₹9,999). On a budget, the ₹499 e-certificate is fully verifiable.'],
-      hi: ['ज़्यादातर लोग ट्रॉफ़ी (₹2,999) चुनते हैं: ट्रॉफ़ी, मेडल, हार्डबाउंड प्रमाणपत्र और भगवद्-गीता, घर तक। परिवार के सामने मंच पर सम्मान चाहिए तो सम्मान समारोह (₹9,999)। कम बजट में ₹499 का ई-प्रमाणपत्र भी पूरी तरह वेरिफ़ाई होता है।'] },
+      a: ['Most honorees choose the Trophy (₹3,499): the Lotus Arch trophy, a medal, a laminated certificate and a ribbon-tied award letter, delivered home. For the complete honour, Signature (₹4,999) adds a framed certificate, your own film and a gift from us. For a once-in-a-lifetime moment before family and community, choose the Sammān Samāroh (₹9,999). On a budget, the ₹499 e-certificate is fully verifiable.'],
+      hi: ['ज़्यादातर लोग ट्रॉफ़ी (₹3,499) चुनते हैं: ट्रॉफ़ी, मेडल, लैमिनेटेड प्रमाणपत्र और रिबन वाला सम्मान-पत्र, घर तक। पूरा सम्मान चाहिए तो सिग्नेचर (₹4,999)। परिवार के सामने मंच पर सम्मान चाहिए तो सम्मान समारोह (₹9,999)। कम बजट में ₹499 का ई-प्रमाणपत्र भी पूरी तरह वेरिफ़ाई होता है।'] },
     { id: 'ecert', k: [['e certificate', 6], ['ecertificate', 6], ['e-certificate', 6], ['digital certificate', 6], ['online certificate', 5], ['pdf', 4], ['499', 5], ['cheapest', 4], ['basic', 3], ['download', 3]], topic: 'ecert',
       a: [`${P.e}. It works worldwide, carries a unique ID and QR code, and your official honoree page goes live at the same time.`] },
-    { id: 'hardbound', k: [['hardbound', 6], ['hard copy', 6], ['hardcopy', 6], ['printed certificate', 6], ['physical certificate', 6], ['frame', 3], ['1499', 5], ['1,499', 5], ['letter', 2]], topic: 'hardbound',
-      a: [`${P.h}, with the e-certificate included. It arrives by courier in 7–12 working days, with tracking on WhatsApp.`] },
-    { id: 'film', k: [['film', 6], ['video', 5], ['documentary', 6], ['movie', 4], ['reel', 4], ['1999', 5], ['1,999', 5], ['फिल्म', 6], ['वीडियो', 5]], topic: 'film',
-      a: [`${P.f}. It\'s yours to share on WhatsApp, Instagram and YouTube: a beautiful way for family and followers to see the work.`, 'The Feature Film is a 2–3 minute cinematic film on the honoree\'s life and work, with narration, music and their photos, written by our team from the story. ₹1,999 on its own (with the e-certificate), or ₹1,499 added to any package; ready in 5–7 days. We also feature it on our Instagram, Facebook and website.'] },
-    { id: 'trophy', k: [['trophy', 6], ['trophies', 6], ['award shield', 5], ['memento', 5], ['momento', 5], ['shield', 4], ['2999', 5], ['2,999', 5], ['ट्रॉफी', 6], ['ट्रॉफ़ी', 6], ['lotus arch', 6]], topic: 'trophy',
-      a: [`${P.t}. The Lotus Arch is a gold-mirror arch on a teak base, with Śrīla Prabhupāda's portrait and the honoree's name in gold. It arrives by courier in 7–12 working days.`],
-      hi: ['ट्रॉफ़ी पैकेज ₹2,999: लोटस आर्च ट्रॉफ़ी (टीक बेस पर सुनहरा आर्च, नाम सोने के अक्षरों में), मेडल, हार्डबाउंड प्रमाणपत्र और भगवद्-गीता, घर तक कूरियर, 7–12 कार्यदिवस में।'], c: ['What is the Samāroh?', 'How do I pay?'] },
+    { id: 'hardbound', k: [['hardbound', 6], ['hard copy', 6], ['hardcopy', 6], ['printed certificate', 6], ['physical certificate', 6], ['laminat', 6], ['scroll', 5], ['ribbon', 4], ['1999', 5], ['1,999', 5], ['letter', 2]], topic: 'hardbound',
+      a: [`${P.h}, with the e-certificate included. It arrives by courier in 7–12 working days, and your personal link shows the tracking.`] },
+    { id: 'signature', k: [['signature', 7], ['complete package', 6], ['framed', 6], ['frame', 4], ['4999', 6], ['4,999', 6], ['gift', 4], ['best package', 3]], topic: 'signature',
+      a: [`${P.g}. It\'s the complete honour to keep: trophy, medal, framed certificate, award letter, your film and a gift, couriered home.`], c: ['What is the Samāroh?', 'How do I pay?'] },
+    { id: 'fee', k: [['where does my fee go', 9], ['where does the money go', 9], ['money go', 6], ['fee go', 6], ['charity', 6], ['profit', 5], ['why pay', 6], ['why should i pay', 7], ['why charge', 6], ['why paid', 6], ['donation', 5], ['paisa kahan', 6]], topic: 'fee',
+      a: [`${FEE} We say this openly because honesty is the point 🙏`], hi: ['आपका शुल्क आपके सम्मान को बनाने और पहुँचाने, और इसे तैयार करने वाले हमारे कर्मचारियों के वेतन में जाता है। बाक़ी राशि दान (चैरिटी) में जाती है।'] },
+    { id: 'film', k: [['film', 6], ['video', 5], ['documentary', 6], ['movie', 4], ['reel', 4], ['1499', 4], ['1,499', 4], ['फिल्म', 6], ['वीडियो', 5]], topic: 'film',
+      a: [`${P.f}. It\'s yours to share on WhatsApp, Instagram and YouTube: a beautiful way for family and followers to see the work.`] },
+    { id: 'trophy', k: [['trophy', 6], ['trophies', 6], ['award shield', 5], ['memento', 5], ['momento', 5], ['shield', 4], ['3499', 5], ['3,499', 5], ['ट्रॉफी', 6], ['ट्रॉफ़ी', 6], ['lotus arch', 6]], topic: 'trophy',
+      a: [`${P.t}. The Lotus Arch is a gold-mirror arch on a teak base, with Śrīla Prabhupāda's portrait and the honoree's name in gold. It arrives with the medal, laminated certificate and ribbon-tied award letter by courier in 7–12 working days.`],
+      hi: ['ट्रॉफ़ी पैकेज ₹3,499: लोटस आर्च ट्रॉफ़ी (टीक बेस पर सुनहरा आर्च, नाम सोने के अक्षरों में), मेडल, लैमिनेटेड प्रमाणपत्र और रिबन वाला सम्मान-पत्र, घर तक कूरियर, 7–12 कार्यदिवस में।'], c: ['What is the Samāroh?', 'How do I pay?'] },
     { id: 'medal', k: [['medal', 6], ['badge', 4], ['pin', 2]],
-      a: ['The medal comes with the Trophy (₹2,999) and Sammān Samāroh (₹9,999) packages, along with the hardbound certificate and a Bhagavad-gītā.'] },
+      a: ['The medal comes with Hardbound (₹1,999) and every package above it: Trophy, Signature and Sammān Samāroh.'] },
     { id: 'gita', k: [['gita', 6], ['geeta', 6], ['bhagavad', 6], ['book', 3], ['गीता', 6]],
-      a: ['Yes, the Trophy and Sammān Samāroh packages include a Bhagavad-gītā, a gift of timeless wisdom to accompany the honour.'] },
-    { id: 'samaroh', k: [['samaroh', 6], ['samaaroh', 6], ['samroh', 6], ['stage', 5], ['ceremony', 6], ['event', 4], ['function', 4], ['felicitat', 6], ['program', 3], ['9999', 6], ['9,999', 6], ['speech', 4], ['address', 2], ['समारोह', 6], ['मंच', 5], ['sammelan', 4], ['in person', 4], ['live award', 5]], topic: 'samaroh',
-      a: [`The Sammān Samāroh (₹9,999) is our most personal honour, held in the city of your choice. You are felicitated on stage at an event programme and give a 2-minute address to the gathering. It includes the Lotus Arch trophy, medal, hardbound certificate, a Bhagavad-gītā and event photographs. You type your city in the form, and the date is fixed with you on WhatsApp.`],
-      hi: ['सम्मान समारोह (₹9,999) हमारा सबसे ख़ास सम्मान है, आपकी पसंद के शहर में। मंच पर सम्मान, 2 मिनट का संबोधन, लोटस आर्च ट्रॉफ़ी, मेडल, हार्डबाउंड प्रमाणपत्र, भगवद्-गीता और फ़ोटो। शहर फ़ॉर्म में लिखें; तारीख़ WhatsApp पर तय होती है।'], c: ['Can family attend?', 'When is the Samāroh?'] },
+      a: ['Signature (₹4,999) and Sammān Samāroh (₹9,999) include a token gift from us. For anything specific, message us on WhatsApp and a person will help.'] },
+    { id: 'samaroh', k: [['samaroh', 6], ['samaaroh', 6], ['samroh', 6], ['lunch', 5], ['dinner', 4], ['stage', 5], ['ceremony', 6], ['event', 4], ['function', 4], ['felicitat', 6], ['program', 3], ['9999', 6], ['9,999', 6], ['speech', 4], ['address', 2], ['समारोह', 6], ['मंच', 5], ['sammelan', 4], ['in person', 4], ['live award', 5]], topic: 'samaroh',
+      a: [`The Sammān Samāroh (₹9,999) is our most personal honour, held in the city of your choice. You are felicitated on stage at an event programme and give a 2-minute address to the gathering. It includes everything in Signature (trophy, medal, framed certificate, award letter, your own film and a gift from us), event photographs and a family lunch. You type your city in the form, and the date is fixed with you on WhatsApp.`],
+      hi: ['सम्मान समारोह (₹9,999) हमारा सबसे ख़ास सम्मान है, आपकी पसंद के शहर में। मंच पर सम्मान, 2 मिनट का संबोधन, सिग्नेचर की सब चीज़ें (ट्रॉफ़ी, मेडल, फ़्रेम किया प्रमाणपत्र, सम्मान-पत्र, आपकी फ़िल्म, उपहार), फ़ोटो और परिवार के साथ भोजन। शहर फ़ॉर्म में लिखें; तारीख़ WhatsApp पर तय होती है।'], c: ['Can family attend?', 'When is the Samāroh?'] },
     { id: 'samaroh_when', k: [['when is the samaroh', 7], ['date of event', 6], ['event date', 6], ['ceremony date', 6], ['when is the ceremony', 7], ['when is the event', 7], ['award function date', 6], ['kab hoga', 5]],
       a: ['The Samāroh date is fixed with each honoree on WhatsApp after selection, so it suits you and your family. We don\'t publish one fixed date, because it is held in the honoree\'s own city.'] },
     { id: 'family', k: [['family', 4], ['guests', 4], ['bring', 3], ['attend', 4], ['invite', 4], ['friends', 2], ['relatives', 4], ['parivar', 4]],
-      a: ['Yes, family and friends are warmly welcome at the Sammān Samāroh; it\'s a moment to share. Tell us roughly how many guests when we fix the date on WhatsApp.'] },
+      a: ['Yes, family and friends are warmly welcome at the Sammān Samāroh; it\'s a moment to share, and the package includes a family lunch on the day. Tell us roughly how many guests when we fix the date on WhatsApp.'] },
     { id: 'discount', k: [['discount', 6], ['coupon', 6], ['offer', 4], ['cheaper', 5], ['less', 2], ['reduce', 4], ['negotiat', 5], ['too costly', 6], ['expensive', 5], ['afford', 5], ['mehenga', 5], ['mehnga', 5], ['kam karo', 5], ['concession', 5], ['poor', 3], ['no money', 5]],
       a: ['We keep prices the same for everyone, so every honour is fair. If budget is a concern, the ₹499 e-certificate is just as genuine and verifiable as the others. And nominating someone deserving is itself an act of respect, and it\'s always free.'],
       hi: ['हम सबके लिए एक ही क़ीमत रखते हैं ताकि सम्मान निष्पक्ष रहे। बजट कम हो तो ₹499 का ई-प्रमाणपत्र भी उतना ही असली और वेरिफ़ाई होने वाला है। और नामांकन हमेशा मुफ़्त है।'] },
@@ -198,8 +204,8 @@
 
     // —— delivery & verification ——
     { id: 'delivery', k: [['delivery', 5], ['deliver', 5], ['shipping', 5], ['ship', 4], ['courier', 6], ['dispatch', 5], ['when will i get', 6], ['when will i receive', 6], ['how many days', 5], ['tracking', 5], ['track', 3], ['arrive', 4], ['kab milega', 6], ['kab aayega', 6], ['milega', 3]], topic: 'delivery',
-      a: ['E-certificates are ready to download the moment payment is confirmed. Hardbound certificates and trophies are couriered in 7–12 working days, with a tracking number on WhatsApp. Feature films are ready in 5–7 days.'],
-      hi: ['भुगतान होते ही ई-प्रमाणपत्र डाउनलोड के लिए तैयार। हार्डबाउंड प्रमाणपत्र और ट्रॉफ़ी 7–12 कार्यदिवस में कूरियर से, WhatsApp पर ट्रैकिंग नंबर के साथ। फ़िल्म 5–7 दिन में।'] },
+      a: ['E-certificates and award letters are ready the moment payment is confirmed. Hardbound, Trophy and Signature honours are couriered in 7–12 working days, and your personal link shows the tracking. Feature films are ready in 5–7 days.'],
+      hi: ['भुगतान होते ही ई-प्रमाणपत्र और सम्मान-पत्र तैयार। हार्डबाउंड, ट्रॉफ़ी और सिग्नेचर 7–12 कार्यदिवस में कूरियर से, आपके निजी लिंक पर ट्रैकिंग के साथ। फ़िल्म 5–7 दिन में।'] },
     { id: 'verify', k: [['verify', 6], ['verification', 6], ['check certificate', 6], ['authentic', 5], ['certificate id', 6], ['qr', 4], ['scan', 4], ['validate', 5], ['jaanch', 4]], topic: 'verify',
       a: [`Every certificate has a unique ID like BVA-27-0001 and a QR code. Scan the QR, or enter the ID at ${SITE}#verify, and it opens the honoree's official page on this website. A fake can't pass this check.`], c: ['Is it genuine?'] },
     { id: 'profile', k: [['profile page', 6], ['honoree page', 6], ['my page', 5], ['official page', 6], ['website page', 5], ['share', 3], ['linkedin', 4]],
@@ -282,7 +288,7 @@
       if (!best || s > best.s) { second = best ? best.s : 0; best = { it, s }; } else if (s > second) second = s;
     }
     if (best && ['price', 'delivery', 'recommend', 'certificate', 'honours', 'nominate'].includes(best.it.id)) {   // "how much is the trophy" → trophy
-      for (const id of ['free', 'trophy', 'film', 'samaroh', 'hardbound', 'ecert', 'medal', 'gita', 'abroad', 'recommend', 'h_seva', 'h_vidya', 'h_yuva', 'h_gaurav', 'h_prerana', 'h_vibhuti']) {
+      for (const id of ['free', 'fee', 'signature', 'trophy', 'film', 'samaroh', 'hardbound', 'ecert', 'medal', 'gita', 'abroad', 'recommend', 'h_seva', 'h_vidya', 'h_yuva', 'h_gaurav', 'h_prerana', 'h_vibhuti']) {
         if (id === best.it.id) continue; const it = I.find(x => x.id === id); if (!it) continue;
         const got = it.k.filter(([t]) => has(qn, words, t)); const sc = got.reduce((a, [, w]) => a + w, 0);
         if (sc >= 4 && !(id === 'recommend' && best.it.id !== 'price')) return { it, s: best.s, margin: 1 };
@@ -331,14 +337,14 @@
     // a city: the Samāroh can come to them
     if (cty && (!r || ['samaroh', 'where', 'samaroh_when', 'family', 'about'].includes(r.it.id) || r.s < 5)) {
       last = I.find(x => x.id === 'samaroh');
-      return { a: `Yes, the Sammān Samāroh can be held in ${cty} 🙏 The honoree is felicitated on stage there, with a 2-minute address, the Lotus Arch trophy, medal, certificate, Bhagavad-gītā and photographs, for ₹9,999. Just type ${cty} as your city in the form, and we fix the date with you on WhatsApp.`, intent: 'samaroh_city', score: 8, chips: ['Start a nomination', 'Can family attend?'] };
+      return { a: `Yes, the Sammān Samāroh can be held in ${cty} 🙏 The honoree is felicitated on stage there, with a 2-minute address, everything in Signature, event photographs and a family lunch, for ₹9,999. Just type ${cty} as your city in the form, and we fix the date with you on WhatsApp.`, intent: 'samaroh_city', score: 8, chips: ['Start a nomination', 'Can family attend?'] };
     }
     // short follow-ups ("how much?", "when?", "and that?") carry the previous topic
     if (last && words.length <= 5 && (!r || r.s < 6 || ['price', 'delivery', 'ack', 'yes'].includes(r.it.id))) {
       const fu = /\b(how much|price|cost|kitna|kitne|fee|rate)\b/.test(qn) ? 'price' : /\b(when|kab|how long|days|time)\b/.test(qn) ? 'when' : /\b(what|kya|more|details|explain|include|and)\b/.test(qn) ? 'more' : null;
       if (fu) {
         const t = last.topic || last.id;
-        const map = { price: { trophy: 'trophy', film: 'film', samaroh: 'samaroh', hardbound: 'hardbound', ecert: 'ecert' }, when: { samaroh: 'samaroh_when', trophy: 'delivery', film: 'delivery', hardbound: 'delivery', ecert: 'delivery', pay: 'delivery', nominate: 'review', review: 'review' }, more: { trophy: 'trophy', film: 'film', samaroh: 'samaroh', honours: 'honours', price: 'recommend', pay: 'paysafe' } };
+        const map = { price: { trophy: 'trophy', signature: 'signature', film: 'film', samaroh: 'samaroh', hardbound: 'hardbound', ecert: 'ecert' }, when: { samaroh: 'samaroh_when', trophy: 'delivery', signature: 'delivery', film: 'delivery', hardbound: 'delivery', ecert: 'delivery', pay: 'delivery', nominate: 'review', review: 'review' }, more: { trophy: 'trophy', film: 'film', samaroh: 'samaroh', honours: 'honours', price: 'recommend', pay: 'paysafe' } };
         const id = (map[fu] || {})[t]; const it = id && I.find(x => x.id === id);
         if (it) { last = it; return { ...say(it, raw), score: 6 }; }
       }
