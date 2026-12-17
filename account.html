@@ -284,7 +284,7 @@ body.member .card:before{display:none}
       <!-- the sign-in code -->
       <div class="view" data-view="code" hidden>
         <h2>Check your email</h2>
-        <p class="sub">Enter the <span id="codeN">8</span>-digit code we sent to</p>
+        <p class="sub">Enter the <span id="codeN">6</span>-digit code we sent to</p>
         <span class="mail" id="codeMail"></span>
         <form id="fCode" novalidate>
           <div class="code" id="codeBoxes" role="group" aria-label="Sign-in code"></div>
@@ -443,7 +443,7 @@ $('fIn').addEventListener('submit', async e => {
 });
 
 /* ---------- the sign-in code ---------- */
-const CODE_LEN = 8;                                                  // = Supabase → Auth → Email → "Email OTP Length"
+const CODE_LEN = 6;                                                  // = Supabase → Auth → Email → "Email OTP Length"
 $('codeN').textContent = CODE_LEN; $('codeBoxes').style.setProperty('--n', CODE_LEN);
 $('codeBoxes').innerHTML = Array.from({ length: CODE_LEN }, (_, i) => `<input inputmode="numeric" ${i ? 'maxlength="1"' : `autocomplete="one-time-code" maxlength="${CODE_LEN}"`} aria-label="Digit ${i + 1}">`).join('');
 const boxes = [...$('codeBoxes').querySelectorAll('input')];
@@ -553,7 +553,7 @@ sb.auth.onAuthStateChange((event) => {
   const q = new URLSearchParams(location.search);
   try { const last = localStorage.getItem('bva_last_email'); if (last) $('inEmail').value = last; } catch (_) {}
   if (q.get('token_hash')) {                                    // the button in our emails: ?token_hash=…&type=…
-    const type = q.get('type') === 'recovery' ? 'recovery' : q.get('type') === 'email_change' ? 'email_change' : 'email';
+    const type = ['recovery', 'email_change', 'invite'].includes(q.get('type')) ? q.get('type') : 'email';
     const { error } = await sb.auth.verifyOtp({ token_hash: q.get('token_hash'), type });
     history.replaceState(null, '', location.pathname);
     if (error) { await show('auth'); return msg('mIn', 'That email button has expired or was already used. Enter your email below and we\'ll send a fresh code.', 'info'); }
