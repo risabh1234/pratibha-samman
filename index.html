@@ -123,6 +123,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:v
 .hero .ctas{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
 .trust{display:flex;flex-wrap:wrap;margin-top:48px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .trust span+span:before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--gold);margin:0 14px;vertical-align:middle}
+.trust .pair{display:inline-flex;align-items:center;white-space:nowrap}
+.trust{row-gap:9px}.trust.wrapped .pair{flex-basis:100%}.trust.wrapped .pair:before{display:none}
 .portrait{position:relative;justify-self:center;width:min(400px,100%)}
 .halo{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(214,168,76,.2) 0%,rgba(214,168,76,.06) 36%,transparent 64%)}
@@ -552,7 +554,7 @@ body.pf-open{overflow:hidden}
         <a href="#honorees" class="link" id="heroHonLink">Meet our honorees</a>
         <a href="#chat" class="link" data-open-chat>Ask a question</a>
       </div>
-      <div class="trust"><span>Free to nominate</span><span>Honours from ₹499</span><span>Pay only if selected</span></div>
+      <div class="trust"><span>Free to nominate</span><span class="pair"><span>Honours from ₹499</span><span>Pay only if selected</span></span></div>
     </div>
     <figure class="portrait">
       <div class="halo" aria-hidden="true"></div>
@@ -634,8 +636,8 @@ body.pf-open{overflow:hidden}
       </article>
       <article class="pk">
         <h3>Feature Film</h3><div class="price">₹1,999</div>
-        <p class="sub">A 2–3 minute film on the honoree's life and work.</p>
-        <details><summary>What's included</summary><ul><li>Scripted from the story by our team</li><li>Ready in 5–7 days</li><li>Yours to share anywhere</li><li>Includes the e-certificate</li></ul></details>
+        <p class="sub">A 2–3 minute film on the honoree's life and work, also featured on our platforms.</p>
+        <details><summary>What's included</summary><ul><li>Scripted from the story by our team</li><li>Ready in 5–7 days</li><li>Yours to share anywhere</li><li>Also featured on our Instagram, Facebook and website</li><li>Includes the e-certificate</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="Feature Film">Choose<span class="sr"> Feature Film</span></a>
       </article>
       <article class="pk featured">
@@ -914,12 +916,13 @@ async function rpc(fn, args){
 }
 /* ================================================================ */
 const DEMO=new URLSearchParams(location.search).has('demo');
+(()=>{const t=document.querySelector('.trust');if(!t)return;const a=t.firstElementChild,[x,y]=t.lastElementChild.children,f=()=>{const c=getComputedStyle(y,'::before'),d=parseFloat(c.width)+parseFloat(c.marginLeft)+parseFloat(c.marginRight);t.classList.toggle('wrapped',a.offsetWidth+d+y.getBoundingClientRect().right-x.getBoundingClientRect().left>t.clientWidth+1)};f();if(window.ResizeObserver)new ResizeObserver(f).observe(t)})();   // "Honours from ₹499 · Pay only if selected" stays together; no stray dot when it wraps
 
 const AWARDS = [
   ["SR","Bhaktivedanta Sevā Ratna Puraskār","Social workers, volunteers and NGO leaders who feed, heal and serve communities."],
   ["VG","Bhaktivedanta Vidyā Gaurav Sammān","Teachers, professors, scholars and writers who spread knowledge and values."],
   ["YP","Bhaktivedanta Yuva Pratibhā Puraskār","Young achievers under 30 leading with talent, courage and character."],
-  ["GP","Bhaktivedanta Gaurav Puraskār","Excellence in a profession, enterprise, art or culture, built with integrity."],
+  ["UP","Bhaktivedanta Utkarṣa Puraskār","Excellence in a profession, enterprise, art or culture, built with integrity."],
   ["PP","Bhaktivedanta Preraṇā Puraskār","Those who inspire others: spiritual and value educators, mentors, women leading change."],
   ["VS","Bhaktivedanta Vibhūti Sammān","Eminent personalities honoured for a lifetime of contribution."]
 ];
@@ -1161,9 +1164,9 @@ const DEMO_HON=[
   ["Smt. Kavita Sharma","Bhaktivedanta Preraṇā Puraskār","Value educator","Jaipur, Rajasthan",1],
   ["Arjun Nair","Bhaktivedanta Yuva Pratibhā Puraskār","Robotics student, 21","Kochi, Kerala",1],
   ["Dr. Suresh Iyer","Bhaktivedanta Vibhūti Sammān","Cardiologist, 40 years of free camps","Chennai, Tamil Nadu",1],
-  ["Meera Joshi","Bhaktivedanta Gaurav Puraskār","Classical dancer","Pune, Maharashtra",0],
+  ["Meera Joshi","Bhaktivedanta Utkarṣa Puraskār","Classical dancer","Pune, Maharashtra",0],
   ["Prof. Alok Das","Bhaktivedanta Vidyā Gaurav Sammān","Mathematics teacher","Puri, Odisha",0],
-  ["Neha Agarwal","Bhaktivedanta Gaurav Puraskār","Founder, organic farm","Indore, Madhya Pradesh",0],
+  ["Neha Agarwal","Bhaktivedanta Utkarṣa Puraskār","Founder, organic farm","Indore, Madhya Pradesh",0],
   ["Smt. Lata Behera","Bhaktivedanta Sevā Ratna Puraskār","Anganwadi worker","Berhampur, Odisha",0],
   ["Rohit Verma","Bhaktivedanta Yuva Pratibhā Puraskār","Mountaineer, 24","Dehradun, Uttarakhand",0]
 ].map(([name,honour,profession,city,f],i)=>({id:'SAMPLE-'+(i+1),name,honour,profession,city,year:'2027',featured:!!f,photo_url:'',
@@ -1211,14 +1214,14 @@ if(QS.get('pay')) openPay(QS.get('pay'));
 /* chat assistant: AI first (Supabase function "chat"), polished quick answers when the AI is off */
 const KB=[
   {k:/sam[aā]roh|stage|event|ceremony|felicit|function|मंच|समारोह/i, a:"The Sammān Samāroh (₹9,999) is our most personal honour, held in the city of your choice. You are felicitated on stage at an event programme and give a 2-minute address to the gathering. It includes the Lotus Arch trophy, medal, hardbound certificate, a Bhagavad-gītā and event photographs. We fix the date with you on WhatsApp."},
-  {k:/film|video|reel|movie|फिल्म|वीडियो/i, a:"The Feature Film (₹1,999) is a 2 to 3 minute film on your life and work, scripted by our team from your story and ready in 5 to 7 days. It is yours to share anywhere. You can also add a film to any other package for ₹1,499."},
+  {k:/film|video|reel|movie|फिल्म|वीडियो/i, a:"The Feature Film (₹1,999) is a 2 to 3 minute film on your life and work, scripted by our team from your story and ready in 5 to 7 days. It is yours to share anywhere, and we also feature it on our Instagram, Facebook and website. You can also add a film to any other package for ₹1,499."},
   {k:/price|cost|fee|charge|kitna|kitne|rate|package|plan|paisa|पैसे|कितना|शुल्क/i, a:"Nominating is free. If you are selected, you choose how your honour arrives:\n• E-Certificate, ₹499: verifiable e-certificate and e-letter\n• Hardbound, ₹1,499: hardbound certificate and award letter, couriered\n• Feature Film, ₹1,999: a short film on your work\n• Trophy, ₹2,999: lotus trophy, medal and a Bhagavad-gītā at home\n• Sammān Samāroh, ₹9,999: honoured on stage in your city\nWould you like help choosing?"},
   {k:/paid|free|genuine|real|fake|scam|fraud|legit|trust|government|govt|niti|sarkari|recogni|सरकार|असली/i, a:"A fair question. Nominating is completely free. Every story is read by a real person, and only if you are selected do you pay for the package you chose. The Bhaktivedanta Awards are an independent recognition, not a government award, and every certificate carries a QR code that anyone can verify on this website."},
   {k:/teacher|teach|shikshak|professor|tutor|lecturer|principal|scholar|writer|author|शिक्षक|अध्यापक/i, a:"For a teacher, the Bhaktivedanta Vidyā Gaurav Sammān is the natural fit. It honours teachers, professors, scholars and writers who spread knowledge and values. If they have taught for decades, the Vibhūti Sammān for a lifetime of contribution may suit them too. Nominating is free, so tap “Nominate now” and tell us their story."},
   {k:/doctor|nurse|ngo|social work|volunteer|seva|sevak|feed|food|health|डॉक्टर|सेवा/i, a:"That sounds like the Bhaktivedanta Sevā Ratna Puraskār, our honour for social workers, volunteers, NGO leaders and people who feed, heal and serve communities. Nominating is free and takes about three minutes."},
   {k:/young|student|youth|yuva|under 30|teen|college|युवा|छात्र/i, a:"For someone under 30, the Bhaktivedanta Yuva Pratibhā Puraskār is made for them: young achievers leading with talent, courage and character. Nominating is free."},
-  {k:/business|entrepreneur|founder|artist|singer|dancer|musician|startup|कलाकार|व्यापार/i, a:"The Bhaktivedanta Gaurav Puraskār fits best. It honours excellence in a profession, enterprise, art or culture, built with integrity. Nominating is free and takes about three minutes."},
-  {k:/categor|award|honou?r|which|field|kaunsa|कौन/i, a:"There are six honours:\n• Sevā Ratna Puraskār, for social service\n• Vidyā Gaurav Sammān, for teachers and scholars\n• Yuva Pratibhā Puraskār, for achievers under 30\n• Gaurav Puraskār, for excellence in work, enterprise and art\n• Preraṇā Puraskār, for those who inspire others\n• Vibhūti Sammān, for a lifetime of contribution\nTell me a little about the person, and I'll suggest the right one."},
+  {k:/business|entrepreneur|founder|artist|singer|dancer|musician|startup|कलाकार|व्यापार/i, a:"The Bhaktivedanta Utkarṣa Puraskār fits best. It honours excellence in a profession, enterprise, art or culture, built with integrity. Nominating is free and takes about three minutes."},
+  {k:/categor|award|honou?r|which|field|kaunsa|कौन/i, a:"There are six honours:\n• Sevā Ratna Puraskār, for social service\n• Vidyā Gaurav Sammān, for teachers and scholars\n• Yuva Pratibhā Puraskār, for achievers under 30\n• Utkarṣa Puraskār, for excellence in work, enterprise and art\n• Preraṇā Puraskār, for those who inspire others\n• Vibhūti Sammān, for a lifetime of contribution\nTell me a little about the person, and I'll suggest the right one."},
   {k:/deliver|ship|courier|when|days|time|receive|kab|कब/i, a:"After selection and payment, the e-certificate arrives within 48 hours. Feature films take 5 to 7 days. Hardbound and Trophy honours are couriered in 7 to 12 working days, with tracking on WhatsApp."},
   {k:/pay|upi|gpay|phonepe|paytm|razorpay|card|bhugtan|भुगतान/i, a:"You pay only after you are selected. We send a congratulations message on WhatsApp with a secure payment link showing the exact amount and a UPI QR code, so you can pay with any UPI app."},
   {k:/nominate|apply|form|register|how|kaise|कैसे|नामांकन/i, a:"Nominating takes about three minutes and costs nothing. Tap “Nominate now”, tell us about the person (or yourself) in a few honest lines, and you will get a reference ID straight away. Our team reads every story within 24 hours."},

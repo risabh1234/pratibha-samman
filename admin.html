@@ -257,7 +257,7 @@ const SUPABASE_URL="https://nygsftbcfhwblcfuucdx.supabase.co";
 const SUPABASE_KEY="sb_publishable_AgzHslvNbo4YnW1mOzXpKA_pxZSusMx";
 const SITE=new URL('./',location.href).href;           // public site root, for profile links
 const BUCKET="honorees";
-const HONOURS=["Bhaktivedanta Sevā Ratna Puraskār","Bhaktivedanta Vidyā Gaurav Sammān","Bhaktivedanta Yuva Pratibhā Puraskār","Bhaktivedanta Gaurav Puraskār","Bhaktivedanta Preraṇā Puraskār","Bhaktivedanta Vibhūti Sammān"];
+const HONOURS=["Bhaktivedanta Sevā Ratna Puraskār","Bhaktivedanta Vidyā Gaurav Sammān","Bhaktivedanta Yuva Pratibhā Puraskār","Bhaktivedanta Utkarṣa Puraskār","Bhaktivedanta Preraṇā Puraskār","Bhaktivedanta Vibhūti Sammān"];
 const STATUSES=["new","selected","paid","approved","declined"];
 const SLABEL={new:"new",selected:"selected · awaiting payment",paid:"paid",approved:"certificate issued",declined:"declined"};
 const SSHORT={new:"new",selected:"selected",paid:"paid",approved:"issued",declined:"declined"};
@@ -679,8 +679,8 @@ function startDemo(){
   const d=(dd,mo=m)=>new Date(y,mo,dd,11,30).toISOString();
   const P=[['E-Certificate',499],['Hardbound',1499],['Feature Film',1999],['Trophy',2999],['Sammān Samāroh',9999]];
   const people=[['Smt.','Sarojini Das','School teacher','Cuttack, Odisha','Bhaktivedanta Vidyā Gaurav Sammān',3,'paid'],['Dr.','Bikash Nayak','Rural physician','Koraput, Odisha','Bhaktivedanta Sevā Ratna Puraskār',4,'approved'],
-    ['Shri','Manoj Pattnaik','Runs a free kitchen','Puri, Odisha','Bhaktivedanta Sevā Ratna Puraskār',3,'approved'],['Ms.','Ananya Mishra','Odissi dancer','Bhubaneswar, Odisha','Bhaktivedanta Gaurav Puraskār',2,'paid'],
-    ['Mr.','Rohit Sahu','Founder, solar startup','Sambalpur, Odisha','Bhaktivedanta Gaurav Puraskār',1,'approved'],['Smt.','Kamala Behera','Self-help group leader','Balasore, Odisha','Bhaktivedanta Preraṇā Puraskār',0,'paid'],
+    ['Shri','Manoj Pattnaik','Runs a free kitchen','Puri, Odisha','Bhaktivedanta Sevā Ratna Puraskār',3,'approved'],['Ms.','Ananya Mishra','Odissi dancer','Bhubaneswar, Odisha','Bhaktivedanta Utkarṣa Puraskār',2,'paid'],
+    ['Mr.','Rohit Sahu','Founder, solar startup','Sambalpur, Odisha','Bhaktivedanta Utkarṣa Puraskār',1,'approved'],['Smt.','Kamala Behera','Self-help group leader','Balasore, Odisha','Bhaktivedanta Preraṇā Puraskār',0,'paid'],
     ['Shri','Gopal Rath','Retired headmaster, 40 yrs','Berhampur, Odisha','Bhaktivedanta Vibhūti Sammān',3,'approved'],['Ms.','Priya Jena','Animal rescue volunteer','Bhubaneswar, Odisha','Bhaktivedanta Sevā Ratna Puraskār',0,'selected'],
     ['Mr.','Subrat Das','Youth kīrtana leader','Rourkela, Odisha','Bhaktivedanta Preraṇā Puraskār',1,'new'],['Dr.','Lipika Mohanty','Author & columnist','Cuttack, Odisha','Bhaktivedanta Vidyā Gaurav Sammān',2,'declined']];
   NOMS=people.map((p,i)=>({ref:'BVA'+(0xA1B2C3+i*7919).toString(16).toUpperCase().slice(-6),title:p[0],name:p[1],profession:p[2],city:p[3],category:p[4],package:P[p[5]][0],amount:P[p[5]][1]+(i===2?1499:0),add_film:i===2,

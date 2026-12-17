@@ -34,7 +34,7 @@
   const P = {
     e: 'E-Certificate, ₹499: a verifiable e-certificate and e-letter, ready to download the moment payment is confirmed',
     h: 'Hardbound, ₹1,499: a hardbound certificate and award letter, couriered to you',
-    f: 'Feature Film, ₹1,999: a 2–3 minute film on your life and work, written by our team from your story, ready in 5–7 days (or add a film to any package for ₹1,499)',
+    f: 'Feature Film, ₹1,999: a 2–3 minute film on your life and work, written by our team from your story, ready in 5–7 days and also featured on our Instagram, Facebook and website (or add a film to any package for ₹1,499)',
     t: 'Trophy, ₹2,999: the Lotus Arch trophy, medal, hardbound certificate and a Bhagavad-gītā, delivered home',
     s: 'Sammān Samāroh, ₹9,999: honoured on stage in the city of your choice, with a 2-minute address, trophy, medal, hardbound certificate, Bhagavad-gītā and event photographs',
   };
@@ -43,7 +43,7 @@
     seva: ['Bhaktivedanta Sevā Ratna Puraskār', 'for social workers, volunteers, NGO leaders and those who feed, heal and serve'],
     vidya: ['Bhaktivedanta Vidyā Gaurav Sammān', 'for teachers, professors, scholars and writers who spread knowledge and values'],
     yuva: ['Bhaktivedanta Yuva Pratibhā Puraskār', 'for young achievers under 30'],
-    gaurav: ['Bhaktivedanta Gaurav Puraskār', 'for excellence in a profession, enterprise, art or culture, built with integrity'],
+    gaurav: ['Bhaktivedanta Utkarṣa Puraskār', 'for excellence in a profession, enterprise, art or culture, built with integrity'],
     prerana: ['Bhaktivedanta Preraṇā Puraskār', 'for those who inspire others: mentors, value educators and women leading change'],
     vibhuti: ['Bhaktivedanta Vibhūti Sammān', 'for a lifetime of contribution'],
   };
@@ -166,7 +166,7 @@
     { id: 'hardbound', k: [['hardbound', 6], ['hard copy', 6], ['hardcopy', 6], ['printed certificate', 6], ['physical certificate', 6], ['frame', 3], ['1499', 5], ['1,499', 5], ['letter', 2]], topic: 'hardbound',
       a: [`${P.h}, with the e-certificate included. It arrives by courier in 7–12 working days, with tracking on WhatsApp.`] },
     { id: 'film', k: [['film', 6], ['video', 5], ['documentary', 6], ['movie', 4], ['reel', 4], ['1999', 5], ['1,999', 5], ['फिल्म', 6], ['वीडियो', 5]], topic: 'film',
-      a: [`${P.f}. It\'s yours to share on WhatsApp, Instagram and YouTube: a beautiful way for family and followers to see the work.`, 'The Feature Film is a 2–3 minute cinematic film on the honoree\'s life and work, with narration, music and their photos, written by our team from the story. ₹1,999 on its own (with the e-certificate), or ₹1,499 added to any package; ready in 5–7 days.'] },
+      a: [`${P.f}. It\'s yours to share on WhatsApp, Instagram and YouTube: a beautiful way for family and followers to see the work.`, 'The Feature Film is a 2–3 minute cinematic film on the honoree\'s life and work, with narration, music and their photos, written by our team from the story. ₹1,999 on its own (with the e-certificate), or ₹1,499 added to any package; ready in 5–7 days. We also feature it on our Instagram, Facebook and website.'] },
     { id: 'trophy', k: [['trophy', 6], ['trophies', 6], ['award shield', 5], ['memento', 5], ['momento', 5], ['shield', 4], ['2999', 5], ['2,999', 5], ['ट्रॉफी', 6], ['ट्रॉफ़ी', 6], ['lotus arch', 6]], topic: 'trophy',
       a: [`${P.t}. The Lotus Arch is a gold-mirror arch on a teak base, with Śrīla Prabhupāda's portrait and the honoree's name in gold. It arrives by courier in 7–12 working days.`],
       hi: ['ट्रॉफ़ी पैकेज ₹2,999: लोटस आर्च ट्रॉफ़ी (टीक बेस पर सुनहरा आर्च, नाम सोने के अक्षरों में), मेडल, हार्डबाउंड प्रमाणपत्र और भगवद्-गीता, घर तक कूरियर, 7–12 कार्यदिवस में।'], c: ['What is the Samāroh?', 'How do I pay?'] },
@@ -221,7 +221,7 @@
     { id: 'h_seva', k: [['seva ratna', 7], ['sewa ratna', 7]], a: [`The ${hon('seva')}. It honours people who give their time and heart to others: running a free kitchen, a clinic, a shelter, or years of quiet volunteering.`] },
     { id: 'h_vidya', k: [['vidya gaurav', 7], ['vidya', 4]], a: [`The ${hon('vidya')}. It suits teachers at any level, from village schools to universities, as well as researchers, writers and those who spread values through knowledge.`] },
     { id: 'h_yuva', k: [['yuva pratibha', 7], ['yuva', 4], ['pratibha', 3]], a: [`The ${hon('yuva')}. It celebrates young people who already serve or excel: in studies, sport, art, enterprise or community work.`] },
-    { id: 'h_gaurav', k: [['gaurav puraskar', 7]], a: [`The ${hon('gaurav')}. It is for professionals, entrepreneurs, artists and craftspeople whose excellence is built on integrity.`] },
+    { id: 'h_gaurav', k: [['utkars', 7], ['utkarsh puraskar', 8], ['excellence award', 6], ['gaurav puraskar', 6]], a: [`The ${hon('gaurav')}. It is for professionals, entrepreneurs, artists and craftspeople whose excellence is built on integrity.`] },
     { id: 'h_prerana', k: [['prerana', 6], ['preran', 6], ['inspire', 3]], a: [`The ${hon('prerana')}. It honours those whose example lifts others: spiritual and value educators, mentors and coaches, and women leading change.`] },
     { id: 'h_vibhuti', k: [['vibhuti', 7], ['lifetime', 5], ['lifetime achievement', 7]], a: [`The ${hon('vibhuti')}. It is our highest honour, for eminent personalities and elders whose whole life has been a contribution.`] },
 
