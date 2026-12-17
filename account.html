@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://nygsftbcfhwblcfuucdx.supabase.co wss://nygsftbcfhwblcfuucdx.supabase.co https://api.pwnedpasswords.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://nygsftbcfhwblcfuucdx.supabase.co wss://nygsftbcfhwblcfuucdx.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#2a070b">
@@ -139,6 +139,19 @@ form{margin-top:22px;display:grid;gap:14px}
 .hint b{font-weight:600}
 .hint .br.bad{color:var(--bad)}.hint .br.good{color:var(--ok)}
 
+/* Google */
+.btn-google{background:#fff;color:#1f1f1f;border:1px solid #dadce0;font-weight:600}
+.btn-google:hover{background:#f8f9fa;border-color:#c6c9cc}
+.btn-google svg{width:19px;height:19px;flex:none}
+.tip{font-size:13px;color:var(--ink-2);text-align:center;line-height:1.5}
+.help{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--ink-2)}
+.help summary{cursor:pointer;font-weight:600;color:var(--maroon);list-style:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.help summary::-webkit-details-marker{display:none}
+.help summary:after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+.help[open] summary:after{transform:rotate(-135deg) translateY(-2px)}
+.help ul{margin:12px 0 0 18px;display:grid;gap:6px}
+.help a{color:var(--maroon);font-weight:600}
+.legal a{color:var(--maroon)}
 /* code boxes */
 .code{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:6px}
 .code input{min-width:0;width:100%;height:60px;text-align:center;font:600 28px/1 'Cormorant Garamond',serif;color:var(--maroon);border:1px solid var(--line);border-radius:13px;background:#fff;outline:none;caret-color:var(--gold-3);transition:border-color .2s,box-shadow .25s,transform .2s}
@@ -244,7 +257,7 @@ body.member .card:before{display:none}
     </ul>
     <div class="trust">
       <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Encrypted sessions</span>
-      <span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Breached-password screening</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>No password to forget or leak</span>
     </div>
   </section>
 
@@ -254,94 +267,40 @@ body.member .card:before{display:none}
       <!-- loading -->
       <div class="view" data-view="loading"><div class="skel"></div><div class="skel" style="margin-top:12px"></div><div class="skel" style="margin-top:12px;height:54px"></div></div>
 
-      <!-- sign in / create account -->
+      <!-- one door: sign in or create an account, no password -->
       <div class="view" data-view="auth" hidden>
-        <div class="tabs" id="tabs" role="tablist" data-at="signin">
-          <span class="pill" aria-hidden="true"></span>
-          <button type="button" role="tab" id="tabIn" aria-selected="true" aria-controls="paneIn">Sign in</button>
-          <button type="button" role="tab" id="tabUp" aria-selected="false" aria-controls="paneUp">Create account</button>
-        </div>
-
-        <div id="paneIn" role="tabpanel" aria-labelledby="tabIn">
-          <h2>Welcome back</h2>
-          <p class="sub">Sign in with your email and password.</p>
-          <form id="fIn" novalidate>
-            <div class="f"><input id="inEmail" type="email" name="email" placeholder=" " autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required><label for="inEmail">Email</label></div>
-            <div class="f pw"><input id="inPass" type="password" name="password" placeholder=" " autocomplete="current-password" required><label for="inPass">Password</label>
-              <button type="button" class="eye" aria-label="Show password" data-eye="inPass"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-            <div class="row"><span class="caps" id="capsIn" hidden>⇪ Caps Lock is on</span><span></span><button type="button" class="lnk" data-go="forgot">Forgot password?</button></div>
-            <div class="msg" id="mIn" role="alert"></div>
-            <button class="btn btn-gold" id="bIn" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Sign in</span></button>
-            <div class="or">or</div>
-            <button class="btn btn-ghost" id="bCode" type="button"><span class="spin" aria-hidden="true"></span><span class="t">Email me a one-time code</span></button>
-          </form>
-        </div>
-
-        <div id="paneUp" role="tabpanel" aria-labelledby="tabUp" hidden>
-          <h2>Create your account</h2>
-          <p class="sub">It's free, and takes less than a minute.</p>
-          <form id="fUp" novalidate>
-            <div class="f"><input id="upName" type="text" name="name" placeholder=" " autocomplete="name" maxlength="120" required><label for="upName">Full name</label></div>
-            <div class="f"><input id="upEmail" type="email" name="email" placeholder=" " autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required><label for="upEmail">Email</label></div>
-            <div class="f pw"><input id="upPass" type="password" name="new-password" placeholder=" " autocomplete="new-password" minlength="10" required><label for="upPass">Choose a password</label>
-              <button type="button" class="eye" aria-label="Show password" data-eye="upPass"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-            <div class="meter" id="upMeter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <div class="hint"><span id="upHint">At least 10 characters. A short phrase works well.</span><span class="br" id="upBreach"></span></div>
-            <span class="caps" id="capsUp" hidden>⇪ Caps Lock is on</span>
-            <div class="msg" id="mUp" role="alert"></div>
-            <button class="btn btn-gold" id="bUp" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Create account</span></button>
-          </form>
-          <p class="legal">By creating an account you agree to be contacted about your nominations. We never sell or share your details.</p>
-        </div>
+        <h2>Welcome</h2>
+        <p class="sub">Sign in or create your account. No password needed.</p>
+        <div class="msg" id="mIn" role="alert" style="margin-top:16px"></div>
+        <button class="btn btn-google" id="bGoogle" type="button" style="margin-top:22px" hidden><span class="spin" aria-hidden="true"></span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span class="t">Continue with Google</span></button>
+        <div class="or" id="orG" style="margin-top:16px" hidden>or</div>
+        <form id="fIn" novalidate>
+          <div class="f"><input id="inEmail" type="email" name="email" placeholder=" " autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required><label for="inEmail">Email address</label></div>
+          <button class="btn btn-gold" id="bIn" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Continue with email</span></button>
+        </form>
+        <p class="legal">We'll email you a 6-digit code. New here? Your account is created the moment you enter it. By continuing you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
       </div>
 
-      <!-- one-time code -->
+      <!-- the 6-digit code -->
       <div class="view" data-view="code" hidden>
-        <h2 id="codeTitle">Check your email</h2>
-        <p class="sub" id="codeSub">Enter the 6-digit code we sent, or tap the button in the email.</p>
+        <h2>Check your email</h2>
+        <p class="sub">Enter the 6-digit code we sent to</p>
         <span class="mail" id="codeMail"></span>
         <form id="fCode" novalidate>
           <div class="code" id="codeBoxes" role="group" aria-label="6-digit code">
             <input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
           </div>
           <div class="msg" id="mCode" role="alert"></div>
-          <button class="btn btn-gold" id="bVerify" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Verify and continue</span></button>
+          <button class="btn btn-gold" id="bVerify" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Continue</span></button>
+          <p class="tip">Or tap the button in the email. If you open it on this device, this page continues by itself.</p>
           <div class="row"><button type="button" class="lnk" data-go="auth">Use a different email</button><button type="button" class="lnk" id="bResend">Resend code</button></div>
         </form>
-      </div>
-
-      <!-- forgot password -->
-      <div class="view" data-view="forgot" hidden>
-        <h2>Reset your password</h2>
-        <p class="sub">Enter your email and we'll send you a secure link to choose a new one.</p>
-        <form id="fForgot" novalidate>
-          <div class="f"><input id="fgEmail" type="email" placeholder=" " autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required><label for="fgEmail">Email</label></div>
-          <div class="msg" id="mForgot" role="alert"></div>
-          <button class="btn btn-gold" id="bForgot" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Send reset link</span></button>
-          <div class="center"><button type="button" class="lnk" data-go="auth">← Back to sign in</button></div>
-        </form>
-      </div>
-
-      <!-- generic "sent" / done -->
-      <div class="view center" data-view="sent" hidden>
-        <svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg>
-        <h2 id="sentTitle">Check your inbox</h2>
-        <p class="sub" id="sentSub"></p>
-        <div style="margin-top:22px"><button type="button" class="btn btn-ghost" data-go="auth">Back to sign in</button></div>
-      </div>
-
-      <!-- choose a new password (after a reset link) -->
-      <div class="view" data-view="reset" hidden>
-        <h2>Choose a new password</h2>
-        <p class="sub">You're signed in securely. Pick a new password to finish.</p>
-        <form id="fReset" novalidate>
-          <div class="f pw"><input id="rsPass" type="password" placeholder=" " autocomplete="new-password" minlength="10" required><label for="rsPass">New password</label>
-            <button type="button" class="eye" aria-label="Show password" data-eye="rsPass"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-          <div class="meter" id="rsMeter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="hint"><span id="rsHint">At least 10 characters.</span><span class="br" id="rsBreach"></span></div>
-          <div class="msg" id="mReset" role="alert"></div>
-          <button class="btn btn-gold" id="bReset" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Save new password</span></button>
-        </form>
+        <details class="help"><summary>Didn't get the email?</summary>
+          <ul><li>It can take up to a minute. Look in <b>Spam</b> and <b>Promotions</b> too; the sender is Bhaktivedanta Awards.</li>
+          <li>Check the address above. If it's wrong, tap <i>Use a different email</i>.</li>
+          <li>Tap <i>Resend code</i>. Only the newest code works.</li>
+          <li>Still nothing? WhatsApp us at <a href="https://wa.me/917735315201" target="_blank" rel="noopener">+91 77353 15201</a> and we'll help.</li></ul>
+        </details>
       </div>
 
       <!-- member area -->
@@ -386,16 +345,8 @@ body.member .card:before{display:none}
 
         <div class="panel" data-panel="security" hidden>
           <div class="box">
-            <h3>Change password</h3>
-            <p class="d">Choose a password you don't use anywhere else.</p>
-            <form id="fPw" novalidate>
-              <div class="f pw"><input id="pwNew" type="password" placeholder=" " autocomplete="new-password" minlength="10"><label for="pwNew">New password</label>
-                <button type="button" class="eye" aria-label="Show password" data-eye="pwNew"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-              <div class="meter" id="pwMeter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-              <div class="hint"><span id="pwHint">At least 10 characters.</span><span class="br" id="pwBreach"></span></div>
-              <div class="msg" id="mPw" role="alert"></div>
-              <div class="actions"><button class="btn btn-gold" id="bPw" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Update password</span></button></div>
-            </form>
+            <h3>How you sign in</h3>
+            <p class="d" id="howIn">With a one-time code sent to your email. There's no password to remember, forget or leak.</p>
           </div>
           <div class="box">
             <h3>Sessions</h3>
@@ -423,11 +374,12 @@ body.member .card:before{display:none}
 (() => {
 'use strict';
 const API = 'https://nygsftbcfhwblcfuucdx.supabase.co', KEY = 'sb_publishable_AgzHslvNbo4YnW1mOzXpKA_pxZSusMx';
-const RET = location.origin + location.pathname;                     // every email link comes back to this page
+const RET = location.origin + location.pathname;                     // every email link and Google comes back to this page
 const sb = window.supabase.createClient(API, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 const $ = id => document.getElementById(id);
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const state = { email: '', codeMode: 'signin', resendAt: 0, view: 'loading', user: null };
+const HOVER = matchMedia('(hover:hover)').matches;
+const state = { email: '', resendAt: 0, view: 'loading', user: null, google: false, opening: false };
 
 /* ---------- views with a smooth height morph ---------- */
 const views = $('views');
@@ -444,27 +396,10 @@ async function show(name, focus = true) {
     setTimeout(() => { views.style.height = ''; }, 400);
   }
   next.style.animation = 'none'; next.offsetHeight; next.style.animation = '';
-  if (focus) { const f = next.querySelector('input:not([type=hidden]):not([hidden]), h2, h1'); if (f && f.tagName === 'INPUT' && matchMedia('(hover:hover)').matches) f.focus({ preventScroll: true }); }
+  if (focus && HOVER) { const f = next.querySelector('input'); if (f) f.focus({ preventScroll: true }); }
   scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
 }
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); clearMsgs(); show(g.dataset.go); } });
-
-/* ---------- tabs ---------- */
-function tab(which) {
-  const up = which === 'signup';
-  $('tabs').dataset.at = up ? 'signup' : 'signin';
-  $('tabIn').setAttribute('aria-selected', !up); $('tabUp').setAttribute('aria-selected', up);
-  const h0 = views.offsetHeight;
-  $('paneIn').hidden = up; $('paneUp').hidden = !up;
-  const pane = up ? $('paneUp') : $('paneIn'); pane.style.animation = 'none'; pane.offsetHeight; pane.style.animation = 'viewIn .38s cubic-bezier(.16,1,.3,1) both';
-  if (!REDUCE) { const h1 = views.offsetHeight; views.style.height = h0 + 'px'; views.offsetHeight; views.style.height = h1 + 'px'; setTimeout(() => views.style.height = '', 400); }
-  // carry the email across
-  if (up && !$('upEmail').value) $('upEmail').value = $('inEmail').value; if (!up && !$('inEmail').value) $('inEmail').value = $('upEmail').value;
-  clearMsgs(); if (matchMedia('(hover:hover)').matches) (up ? $('upName') : $('inEmail')).focus({ preventScroll: true });
-  history.replaceState(null, '', up ? '#create' : location.pathname + location.search);
-}
-$('tabIn').onclick = () => tab('signin'); $('tabUp').onclick = () => tab('signup');
-$('tabs').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { tab($('tabs').dataset.at === 'signin' ? 'signup' : 'signin'); (($('tabs').dataset.at === 'signin') ? $('tabIn') : $('tabUp')).focus(); } });
 
 /* ---------- small helpers ---------- */
 function msg(id, text, kind = 'err') { const m = $(id); m.className = 'msg show ' + kind; m.textContent = text; if (kind === 'err' && !REDUCE) { const f = m.closest('form'); if (f) { f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake'); } } }
@@ -472,217 +407,133 @@ function clearMsgs() { document.querySelectorAll('.msg').forEach(m => { m.classN
 function busy(btn, on) { btn.classList.toggle('busy', on); btn.disabled = on; }
 const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const bad = (input, id, text) => { input.setAttribute('aria-invalid', 'true'); input.focus(); msg(id, text); return false; };
-document.querySelectorAll('[data-eye]').forEach(b => b.addEventListener('click', () => {
-  const i = $(b.dataset.eye), show = i.type === 'password'; i.type = show ? 'text' : 'password';
-  b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-  b.innerHTML = show ? '<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-  i.focus();
-}));
-function caps(input, flag) { const f = e => { if (e.getModifierState) $(flag).hidden = !e.getModifierState('CapsLock'); }; input.addEventListener('keydown', f); input.addEventListener('keyup', f); input.addEventListener('blur', () => $(flag).hidden = true); }
-caps($('inPass'), 'capsIn'); caps($('upPass'), 'capsUp');
 function friendly(err, fallback) {
   const m = (err && (err.message || '')) + '';
-  if (err && (err.status === 429 || /rate limit|too many/i.test(m))) return 'Too many attempts just now. Please wait a minute and try again.';
-  if (/network|fetch/i.test(m)) return 'We couldn\'t reach the server. Check your internet connection and try again.';
-  if (/weak|pwned|leaked|compromised/i.test(m)) return 'That password is too easy to guess or has appeared in a data breach. Please choose another.';
-  if (/expired|invalid.*(otp|token)|token.*(expired|invalid)/i.test(m)) return 'That code has expired or is not correct. Request a new one and try again.';
+  if (err && (err.status === 429 || /rate limit|too many|security purposes/i.test(m)))
+    return 'We\'ve just sent you an email. Please wait a minute before asking for another' + (state.google ? ', or continue with Google.' : '.');
+  if (/network|fetch|load failed/i.test(m)) return 'We couldn\'t reach the server. Check your internet connection and try again.';
+  if (/expired|invalid.*(otp|token)|token.*(expired|invalid)|not found/i.test(m)) return 'That code has expired or isn\'t correct. Use the newest email, or tap Resend code.';
   return fallback;
 }
 
-/* ---------- password strength + breach screening (k-anonymity: only 5 characters of a hash ever leave this device) ---------- */
-const COMMON = /^(password|passw0rd|qwerty|abc123|letmein|welcome|admin|iloveyou|monkey|dragon|sunshine|krishna|harekrishna|india|bharat|jaishreeram|om namah|12345|123456|1234567|12345678|123456789|111111|000000)/i;
-function strength(pw, ctx = []) {
-  if (!pw) return { s: 0, tip: '' };
-  let pool = 0; if (/[a-z]/.test(pw)) pool += 26; if (/[A-Z]/.test(pw)) pool += 26; if (/\d/.test(pw)) pool += 10; if (/[^A-Za-z0-9]/.test(pw)) pool += 33;
-  let bits = pw.length * Math.log2(Math.max(pool, 1));
-  if (/(.)\1{2,}/.test(pw)) bits -= 12; if (/(?:0123|1234|2345|3456|4567|5678|6789|abcd|bcde|cdef|qwer|asdf|zxcv)/i.test(pw)) bits -= 14;
-  if (COMMON.test(pw.replace(/[^a-z0-9 ]/gi, ''))) bits -= 30;
-  for (const c of ctx) if (c && c.length >= 3 && pw.toLowerCase().includes(c.toLowerCase())) bits -= 20;
-  const s = pw.length < 10 ? 1 : bits < 45 ? 1 : bits < 60 ? 2 : bits < 80 ? 3 : 4;
-  const tip = pw.length < 10 ? `${10 - pw.length} more character${pw.length === 9 ? '' : 's'} needed.` : s < 3 ? 'Add a few more words or mix in numbers and symbols.' : s === 3 ? 'Good password.' : 'Excellent password.';
-  return { s, tip };
-}
-const breachCache = new Map();
-async function breached(pw) {
-  if (breachCache.has(pw)) return breachCache.get(pw);
-  const d = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(pw));
-  const hex = [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-  const r = await fetch('https://api.pwnedpasswords.com/range/' + hex.slice(0, 5), { headers: { 'Add-Padding': 'true' }, referrerPolicy: 'no-referrer' });
-  if (!r.ok) throw new Error('hibp');
-  const hit = (await r.text()).split('\n').some(l => { const [suf, n] = l.trim().split(':'); return suf === hex.slice(5) && +n > 0; });
-  breachCache.set(pw, hit); return hit;
-}
-function wireStrength(input, meter, hint, br, ctx) {
-  let t = 0; const st = { ok: false, breached: false };
-  input.addEventListener('input', () => {
-    const v = input.value, r = strength(v, ctx());
-    $(meter).dataset.s = v ? r.s : 0; $(hint).textContent = v ? r.tip : 'At least 10 characters. A short phrase works well.';
-    st.ok = v.length >= 10 && r.s >= 2; st.breached = false; $(br).textContent = ''; $(br).className = 'br';
-    clearTimeout(t); if (v.length < 10) return;
-    t = setTimeout(async () => {
-      $(br).textContent = 'Checking…';
-      try { const hit = await breached(v); if (input.value !== v) return; st.breached = hit;
-        $(br).textContent = hit ? 'Found in a data breach' : '✓ Not in known breaches'; $(br).className = 'br ' + (hit ? 'bad' : 'good'); }
-      catch (_) { $(br).textContent = ''; }
-    }, 450);
-  });
-  return st;
-}
-const upPw = wireStrength($('upPass'), 'upMeter', 'upHint', 'upBreach', () => [$('upEmail').value.split('@')[0], ...$('upName').value.split(/\s+/)]);
-const rsPw = wireStrength($('rsPass'), 'rsMeter', 'rsHint', 'rsBreach', () => [state.email.split('@')[0]]);
-const chPw = wireStrength($('pwNew'), 'pwMeter', 'pwHint', 'pwBreach', () => [state.email.split('@')[0]]);
-async function pwGate(input, st, msgId) {
-  if (input.value.length < 10) return bad(input, msgId, 'Please use at least 10 characters.');
-  if (!st.ok) return bad(input, msgId, 'That password is easy to guess. Add a few more words, numbers or symbols.');
-  try { if (await breached(input.value)) return bad(input, msgId, 'This password has appeared in a known data breach, so it isn\'t safe. Please choose a different one.'); } catch (_) {}
-  return true;
-}
+/* ---------- Google: the button appears only once Google sign-in is switched on in Supabase ---------- */
+fetch(API + '/auth/v1/settings', { headers: { apikey: KEY } }).then(r => r.json()).then(s => {
+  state.google = !!(s && s.external && s.external.google);
+  $('bGoogle').hidden = $('orG').hidden = !state.google;
+  $('fIn').style.marginTop = state.google ? '16px' : '';
+}).catch(() => {});
+$('bGoogle').addEventListener('click', async () => {
+  clearMsgs(); busy($('bGoogle'), true);
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: RET, queryParams: { prompt: 'select_account' } } });
+  if (error) { busy($('bGoogle'), false); msg('mIn', friendly(error, 'Google sign-in didn\'t start. Please try again, or continue with email.')); }
+});
 
-/* ---------- sign in ---------- */
+/* ---------- email: one door for new and returning members ---------- */
+async function sendCode(email) {
+  return sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: RET } });
+}
 $('fIn').addEventListener('submit', async e => {
   e.preventDefault(); clearMsgs();
-  const email = $('inEmail').value.trim().toLowerCase(), password = $('inPass').value;
-  if (!validEmail(email)) return bad($('inEmail'), 'mIn', 'Please enter a valid email address.');
-  if (!password) return bad($('inPass'), 'mIn', 'Please enter your password.');
+  const email = $('inEmail').value.trim().toLowerCase();
+  if (!validEmail(email)) return bad($('inEmail'), 'mIn', 'Please enter a valid email address, like name@gmail.com.');
   busy($('bIn'), true);
-  const { error } = await sb.auth.signInWithPassword({ email, password });
+  const { error } = await sendCode(email);
   busy($('bIn'), false);
-  if (!error) return;                                   // onAuthStateChange opens the member area
-  if (/confirm/i.test(error.message)) { state.email = email; await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: RET } }).catch(() => {}); return openCode('signup', 'Verify your email first', 'Your account is almost ready. Enter the 6-digit code we just sent, or tap the button in the email.'); }
-  msg('mIn', friendly(error, 'That email and password don\'t match. Try again, or sign in with a one-time code.'));
-  $('inPass').select();
-});
-$('bCode').addEventListener('click', async () => {
-  clearMsgs(); const email = $('inEmail').value.trim().toLowerCase();
-  if (!validEmail(email)) return bad($('inEmail'), 'mIn', 'Enter your email above first, then tap "Email me a one-time code".');
-  busy($('bCode'), true); state.email = email;
-  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: RET } });
-  busy($('bCode'), false);
-  if (error && (error.status === 429 || /rate/i.test(error.message))) return msg('mIn', friendly(error));
-  openCode('signin', 'Check your email', 'If an account exists for this email, we\'ve sent a 6-digit code. Enter it below, or tap the button in the email.');
+  if (error) return msg('mIn', friendly(error, 'We couldn\'t send the code just now. Please try again in a moment.'));
+  state.email = email; try { localStorage.setItem('bva_last_email', email); } catch (_) {}
+  openCode();
 });
 
-/* ---------- create account ---------- */
-$('fUp').addEventListener('submit', async e => {
-  e.preventDefault(); clearMsgs();
-  const name = $('upName').value.trim().replace(/\s+/g, ' '), email = $('upEmail').value.trim().toLowerCase(), password = $('upPass').value;
-  if (name.length < 2) return bad($('upName'), 'mUp', 'Please enter your full name.');
-  if (!validEmail(email)) return bad($('upEmail'), 'mUp', 'Please enter a valid email address.');
-  busy($('bUp'), true);
-  if (!(await pwGate($('upPass'), upPw, 'mUp'))) return busy($('bUp'), false);
-  const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name }, emailRedirectTo: RET } });
-  busy($('bUp'), false);
-  if (error) return msg('mUp', friendly(error, /registered|exists/i.test(error.message) ? 'An account with this email already exists. Try signing in instead.' : 'We couldn\'t create the account just now. Please try again.'));
-  if (data.session) return;                             // email confirmation is off: already signed in
-  state.email = email;
-  openCode('signup', 'Verify your email', 'We sent a 6-digit code to confirm it\'s really you. Enter it below, or tap the button in the email.');
-});
-
-/* ---------- one-time code ---------- */
+/* ---------- the 6-digit code ---------- */
 const boxes = [...$('codeBoxes').querySelectorAll('input')];
-function codeVal() { return boxes.map(b => b.value).join(''); }
-function setCode(s) { const d = (s.match(/\d/g) || []).slice(0, 6); boxes.forEach((b, i) => { b.value = d[i] || ''; b.classList.toggle('filled', !!b.value); }); (boxes[Math.min(d.length, 5)]).focus(); if (d.length === 6) $('fCode').requestSubmit(); }
+const codeVal = () => boxes.map(b => b.value).join('');
+const clearBoxes = () => boxes.forEach(b => { b.value = ''; b.classList.remove('filled'); });
+function setCode(s) { const d = (s.match(/\d/g) || []).slice(0, 6); boxes.forEach((b, i) => { b.value = d[i] || ''; b.classList.toggle('filled', !!b.value); }); boxes[Math.min(d.length, 5)].focus(); if (d.length === 6) $('fCode').requestSubmit(); }
 boxes.forEach((b, i) => {
-  b.addEventListener('input', () => { if (b.value.length > 1) return setCode(codeVal()); b.value = b.value.replace(/\D/g, ''); b.classList.toggle('filled', !!b.value); if (b.value && i < 5) boxes[i + 1].focus(); if (codeVal().length === 6) $('fCode').requestSubmit(); });
+  b.addEventListener('input', () => { if (b.value.length > 1) return setCode(b.value + boxes.slice(i + 1).map(x => x.value).join('')); b.value = b.value.replace(/\D/g, ''); b.classList.toggle('filled', !!b.value); if (b.value && i < 5) boxes[i + 1].focus(); if (codeVal().length === 6) $('fCode').requestSubmit(); });
   b.addEventListener('keydown', e => { if (e.key === 'Backspace' && !b.value && i) { boxes[i - 1].value = ''; boxes[i - 1].classList.remove('filled'); boxes[i - 1].focus(); } if (e.key === 'ArrowLeft' && i) boxes[i - 1].focus(); if (e.key === 'ArrowRight' && i < 5) boxes[i + 1].focus(); });
   b.addEventListener('paste', e => { e.preventDefault(); setCode((e.clipboardData || window.clipboardData).getData('text')); });
   b.addEventListener('focus', () => b.select());
 });
-function openCode(mode, title, sub) {
-  state.codeMode = mode; $('codeTitle').textContent = title; $('codeSub').textContent = sub; $('codeMail').textContent = '✉ ' + state.email;
-  boxes.forEach(b => { b.value = ''; b.classList.remove('filled'); }); state.resendAt = Date.now() + 60000; tickResend();
-  show('code').then(() => matchMedia('(hover:hover)').matches && boxes[0].focus());
+function openCode() {
+  $('codeMail').textContent = '✉ ' + state.email; clearBoxes();
+  state.resendAt = Date.now() + 60000; tickResend();
+  show('code').then(() => HOVER && boxes[0].focus());
 }
 function tickResend() { const s = Math.ceil((state.resendAt - Date.now()) / 1000); const b = $('bResend'); if (s > 0) { b.disabled = true; b.textContent = `Resend in ${s}s`; setTimeout(tickResend, 1000); } else { b.disabled = false; b.textContent = 'Resend code'; } }
 $('bResend').addEventListener('click', async () => {
-  clearMsgs(); const email = state.email;
-  const { error } = state.codeMode === 'signup' ? await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: RET } }) : await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: RET } });
-  if (error && (error.status === 429 || /rate/i.test(error.message))) return msg('mCode', friendly(error));
-  msg('mCode', 'A new code is on its way.', 'ok'); state.resendAt = Date.now() + 60000; tickResend();
+  clearMsgs(); $('bResend').disabled = true;
+  const { error } = await sendCode(state.email);
+  if (error) { $('bResend').disabled = false; return msg('mCode', friendly(error, 'We couldn\'t resend just now. Please try again in a moment.')); }
+  clearBoxes(); msg('mCode', 'A new code is on its way. Only the newest code works.', 'ok'); state.resendAt = Date.now() + 60000; tickResend();
 });
+let verifying = false;
 $('fCode').addEventListener('submit', async e => {
-  e.preventDefault(); clearMsgs(); const token = codeVal();
+  e.preventDefault(); if (verifying) return; clearMsgs(); const token = codeVal();
   if (token.length !== 6) { msg('mCode', 'Please enter all 6 digits.'); return boxes[Math.min(token.length, 5)].focus(); }
-  busy($('bVerify'), true);
+  verifying = true; busy($('bVerify'), true);
   let { error } = await sb.auth.verifyOtp({ email: state.email, token, type: 'email' });
-  if (error && state.codeMode === 'signup') ({ error } = await sb.auth.verifyOtp({ email: state.email, token, type: 'signup' }));
-  busy($('bVerify'), false);
-  if (error) { msg('mCode', friendly(error, 'That code isn\'t right. Check the latest email and try again.')); boxes.forEach(b => { b.value = ''; b.classList.remove('filled'); }); boxes[0].focus(); }
+  if (error && !/rate|too many/i.test(error.message)) ({ error } = await sb.auth.verifyOtp({ email: state.email, token, type: 'signup' }));
+  verifying = false; busy($('bVerify'), false);
+  if (error) { msg('mCode', friendly(error, 'That code isn\'t right. Check the newest email and try again.')); clearBoxes(); boxes[0].focus(); }
 });
-
-/* ---------- forgot / reset ---------- */
-$('fForgot').addEventListener('submit', async e => {
-  e.preventDefault(); clearMsgs(); const email = $('fgEmail').value.trim().toLowerCase();
-  if (!validEmail(email)) return bad($('fgEmail'), 'mForgot', 'Please enter a valid email address.');
-  busy($('bForgot'), true); const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: RET }); busy($('bForgot'), false);
-  if (error && (error.status === 429 || /rate/i.test(error.message))) return msg('mForgot', friendly(error));
-  $('sentTitle').textContent = 'Check your inbox'; $('sentSub').textContent = `If an account exists for ${email}, a secure reset link is on its way. It works once and expires in an hour.`;
-  show('sent');
-});
-document.querySelector('[data-view="forgot"]').addEventListener('focusin', () => { if (!$('fgEmail').value) $('fgEmail').value = $('inEmail').value; }, { once: true });
-$('fReset').addEventListener('submit', async e => {
-  e.preventDefault(); clearMsgs(); busy($('bReset'), true);
-  if (!(await pwGate($('rsPass'), rsPw, 'mReset'))) return busy($('bReset'), false);
-  const { error } = await sb.auth.updateUser({ password: $('rsPass').value }); busy($('bReset'), false);
-  if (error) return msg('mReset', friendly(error, 'We couldn\'t save the new password. Please request a new reset link.'));
-  state.recovery = false; await openProfile(); msg('mDetails', 'Your new password is saved.', 'ok');
-});
+// tapped the email button in another tab of this browser? pick the session up here too
+async function pickUp() { if (state.view !== 'code') return; const { data: { session } } = await sb.auth.getSession(); if (session) openProfile(); }
+setInterval(pickUp, 3000); addEventListener('focus', pickUp); document.addEventListener('visibilitychange', () => !document.hidden && pickUp());
 
 /* ---------- member area ---------- */
-const STATUS = { review: ['Under review', 'review'], selected: ['Selected · payment due', 'selected'], paid: ['Paid · being prepared', 'paid'], approved: ['Honoured', 'approved'], declined: ['Not selected this time', 'declined'] };
+const STATUS = { new: ['Under review', 'review'], review: ['Under review', 'review'], selected: ['Selected · payment due', 'selected'], paid: ['Paid · being prepared', 'paid'], approved: ['Honoured', 'approved'], declined: ['Not selected this time', 'declined'] };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const initials = n => (n || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '·';
-async function openProfile() {
-  const { data: { user } } = await sb.auth.getUser();          // validated with the server, not just local storage
-  if (!user) return show('auth');
-  state.user = user; state.email = user.email || '';
-  const meta = user.user_metadata || {};
-  $('pEmail').textContent = user.email; $('pVer').hidden = !user.email_confirmed_at;
-  const name0 = meta.full_name || meta.name || '';
-  $('pName').textContent = name0 ? 'Namaste, ' + name0.split(' ')[0] : 'Namaste'; $('pAv').textContent = initials(name0 || user.email);
-  $('bDelete').href = 'mailto:hello@bhaktivedantaawards.com?subject=' + encodeURIComponent('Delete my account') + '&body=' + encodeURIComponent('Please delete my Bhaktivedanta Awards account: ' + user.email);
-  await show('profile', false);
-  const [prof, noms, adm] = await Promise.all([
-    sb.from('profiles').select('full_name,phone,city').eq('id', user.id).maybeSingle(),
-    sb.rpc('my_nominations'), sb.rpc('is_admin')]);
-  const p = prof.data || {};
-  $('dName').value = p.full_name || name0; $('dPhone').value = p.phone || ''; $('dCity').value = p.city || '';
-  if (p.full_name) { $('pName').textContent = 'Namaste, ' + p.full_name.split(' ')[0]; $('pAv').textContent = initials(p.full_name); }
-  $('pAdm').hidden = $('admBox').hidden = adm.data !== true;
-  const list = noms.data || [];
-  $('noms').innerHTML = list.length ? list.map(n => {
-    const [label, cls] = STATUS[n.status] || ['In progress', 'review'];
-    const link = n.cert_id ? `<a class="go" href="certificate.html?id=${encodeURIComponent(n.cert_id)}">View certificate →</a>` : (n.status === 'selected' || n.status === 'paid') ? `<a class="go" href="./?pay=${encodeURIComponent(n.ref)}">Open your honour page →</a>` : '';
-    return `<div class="nom"><b>${esc(n.name)}</b><small>${esc((n.category || '').replace(/^Bhaktivedanta\s+/, ''))} · ${new Date(n.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · Ref ${esc(n.ref)}</small><div class="st"><span class="chip ${cls}">${label}</span>${link}</div></div>`;
-  }).join('') : `<div class="empty"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lotus"/></svg><p>No nominations with <b>${esc(user.email)}</b> yet.</p><p style="margin-top:14px"><a class="btn btn-gold" href="./#nominate" style="width:auto;padding:0 24px;height:48px">Nominate someone inspiring</a></p></div>`;
+function openTab(name) {
+  document.querySelectorAll('#seg [data-tab]').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === name));
+  document.querySelectorAll('[data-panel]').forEach(p => { const on = p.dataset.panel === name; p.hidden = !on; if (on) { p.style.animation = 'none'; p.offsetHeight; p.style.animation = ''; } });
 }
-document.getElementById('seg').addEventListener('click', e => {
-  const b = e.target.closest('[data-tab]'); if (!b) return;
-  document.querySelectorAll('#seg [data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
-  document.querySelectorAll('[data-panel]').forEach(p => { const on = p.dataset.panel === b.dataset.tab; p.hidden = !on; if (on) { p.style.animation = 'none'; p.offsetHeight; p.style.animation = ''; } });
-  clearMsgs();
-});
+async function openProfile() {
+  if (state.opening) return; state.opening = true;
+  try {
+    const { data: { user } } = await sb.auth.getUser();          // validated with the server, not just local storage
+    if (!user) return show('auth');
+    state.user = user; state.email = user.email || '';
+    const meta = user.user_metadata || {}, google = (user.app_metadata?.providers || []).includes('google');
+    $('pEmail').textContent = user.email; $('pVer').hidden = !user.email_confirmed_at;
+    $('howIn').textContent = google ? `With your Google account, or a one-time code sent to ${user.email}. There's no password to remember, forget or leak.` : `With a one-time code sent to ${user.email}. There's no password to remember, forget or leak.`;
+    const name0 = meta.full_name || meta.name || '';
+    $('pName').textContent = name0 ? 'Namaste, ' + name0.split(' ')[0] : 'Namaste 🙏'; $('pAv').textContent = initials(name0 || user.email);
+    $('bDelete').href = 'mailto:hello@bhaktivedantaawards.com?subject=' + encodeURIComponent('Delete my account') + '&body=' + encodeURIComponent('Please delete my Bhaktivedanta Awards account: ' + user.email);
+    await show('profile', false);
+    const [prof, noms, adm] = await Promise.all([
+      sb.from('profiles').select('full_name,phone,city').eq('id', user.id).maybeSingle(),
+      sb.rpc('my_nominations'), sb.rpc('is_admin')]);
+    const p = prof.data || {}, fullName = p.full_name || name0;
+    $('dName').value = fullName; $('dPhone').value = p.phone || ''; $('dCity').value = p.city || '';
+    if (fullName) { $('pName').textContent = 'Namaste, ' + fullName.split(' ')[0]; $('pAv').textContent = initials(fullName); }
+    $('pAdm').hidden = $('admBox').hidden = adm.data !== true;
+    const list = noms.data || [];
+    $('noms').innerHTML = list.length ? list.map(n => {
+      const [label, cls] = STATUS[n.status] || ['In progress', 'review'];
+      const link = n.cert_id ? `<a class="go" href="certificate.html?id=${encodeURIComponent(n.cert_id)}">View certificate →</a>` : (n.status === 'selected' || n.status === 'paid') ? `<a class="go" href="./?pay=${encodeURIComponent(n.ref)}">Open your honour page →</a>` : '';
+      return `<div class="nom"><b>${esc(n.name)}</b><small>${esc((n.category || '').replace(/^Bhaktivedanta\s+/, ''))} · ${new Date(n.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · Ref ${esc(n.ref)}</small><div class="st"><span class="chip ${cls}">${label}</span>${link}</div></div>`;
+    }).join('') : `<div class="empty"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lotus"/></svg><p>No nominations with <b>${esc(user.email)}</b> yet.</p><p style="margin-top:14px"><a class="btn btn-gold" href="./#nominate" style="width:auto;padding:0 24px;height:48px">Nominate someone inspiring</a></p></div>`;
+    if (!fullName) { openTab('details'); msg('mDetails', 'Welcome! Tell us your name so we can greet you properly.', 'info'); if (HOVER) $('dName').focus(); }
+  } finally { state.opening = false; }
+}
+$('seg').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; openTab(b.dataset.tab); clearMsgs(); });
 $('fDetails').addEventListener('submit', async e => {
   e.preventDefault(); clearMsgs();
   const full_name = $('dName').value.trim().replace(/\s+/g, ' '), phone = $('dPhone').value.trim(), city = $('dCity').value.trim();
+  if (full_name.length < 2) return bad($('dName'), 'mDetails', 'Please enter your full name.');
   if (phone && !/^[0-9+() -]{7,20}$/.test(phone)) return bad($('dPhone'), 'mDetails', 'Please enter a valid phone number (digits, + and spaces only).');
   busy($('bDetails'), true);
   const { error } = await sb.from('profiles').update({ full_name, phone, city }).eq('id', state.user.id);
   if (!error) await sb.auth.updateUser({ data: { full_name } });
   busy($('bDetails'), false);
   if (error) return msg('mDetails', friendly(error, 'We couldn\'t save your details. Please try again.'));
-  $('pName').textContent = full_name ? 'Namaste, ' + full_name.split(' ')[0] : 'Namaste'; $('pAv').textContent = initials(full_name || state.email);
+  $('pName').textContent = 'Namaste, ' + full_name.split(' ')[0]; $('pAv').textContent = initials(full_name);
   msg('mDetails', 'Saved. Your details are up to date.', 'ok');
 });
-$('fPw').addEventListener('submit', async e => {
-  e.preventDefault(); clearMsgs(); busy($('bPw'), true);
-  if (!(await pwGate($('pwNew'), chPw, 'mPw'))) return busy($('bPw'), false);
-  const { error } = await sb.auth.updateUser({ password: $('pwNew').value }); busy($('bPw'), false);
-  if (error) return msg('mPw', /reauth/i.test(error.message) ? 'For your security, please sign out and sign in again, then change your password.' : friendly(error, 'We couldn\'t update your password. Please try again.'));
-  $('pwNew').value = ''; $('pwMeter').dataset.s = 0; $('pwBreach').textContent = ''; msg('mPw', 'Password updated.', 'ok');
-});
-$('bOut').addEventListener('click', async () => { busy($('bOut'), true); await sb.auth.signOut({ scope: 'local' }); });
-$('bOutAll').addEventListener('click', async () => { busy($('bOutAll'), true); await sb.auth.signOut({ scope: 'global' }); });
+$('bOut').addEventListener('click', async () => { busy($('bOut'), true); await sb.auth.signOut({ scope: 'local' }); busy($('bOut'), false); });
+$('bOutAll').addEventListener('click', async () => { busy($('bOutAll'), true); await sb.auth.signOut({ scope: 'global' }); busy($('bOutAll'), false); });
 
 /* ---------- boot ---------- */
 function linkError() {
@@ -690,27 +541,26 @@ function linkError() {
   const code = h.get('error_code') || q.get('error_code'), desc = h.get('error_description') || q.get('error_description');
   if (!code && !desc) return null;
   history.replaceState(null, '', location.pathname);
-  return /expired/i.test(code + desc) ? 'That link has expired. Links work once and only for a short time. Sign in or request a new code below.' : 'That link didn\'t work. Please sign in, or request a new code below.';
+  return /expired|not found|invalid/i.test(code + desc) ? 'That email button has expired or was already used. Enter your email below and we\'ll send a fresh code.' : 'That didn\'t work. Please enter your email below and we\'ll send a fresh code.';
 }
-sb.auth.onAuthStateChange((event, session) => {
-  if (event === 'PASSWORD_RECOVERY') { state.recovery = true; state.email = session?.user?.email || ''; return show('reset'); }
-  if (event === 'SIGNED_IN' && !state.recovery) setTimeout(openProfile, 0);
-  if (event === 'SIGNED_OUT') { state.user = null; clearMsgs(); document.body.classList.remove('member'); tab('signin'); show('auth'); }
+sb.auth.onAuthStateChange((event) => {
+  if (event === 'SIGNED_IN' || event === 'PASSWORD_RECOVERY') setTimeout(openProfile, 0);
+  if (event === 'SIGNED_OUT') { state.user = null; clearMsgs(); document.body.classList.remove('member'); show('auth'); }
 });
 (async () => {
   const err = linkError();
   const q = new URLSearchParams(location.search);
-  if (q.get('token_hash') && q.get('type')) {                  // branded email links: ?token_hash=…&type=…
-    const { error } = await sb.auth.verifyOtp({ token_hash: q.get('token_hash'), type: q.get('type') });
+  try { const last = localStorage.getItem('bva_last_email'); if (last) $('inEmail').value = last; } catch (_) {}
+  if (q.get('token_hash')) {                                    // the button in our emails: ?token_hash=…&type=…
+    const type = q.get('type') === 'recovery' ? 'recovery' : q.get('type') === 'email_change' ? 'email_change' : 'email';
+    const { error } = await sb.auth.verifyOtp({ token_hash: q.get('token_hash'), type });
     history.replaceState(null, '', location.pathname);
-    if (error) { await show('auth'); return msg('mIn', friendly(error, 'That link has expired. Please sign in or request a new code.')); }
-    if (q.get('type') === 'recovery') { state.recovery = true; return show('reset'); }
+    if (error) { await show('auth'); return msg('mIn', 'That email button has expired or was already used. Enter your email below and we\'ll send a fresh code.', 'info'); }
+    return openProfile();
   }
   const { data: { session } } = await sb.auth.getSession();
-  if (state.recovery) return;
   if (session) return openProfile();
   await show('auth');
-  if (location.hash === '#create') tab('signup');
   if (err) msg('mIn', err, 'info');
 })();
 })();
