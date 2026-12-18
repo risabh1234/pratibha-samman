@@ -106,7 +106,10 @@ function fill(r,issued){
   T('dear',r.name); T('ref',r.id); T('hon',String(r.honour).toUpperCase()); T('yr',r.year);
   const d=issued?new Date(issued+'T00:00:00'):new Date(); T('date',d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}));
   const role=[r.profession,r.city].filter(Boolean).join(', ');
-  if(role) T('why',`This honour recognises your work as ${r.profession||'a sevak'}${r.city?' in '+r.city:''}, and the quiet service through which it lifts others.`);
+  // "Teacher" → "a teacher", "Founder, ABC Trust" → "a founder, ABC Trust", "IAS officer" stays capitalised
+  const asRole=t=>{ t=String(t||'').trim(); if(!t) return 'a sevak'; if(/^(a|an|the)\s/i.test(t)) return t;
+    const w=t.split(/\s+/)[0], body=/^[A-Z][a-z]+[,.;:]?$/.test(w)?w.toLowerCase()+t.slice(w.length):t; return (/^[aeiou]/i.test(body)?'an ':'a ')+body; };
+  if(role) T('why',`This honour recognises your work as ${asRole(r.profession)}${r.city?' in '+r.city:''}, and the quiet service through which it lifts others.`);
   const url=SITE+'?id='+encodeURIComponent(r.id); T('vurl',url.replace(/^https?:\/\//,''));
   document.getElementById('cert').href='certificate.html?id='+encodeURIComponent(r.id);
   const qr=qrcode(0,'M'); qr.addData(url); qr.make(); document.getElementById('qr').innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
