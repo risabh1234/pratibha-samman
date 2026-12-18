@@ -195,6 +195,8 @@
       hi: ['चयन के बाद WhatsApp पर आपका निजी भुगतान लिंक आता है, जिसमें सही राशि और UPI QR कोड होता है। किसी भी UPI ऐप (GPay, PhonePe, Paytm) से भुगतान करें और स्क्रीनशॉट WhatsApp पर भेजें।'], c: ['Is payment safe?', 'When do I get the certificate?'] },
     { id: 'paysafe', k: [['payment safe', 6], ['is it safe to pay', 7], ['secure', 4], ['otp', 5], ['card details', 5], ['bank details', 5], ['account number', 5]],
       a: ['Yes. You pay only through your own personal link after selection, with a UPI QR code that shows the exact amount. We will never ask for an OTP, PIN, card number or password, in chat or on a call. If anyone does, please don\'t share it and tell us on WhatsApp.'] },
+    { id: 'payee', k: [['risabh', 7], ['bharadwaj', 7], ['different name', 6], ['whose account', 6], ['account name', 5], ['name shown', 5], ['shows a name', 5], ['idfc', 6], ['personal account', 6]],
+      a: ['That\'s right: your UPI app shows the name Risabh Bharadwaj (IDFC FIRST Bank). That is the official collection account of the Bhaktivedanta Awards, the same one on your personal payment page. Pay only from that page, and send us the screenshot on WhatsApp.'] },
     { id: 'refund', k: [['refund', 6], ['money back', 6], ['return', 4], ['wapas', 5], ['paise wapas', 6], ['cancel payment', 6]],
       a: ['Since you pay only after selection, declined nominations never involve any payment. If there is a problem with a paid honour (a damaged trophy or a wrong spelling), message us on WhatsApp and we will put it right.'], wa: true },
     { id: 'when_pay', k: [['when do i pay', 7], ['pay first', 6], ['advance', 5], ['before selection', 6], ['pay later', 5], ['pehle paisa', 6]],

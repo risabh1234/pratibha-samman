@@ -456,7 +456,13 @@ body.pf-open{overflow:hidden}
 #wa-fab svg{width:26px;height:26px;fill:#25d366}
 @media (hover:hover){#wa-fab:hover{transform:translateY(-2px)}}
 body.chat-open #wa-fab{opacity:0;pointer-events:none}
-body.paying #wa-fab{display:none}   /* the payment page has its own WhatsApp button */
+body.paying #wa-fab{display:none}
+.payto{display:grid;gap:6px;justify-items:center;margin:4px auto 16px;max-width:420px;padding:12px 16px;border:1px dashed rgba(201,153,63,.6);border-radius:12px;background:rgba(214,168,76,.07);font-size:14px;color:var(--muted-ink)}
+.payto b{color:var(--ink,#2a0c10)}.payto small{font-size:12.5px;line-height:1.45}
+.payto-id{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.copy{border:1px solid rgba(154,111,34,.5);background:#fff;color:#4a0f14;font:600 12.5px Inter,sans-serif;padding:5px 12px;border-radius:999px;cursor:pointer}
+.copy:hover{border-color:#9a6f22}
+#upiLink.pay-now{display:flex;width:min(320px,100%);margin:4px auto 18px;justify-content:center}   /* the payment page has its own WhatsApp button */
 @media (max-width:600px){body.paying #pay{padding-bottom:84px}}
 @media (prefers-reduced-motion:reduce){#wa-fab{animation:none}}
 @media (prefers-reduced-motion:reduce){#chat-fab{animation:none}}
@@ -807,7 +813,8 @@ body.paying #wa-fab{display:none}   /* the payment page has its own WhatsApp but
         <p>Amount to pay</p>
         <div class="amt" id="payAmt">₹—</div>
         <div class="qr" id="qr" style="display:flex;align-items:center;justify-content:center"></div>
-        <p style="font-size:14px;color:var(--muted-ink)" id="upiNote">Scan with any UPI app, or pay to <strong id="upiText"></strong></p>
+        <p style="font-size:14px;color:var(--muted-ink)" id="upiNote">Scan with any UPI app. The amount fills in by itself.</p>
+        <div class="payto" id="payTo" hidden><span>Paying to <b id="payName"></b> · <span id="payBank"></span></span><span class="payto-id"><b id="upiText"></b><button type="button" id="copyUpi" class="copy">Copy</button></span><small>Our official collection account for the Bhaktivedanta Awards. Your UPI app will show this name.</small></div>
         <div class="btns">
           <a class="btn btn-maroon" id="upiLink" href="#">Pay with UPI app</a>
           <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a>
@@ -908,8 +915,9 @@ function drawQR(el,text,size){var q=qrcode(0,'M');q.addData(unescape(encodeURICo
 <script>
 /* ===================== CONFIG — EDIT THESE ===================== */
 const CONFIG = {
-  UPI_ID: "",                        // ← your UPI ID (empty = payment details are sent on WhatsApp)
-  PAYEE_NAME: "Bhaktivedanta Awards",
+  UPI_ID: "9861804981@idfcfirst",    // ← where every payment goes (empty = payment details are sent on WhatsApp)
+  PAYEE_NAME: "Risabh Bharadwaj",     // must match the bank account name, or UPI apps may warn the payer
+  PAYEE_BANK: "IDFC FIRST Bank",
   WHATSAPP: "917735315201",          // ← official WhatsApp number (+91 77353 15201), country code, no +
   EMAIL: "hello@bhaktivedantaawards.com",  // ← contact email (empty = Email link hidden)
   INSTAGRAM: "https://www.instagram.com/pratibha.samman/",
@@ -1049,12 +1057,17 @@ async function openPay(ref){
   document.getElementById('payAmt').textContent='₹'+Number(amt).toLocaleString('en-IN');
   document.getElementById('qr').style.display=noUpi?'none':'flex';
   document.getElementById('upiLink').style.display=noUpi?'none':'';
-  document.getElementById('upiNote').innerHTML=noUpi?'Tap the WhatsApp button below and our team will share the UPI details.':'Scan with any UPI app, or pay to <strong id="upiText"></strong>';
+  document.getElementById('upiNote').textContent=noUpi?'Tap the WhatsApp button below and our team will share the UPI details.':(matchMedia('(hover:none)').matches?'Tap "Pay with UPI app", or scan from another phone. The amount fills in by itself.':'Scan with any UPI app on your phone. The amount fills in by itself.');
+  document.getElementById('payTo').hidden=noUpi;
+  if(!noUpi&&matchMedia('(hover:none)').matches){ const amtEl=document.getElementById('payAmt'), up=document.getElementById('upiLink');   // phones: tap to pay first, the QR is for paying from another phone
+    up.classList.add('pay-now'); amtEl.after(up); }
   if(!noUpi){ const upi=`upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${amt}&cu=INR&tn=${encodeURIComponent('Award '+r.ref)}`;
-    document.getElementById('upiText').textContent=CONFIG.UPI_ID; document.getElementById('upiLink').href=upi; makeQR(document.getElementById('qr'),upi,200); }
+    document.getElementById('upiText').textContent=CONFIG.UPI_ID; document.getElementById('payName').textContent=CONFIG.PAYEE_NAME; document.getElementById('payBank').textContent=CONFIG.PAYEE_BANK||'';
+    document.getElementById('upiLink').href=upi; makeQR(document.getElementById('qr'),upi,200);
+    document.getElementById('copyUpi').onclick=async e=>{ try{ await navigator.clipboard.writeText(CONFIG.UPI_ID); e.target.textContent='Copied ✓'; }catch(_){ e.target.textContent=CONFIG.UPI_ID; } setTimeout(()=>e.target.textContent='Copy',2200); }; }
   const w=document.getElementById('waLink'); w.textContent=noUpi?'Get UPI details on WhatsApp':'Send payment screenshot on WhatsApp';
   w.href=wa(`Namaste! Payment for ref ${r.ref}\nHonoree: ${r.name}\nPackage: ${r.package} (₹${amt})\n\n${noUpi?'Please share the UPI details.':'Attaching the payment screenshot.'}`);
-  document.querySelector('#pay .form-note').textContent='After payment, send the screenshot on WhatsApp with your reference ID. Your e-certificate and award letter follow within 48 hours.';
+  document.querySelector('#pay .form-note').textContent=noUpi?'Our team will reply on WhatsApp with the payment details.':'After paying, tap the green button and send the screenshot. As soon as we confirm it, usually within a few hours, this same page shows your e-certificate and award letter.';
   if(!document.getElementById('payFee')) document.querySelector('#pay .form-note').insertAdjacentHTML('afterend','<p class="form-note" id="payFee">Where your fee goes: it covers making and delivering your honour and paying the staff who prepare it. The rest goes to charity.</p>');
 }
 /* delivery progress for physical honours and films (stage set by the team in the admin "Orders" tab) */
