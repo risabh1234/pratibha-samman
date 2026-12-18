@@ -510,6 +510,7 @@ async function openProfile() {
     $('dName').value = fullName; $('dPhone').value = p.phone || ''; $('dCity').value = p.city || '';
     if (fullName) { $('pName').textContent = 'Namaste, ' + fullName.split(' ')[0]; $('pAv').textContent = initials(fullName); }
     $('pAdm').hidden = $('admBox').hidden = adm.data !== true;
+    if (adm.data === true && sessionStorage.getItem('bva_next') === 'admin') { sessionStorage.removeItem('bva_next'); location.replace('admin.html'); return; }
     const list = noms.data || [];
     $('noms').innerHTML = list.length ? list.map(n => {
       const [label, cls] = STATUS[n.status] || ['In progress', 'review'];
@@ -551,6 +552,7 @@ sb.auth.onAuthStateChange((event) => {
 (async () => {
   const err = linkError();
   const q = new URLSearchParams(location.search);
+  if (q.get('next') === 'admin') { sessionStorage.setItem('bva_next', 'admin'); if (!q.get('token_hash')) history.replaceState(null, '', location.pathname); }
   try { const last = localStorage.getItem('bva_last_email'); if (last) $('inEmail').value = last; } catch (_) {}
   if (q.get('token_hash')) {                                    // the button in our emails: ?token_hash=…&type=…
     const type = ['recovery', 'email_change', 'invite'].includes(q.get('type')) ? q.get('type') : 'email';

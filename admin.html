@@ -107,15 +107,8 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
   <section id="vLogin" class="card center hide">
     <h1>Admin sign in</h1>
     <p class="muted small">Only email addresses on the admin list can see nominations and add honorees.</p>
-    <form id="fLogin">
-      <label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email" required>
-      <label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" minlength="8" required>
-      <div class="actions">
-        <button class="btn btn-gold" id="bIn" type="submit">Sign in</button>
-        <button class="btn btn-line" id="bUp" type="button">Create account</button>
-      </div>
-      <button class="btn btn-link small" style="color:var(--gold-3)" id="bReset" type="button">Forgot password?</button>
-    </form>
+    <p style="margin:18px 0 6px">Team members sign in with a one-time code sent to their email. No password needed.</p>
+    <div class="actions"><a class="btn btn-gold" id="bIn" href="account.html?next=admin">Sign in with email code</a></div>
     <div class="msg" id="mLogin"></div>
   </section>
 
@@ -307,28 +300,6 @@ async function boot(){
 async function signOut(){await sb.auth.signOut();location.reload();}
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')boot();if(ev==='PASSWORD_RECOVERY')setNewPassword();});
 
-$('fLogin').addEventListener('submit',async e=>{
-  e.preventDefault();hush('mLogin');busy($('bIn'),true,'Signing in…');
-  const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
-  busy($('bIn'),false,'Sign in');
-  if(error) say('mLogin',/confirm/i.test(error.message)?'Please open the confirmation email we sent you first, then sign in.':'Email or password is wrong.','err');
-});
-$('bUp').addEventListener('click',async()=>{
-  const email=$('lEmail').value.trim(),password=$('lPass').value;
-  if(!email||password.length<8){say('mLogin','Enter your email and a password of at least 8 characters, then press Create account.','err');return;}
-  busy($('bUp'),true,'Creating…');
-  const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}});
-  busy($('bUp'),false,'Create account');
-  if(error) return say('mLogin',error.message,'err');
-  if(data.session) return; // confirmations off: already signed in
-  say('mLogin','Account created. Open the confirmation email from Supabase and click the link, then come back here and sign in.','ok');
-});
-$('bReset').addEventListener('click',async()=>{
-  const email=$('lEmail').value.trim();
-  if(!email) return say('mLogin','Type your email above first.','err');
-  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});
-  say('mLogin',error?error.message:'If that email has an account, a reset link is on its way.',error?'err':'ok');
-});
 async function setNewPassword(){
   const p=prompt('Choose a new password (at least 8 characters):');
   if(!p||p.length<8) return alert('Password not changed.');
