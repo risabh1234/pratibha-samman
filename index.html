@@ -430,7 +430,9 @@ body.pf-open{overflow:hidden}
 .cx-i button:not(:disabled):active{transform:scale(.92);transition-duration:40ms}
 .cx-f{font-size:11px;color:#9a8678;text-align:center;padding:0 16px 12px}
 .cx-f a{color:var(--maroon)}
-@media (max-width:600px){#chat{right:0;left:0;bottom:0;width:100%;height:min(88dvh,720px);border-radius:18px 18px 0 0;transform-origin:bottom center}body.chat-open #chat-fab{opacity:0;pointer-events:none}}
+@media (max-width:600px){#chat{right:0;left:0;bottom:0;width:100%;height:min(88dvh,720px);border-radius:18px 18px 0 0;transform-origin:bottom center}body.chat-open #chat-fab{opacity:0;pointer-events:none}html.chat-lock,html.chat-lock body{overflow:hidden;overscroll-behavior:none}}
+/* phones zoom into any input under 16px and then slide sideways: keep every field at 16px on touch screens */
+@media (pointer:coarse){.paper input,.paper select,.paper textarea,.vbox input,.ah-tools input,.ah-tools select,.cx-i textarea{font-size:16px}}
 @media (prefers-reduced-motion:reduce){#chat,.cx-m,.cx-w{transition:none!important;animation:none!important}}
 
 
@@ -797,11 +799,11 @@ body.paying #wa-fab{display:none}
         <div class="free">Nothing to pay now</div>
         <ol>
           <li>Our team reads the story within 24 hours.</li>
-          <li>If selected, we congratulate you on WhatsApp with a payment link for <b id="donePkg">your package</b>.</li>
+          <li>If selected, we send you the good news by WhatsApp and email, with a payment link for <b id="donePkg">your package</b>. You can also see it any time by signing in on this website.</li>
           <li>After payment, your e-certificate and award letter arrive at once; anything physical is prepared and couriered, and you are featured on our website and Instagram.</li>
         </ol>
-        <div class="btns"><a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener">Send the honoree's photo on WhatsApp</a></div>
-        <p class="form-note" style="margin-top:14px">Optional, but a clear photo helps us review faster.</p>
+        <div class="btns"><a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener">Get updates on WhatsApp</a></div>
+        <p class="form-note" style="margin-top:14px">Tap it and press send: we will reply with your status and message you there the moment there is news. You can also share the honoree's photo in the same chat; it helps us review faster.</p>
       </div>
 
       <div class="pay" id="pay">
@@ -1016,7 +1018,7 @@ document.getElementById('nomForm').addEventListener('submit', async e=>{
   data.ref=ref; data.amount=amt;
   document.getElementById('doneRef').textContent=ref;
   document.getElementById('donePkg').textContent=`${data.package} (₹${Number(amt).toLocaleString('en-IN')})`;
-  document.getElementById('doneWa').href=wa(`Namaste! Nomination ref ${ref}\nHonoree: ${data.title} ${data.name}\nHonour: ${data.category}\nPackage: ${data.package}\nCity: ${data.city}\n\nSharing the honoree's photo here.`);
+  document.getElementById('doneWa').href=wa(`Namaste! Please send me updates on my nomination ${ref} (${data.title&&data.title!=='—'?data.title+' ':''}${data.name}, ${data.category}).`);
   if(!DEMO&&!/-W$/.test(ref)) fetch(`${CONFIG.SUPABASE_URL}/functions/v1/whatsapp`,{method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_KEY},body:JSON.stringify({action:'notify_received',ref})}).catch(()=>{});   // official WhatsApp confirmation, once connected
   f.style.display='none'; document.getElementById('done').style.display='block';
   document.getElementById('done').closest('.form-card').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1357,10 +1359,16 @@ async function answer(q){
   remember('assistant',reply); if(handoff) waButton(m); if(local) chips(m,k.chips);
   busyChat=false; csend.disabled=!cin.value.trim(); if(matchMedia('(hover:hover)').matches) cin.focus();
 }
-function openChat(){loadKB();ping();chatEl.classList.add('open');chatEl.setAttribute('aria-hidden','false');fab.setAttribute('aria-expanded','true');document.body.classList.add('chat-open');
+/* on phones the chat is a bottom sheet: keep it exactly above the keyboard, and keep the page behind it still */
+const VV=window.visualViewport, phone=()=>innerWidth<=600;
+function fitChat(){ if(!VV||!phone()||!chatEl.classList.contains('open')){chatEl.style.bottom='';chatEl.style.height='';return;}
+  const kb=Math.max(0,Math.round(innerHeight-VV.height-VV.offsetTop));
+  chatEl.style.bottom=kb+'px'; chatEl.style.height=Math.round(Math.min(kb>60?VV.height-8:VV.height*.88,720))+'px'; }
+if(VV){VV.addEventListener('resize',fitChat);VV.addEventListener('scroll',fitChat);}
+function openChat(){loadKB();ping();chatEl.classList.add('open');chatEl.setAttribute('aria-hidden','false');fab.setAttribute('aria-expanded','true');document.body.classList.add('chat-open');if(phone())document.documentElement.classList.add('chat-lock');fitChat();
   if(!body.childElementCount){ if(chatHist.length) chatHist.forEach(m=>{ if(m.role==='user'){const d=bubble('me');d.textContent=m.content;} else sayBot(m.content); }); else welcome(); }
   setTimeout(()=>{scrollDown(); if(matchMedia('(hover:hover)').matches) cin.focus();},60);}
-function closeChat(){chatEl.classList.remove('open');chatEl.setAttribute('aria-hidden','true');fab.setAttribute('aria-expanded','false');document.body.classList.remove('chat-open');fab.focus({preventScroll:true});}
+function closeChat(){chatEl.classList.remove('open');chatEl.setAttribute('aria-hidden','true');fab.setAttribute('aria-expanded','false');document.body.classList.remove('chat-open');document.documentElement.classList.remove('chat-lock');fitChat();fab.focus({preventScroll:true});}
 fab.onclick=()=>chatEl.classList.contains('open')?closeChat():openChat();
 ['pointerenter','touchstart','focus'].forEach(e=>fab.addEventListener(e,()=>{loadKB();ping();},{once:true,passive:true}));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-open-chat]'); if(!a) return; e.preventDefault();

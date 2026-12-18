@@ -22,12 +22,14 @@
       if (la > lb) i++; else if (lb > la) j++; else { i++; j++; } }
     return e + (la - i) + (lb - j) <= 1;
   }
-  function has(qn, words, term) {
-    if (term.includes(' ')) return qn.includes(' ' + term);              // phrase: prefix of a word run
-    if (term.length <= 3) return qn.includes(' ' + term + ' ');          // short words must match exactly ("hi" ≠ "hindi")
-    if (qn.includes(' ' + term)) return true;                            // word prefix (fee → fees, nominat → nomination)
-    if (term.length >= 4) for (const w of words) if (w.length >= 4 && (lev1(w, term) || term.length >= 5 && lev1(w.slice(0, term.length), term))) return true;   // one typo
-    return false;
+  // returns the word (or phrase) of the question that matched the term, or null
+  function has(qn, words, term, exact) {
+    if (exact) return qn.includes(' ' + term + ' ') ? term : null;        // whole words only ("have" must never match "hate")
+    if (term.includes(' ')) return qn.includes(' ' + term) ? term : null; // phrase: prefix of a word run
+    if (term.length <= 3) return qn.includes(' ' + term + ' ') ? term : null;   // short words must match exactly ("hi" ≠ "hindi")
+    for (const w of words) if (w.startsWith(term)) return w;              // word prefix (fee → fees, nominat → nomination)
+    if (term.length >= 4) for (const w of words) if (w.length >= 4 && (lev1(w, term) || term.length >= 5 && lev1(w.slice(0, term.length), term))) return w;   // one typo
+    return null;
   }
 
   /* ---------- facts used in answers ---------- */
@@ -76,7 +78,7 @@
       a: [`Wonderful! ${NOM}. It's free, takes about 3 minutes, and you get a reference ID straight away.`], hi: ['बहुत अच्छा! ऊपर "Nominate now" दबाइए। यह मुफ़्त है, 3 मिनट लगते हैं और आपको तुरंत रेफ़रेंस ID मिल जाती है।'] },
     { id: 'no', k: [['no', 2], ['nope', 3], ['nahi', 3], ['nahin', 3], ['not now', 3], ['later', 2]], max: 3,
       a: ['No problem at all 🙏 I\'m here whenever you need me.'], hi: ['कोई बात नहीं 🙏 जब भी ज़रूरत हो, मैं यहीं हूँ।'] },
-    { id: 'abuse', k: [['stupid', 3], ['idiot', 3], ['useless', 3], ['fool', 3], ['shut up', 4], ['bakwas', 3], ['pagal', 3], ['bewakoof', 3], ['fuck', 4], ['shit', 3], ['damn', 2], ['hate', 2], ['worst', 2], ['bad bot', 4], ['dumb', 3]],
+    { id: 'abuse', exact: 1, k: [['stupid', 3], ['idiot', 3], ['useless', 3], ['fool', 3], ['shut up', 4], ['bakwas', 3], ['pagal', 3], ['bewakoof', 3], ['fuck', 4], ['fucking', 4], ['shit', 3], ['shitty', 3], ['damn', 2], ['hate you', 3], ['worst', 2], ['bad bot', 4], ['dumb', 3]],
       a: ['I\'m sorry if I got something wrong 🙏 Tell me what you\'re looking for, or tap below to talk to a person on our team.', 'I may not have understood you well. Our team will happily help on WhatsApp 🙏'], wa: true },
     { id: 'joke', k: [['joke', 4], ['funny', 3], ['make me laugh', 4], ['bored', 3], ['entertain', 3], ['chutkula', 4], ['mazak', 3], ],
       a: ['Here\'s one: what award does a humble teacher deserve? The one they\'d never nominate themselves for. That\'s why nominating someone else is our favourite 😊', 'I\'m better at honours than humour 😊 But I can help you surprise someone you admire with an honour they\'ll never forget.', 'I\'ll leave the jokes to the comedians 😊 Shall I tell you about the six honours instead?'], c: ['Tell me about the six honours'] },
@@ -141,16 +143,16 @@
       hi: ['हर नामांकन 24 घंटे में पढ़ा जाता है। चयन होने पर WhatsApp पर बधाई संदेश और भुगतान लिंक आता है। देर हो तो अपनी रेफ़रेंस ID के साथ WhatsApp करें।'] },
     { id: 'selection', k: [['how do you select', 6], ['selection', 4], ['who decides', 5], ['jury', 5], ['judge', 4], ['panel', 4], ['merit', 3], ['chayan', 4], ['चयन', 4], ['basis', 3], ['shortlist', 4]],
       a: ['Our review team reads every story personally and selects on merit: the real impact of the work, how long and how sincerely it has been done, and the spirit of service behind it. Payment never influences selection, which is why nobody pays before being selected.'] },
-    { id: 'notselected', k: [['not selected', 6], ['rejected', 5], ['declined', 5], ['reject', 4], ['what if not', 5], ['chayan nahi', 5]],
+    { id: 'notselected', k: [['not selected', 6], ['not been selected', 9], ['wasnt selected', 9], ['rejected', 5], ['declined', 5], ['reject', 4], ['what if not', 5], ['chayan nahi', 5]],
       a: ['If a nomination is not selected this time, nothing has been paid, so there is nothing to refund. We let you know kindly on WhatsApp, and you are welcome to nominate again next year, perhaps with more detail about the work.'] },
     { id: 'deadline', k: [['deadline', 5], ['last date', 6], ['closing date', 6], ['till when', 4], ['when close', 4], ['antim tithi', 5], ['last day', 5], ['kab tak', 3], ['open till', 5]],
       a: ['Nominations for the 2027 honours are open now. Honours are given in monthly cohorts, so the sooner you nominate, the sooner the story is reviewed. Follow us on Instagram for each cohort\'s dates.'] },
     { id: 'status', k: [['status', 5], ['my nomination', 4], ['track', 3], ['reference', 3], ['ref id', 5], ['order', 3], ['my order', 5], ['check my', 4]],
-      a: ['Your personal link (the one we send on WhatsApp, ending in ?pay=your-reference) always shows the latest status: under review, selected, paid, or your honour ready to download. If you can\'t find it, message us your reference ID on WhatsApp.'], wa: true },
+      a: ['Your personal link (the one we send you, ending in ?pay=your-reference) always shows the latest status: under review, selected, paid, or your honour ready to download. You can also sign in on our website (top right) to see all your nominations, or send your reference ID to us on WhatsApp.'], wa: true },
     { id: 'edit', k: [['edit', 4], ['change', 3], ['correct', 3], ['mistake', 4], ['wrong', 3], ['spelling', 5], ['update my', 4], ['name change', 5], ['galti', 4], ['badalna', 4]],
-      a: ['No problem: message us on WhatsApp with your reference ID and the correction (for example the exact spelling of the name for the certificate), and we\'ll update it before anything is printed.'], wa: true },
-    { id: 'cancel', k: [['cancel', 5], ['withdraw', 5], ['delete my', 5], ['remove my', 5], ['not interested', 4], ['band karo', 4]],
-      a: ['Of course. Message us on WhatsApp with your reference ID and we\'ll withdraw the nomination. Since you pay only after selection, there is usually nothing to refund.'], wa: true },
+      a: ['No problem. A mistake on our side (spelling, name, honour or details) is corrected free: the e-certificate and letter are reissued at once and physical items are remade free. A change you ask for after approving your details is free for the e-certificate and letter; for physical items already made, we tell you the cost first. Send us your reference ID and the correct spelling on WhatsApp.'], wa: true },
+    { id: 'cancel', k: [['cancel', 5], ['withdraw', 5], ['delete my nomination', 9], ['withdraw my nomination', 9], ['not interested', 4], ['band karo', 4]],
+      a: ['Of course. Before payment, just send us your reference ID on WhatsApp and we withdraw the nomination; there is nothing to pay. After payment, if you cancel within 24 hours, before we start preparing your physical honour or film, that part is refunded in full. Once personalised items are in preparation they can\'t be refunded, but we still deliver everything you paid for.'], wa: true },
 
     // —— money ——
     { id: 'free', k: [['free', 7], ['nominating free', 8], ['free to nominate', 8], ['nomination free', 8], ['is it free', 6], ['any fee', 5], ['nomination fee', 6], ['entry fee', 6], ['muft', 5], ['free hai', 6], ['मुफ़्त', 5], ['मुफ्त', 5], ['magana', 5], ['ମାଗଣା', 5], ['charge for nomination', 6]],
@@ -197,16 +199,32 @@
       a: ['Yes. You pay only through your own personal link after selection, with a UPI QR code that shows the exact amount. We will never ask for an OTP, PIN, card number or password, in chat or on a call. If anyone does, please don\'t share it and tell us on WhatsApp.'] },
     { id: 'payee', k: [['risabh', 7], ['bharadwaj', 7], ['different name', 6], ['whose account', 6], ['account name', 5], ['name shown', 5], ['shows a name', 5], ['idfc', 6], ['personal account', 6]],
       a: ['That\'s right: your UPI app shows the name Risabh Bharadwaj (IDFC FIRST Bank). That is the official collection account of the Bhaktivedanta Awards, the same one on your personal payment page. Pay only from that page, and send us the screenshot on WhatsApp.'] },
-    { id: 'refund', k: [['refund', 6], ['money back', 6], ['return', 4], ['wapas', 5], ['paise wapas', 6], ['cancel payment', 6]],
-      a: ['Since you pay only after selection, declined nominations never involve any payment. If there is a problem with a paid honour (a damaged trophy or a wrong spelling), message us on WhatsApp and we will put it right.'], wa: true },
+    { id: 'refund', k: [['refund', 6], ['refund policy', 9], ['money back', 6], ['return', 4], ['wapas', 5], ['paise wapas', 6], ['cancel payment', 6]],
+      a: [`Refunds follow our Terms, in plain words:\n• Not selected? You never paid, so there is nothing to refund.\n• We cannot deliver what you ordered: full refund.\n• You paid twice or too much: the extra is refunded in full.\n• You cancel within 24 hours of paying, before we start making your physical honour or film: that part is refunded in full (the ₹499 e-certificate part is not, once issued).\n• Once personalised items are being made, there is no refund, but we deliver everything you paid for.\nApproved refunds reach the account you paid from within 7 working days. Full terms: ${SITE}terms.html`], c: ['Talk to a person', 'What if it arrives damaged?'] },
+    { id: 'damaged', k: [['damaged', 7], ['damage', 6], ['broken', 7], ['broke', 6], ['cracked', 7], ['crack', 6], ['scratch', 6], ['arrived broken', 9], ['toota', 7], ['tut gaya', 7], ['toot gaya', 7], ['kharab', 5]],
+      a: ['We are sorry it arrived like that 🙏 Please send us photos of the parcel and the item on WhatsApp within 48 hours of delivery, with your reference ID, and we will send you a free replacement.'], wa: true },
+    { id: 'lost', k: [['lost', 7], ['lost my', 9], ['parcel lost', 9], ['not received', 7], ['not delivered', 8], ['never arrived', 8], ['did not arrive', 8], ['didnt arrive', 8], ['missing', 5], ['where is my parcel', 9], ['where is my trophy', 9], ['nahi mila', 7], ['nahi aaya', 7]],
+      a: ['Your personal link shows the courier and tracking number for your parcel. If the courier has lost it, we send a free replacement. Send us your reference ID on WhatsApp and we will check with the courier right away.'], wa: true },
+    { id: 'paid_twice', k: [['paid twice', 9], ['double payment', 9], ['paid two times', 9], ['paid 2 times', 9], ['extra payment', 7], ['paid extra', 8], ['wrong amount', 8], ['paid more', 7], ['paid less', 7], ['do baar', 7]],
+      a: ['No problem. If you paid twice or more than your package, the extra amount is refunded in full to the account you paid from, within 7 working days. If you paid less, we will tell you the balance. Send us the payment screenshots on WhatsApp with your reference ID.'], wa: true },
+    { id: 'paid_wait', k: [['i have paid', 8], ['i paid', 7], ['payment done', 8], ['paid already', 7], ['already paid', 8], ['screenshot', 7], ['nothing happened', 7], ['not confirmed', 7], ['payment not', 6], ['paisa bhej', 6], ['paise bhej', 6], ['bhej diya', 6], ['payment kar', 6]],
+      a: ['Thank you 🙏 Please send the payment screenshot to us on WhatsApp (+91 77353 15201) with your reference ID. A person matches it with the bank and confirms it, usually within a few hours. As soon as it is confirmed, your e-certificate, award letter and honoree page appear on your personal link, and we message you.'], wa: true },
+    { id: 'selected_next', k: [['been selected', 8], ['got selected', 8], ['i am selected', 8], ['im selected', 8], ['i was selected', 8], ['selected what', 8], ['what next', 6], ['what now', 6], ['next step', 6], ['after selection', 7], ['select ho gaya', 8], ['chayan ho gaya', 8]],
+      a: ['Congratulations! 🎉 Here is what happens next:\n1. Open your personal link. It is in the message we sent you, and on your account page under My nominations.\n2. Pay the amount shown, with any UPI app.\n3. Send the screenshot to us on WhatsApp.\n4. Once we confirm it, usually within a few hours, your e-certificate, award letter and honoree page appear on the same link. Physical honours are then prepared and couriered.'], c: ['When will I get it?', 'How do I pay?'] },
+    { id: 'delete_data', k: [['delete my data', 9], ['delete my', 6], ['remove my', 6], ['delete my account', 9], ['delete account', 8], ['erase', 6], ['remove my page', 9], ['take down', 7], ['data delete', 8]],
+      a: [`You can ask us to delete your data, or take down an honoree page, at any time. Email hello@bhaktivedantaawards.com with the subject "Delete my data" (or tell us on WhatsApp) with your name, phone and reference ID. We complete it within 30 days. Details: ${SITE}privacy.html#delete`] },
+    { id: 'samaroh_change', k: [['change my samaroh date', 10], ['samaroh date', 7], ['change the date', 7], ['change date', 7], ['postpone', 7], ['reschedule', 8], ['move the date', 8], ['date change', 8], ['cannot attend', 7], ['cant attend', 7]],
+      a: ['You can move your Samāroh date once, free, if you tell us at least 7 days before. If we ever have to cancel or move it, you choose a new date or a full refund. If you cancel with less than 7 days\' notice, or cannot attend, the fee is not refunded, but we still deliver your trophy, certificate, letter, film and gift.'], wa: true },
+    { id: 'terms', k: [['terms', 6], ['terms and conditions', 9], ['conditions', 5], ['policy', 4], ['policies', 5]],
+      a: [`Our Terms & Refund Policy explains selection, payment, delivery, refunds, damage and the Samāroh in plain words: ${SITE}terms.html. Our Privacy Policy: ${SITE}privacy.html`] },
     { id: 'when_pay', k: [['when do i pay', 7], ['pay first', 6], ['advance', 5], ['before selection', 6], ['pay later', 5], ['pehle paisa', 6]],
       a: ['Only after selection. Nominating is free; once your nomination is selected, you receive the payment link on WhatsApp for the package you chose. Never before.'] },
     { id: 'invoice', k: [['invoice', 5], ['receipt', 5], ['bill', 4], ['gst', 5], ['tax', 4]],
       a: ['Yes, a receipt is provided for every payment. If you need an invoice with your organisation\'s details, message us on WhatsApp after paying.'], wa: true },
 
     // —— delivery & verification ——
-    { id: 'delivery', k: [['delivery', 5], ['deliver', 5], ['shipping', 5], ['ship', 4], ['courier', 6], ['dispatch', 5], ['when will i get', 6], ['when will i receive', 6], ['how many days', 5], ['tracking', 5], ['track', 3], ['arrive', 4], ['kab milega', 6], ['kab aayega', 6], ['milega', 3]], topic: 'delivery',
-      a: ['E-certificates and award letters are ready the moment payment is confirmed. Hardbound, Trophy and Signature honours are couriered in 7–12 working days, and your personal link shows the tracking. Feature films are ready in 5–7 days.'],
+    { id: 'delivery', k: [['delivery', 5], ['deliver', 5], ['shipping', 5], ['ship', 4], ['courier', 6], ['dispatch', 5], ['when will i get', 8], ['when will i receive', 8], ['when will it arrive', 8], ['when do i get', 7], ['how long will it take', 7], ['how long does it take', 7], ['what do i get', 8], ['what will i get', 8], ['what do i receive', 8], ['how many days', 5], ['tracking', 5], ['track', 3], ['arrive', 4], ['kab milega', 6], ['kab aayega', 6], ['milega', 3]], topic: 'delivery',
+      a: ['Here is what you receive, and when, once your payment is confirmed:\n• E-certificate, award letter and your official honoree page: at once, on your personal link\n• Hardbound, Trophy and Signature: couriered within India in 7–12 working days, with tracking on your personal link\n• Feature Film: 5–7 days after we receive your photos\n• Written feature with photos of your work, on our website and Instagram: within about 7 days'],
       hi: ['भुगतान होते ही ई-प्रमाणपत्र और सम्मान-पत्र तैयार। हार्डबाउंड, ट्रॉफ़ी और सिग्नेचर 7–12 कार्यदिवस में कूरियर से, आपके निजी लिंक पर ट्रैकिंग के साथ। फ़िल्म 5–7 दिन में।'] },
     { id: 'verify', k: [['verify', 6], ['verification', 6], ['check certificate', 6], ['authentic', 5], ['certificate id', 6], ['qr', 4], ['scan', 4], ['validate', 5], ['jaanch', 4]], topic: 'verify',
       a: [`Every certificate has a unique ID like BVA-27-0001 and a QR code. Scan the QR, or enter the ID at ${SITE}#verify, and it opens the honoree's official page on this website. A fake can't pass this check.`], c: ['Is it genuine?'] },
@@ -243,7 +261,7 @@
     { id: 'job', k: [['job', 5], ['volunteer', 5], ['internship', 6], ['work with you', 6], ['career', 5], ['hiring', 5], ['join your team', 6], ['naukri', 5]],
       a: ['Thank you for wanting to help 🙏 Write to hello@bhaktivedantaawards.com with a little about yourself and how you\'d like to serve.'] },
     { id: 'privacy', k: [['privacy', 6], ['my data', 6], ['personal data', 6], ['information safe', 6], ['spam', 4], ['share my number', 6]],
-      a: ['Your details are used only to review the nomination and to contact you about it. We never sell or share them, and your honoree page shows only what you approve: name, photo, honour and citation.'] },
+      a: [`Your details are used only to review the nomination, contact you about it and deliver your honour. We never sell them, and your honoree page shows only what you approve: name, photo, honour and citation. You can ask us to delete your data at any time. Full policy: ${SITE}privacy.html`], c: ['How do I delete my data?'] },
     { id: 'language', k: [['in hindi', 7], ['hindi me', 7], ['hindi mein', 7], ['in odia', 7], ['odia re', 7], ['in english', 7], ['hindi', 5], ['odia', 4], ['oriya', 4], ['bengali', 4], ['language', 5], ['bhasha', 5], ['english', 3]],
       a: ['You can write to me in English, हिन्दी or ଓଡ଼ିଆ, and the nomination form accepts stories in any language. Our team on WhatsApp speaks English, Hindi and Odia.'],
       hi: ['ज़रूर, अब से मैं हिन्दी में जवाब दूँगा 🙏 पूछिए, क्या जानना चाहेंगे: सम्मान, पैकेज या नामांकन?'], or: ['ନିଶ୍ଚୟ 🙏 ପଚାରନ୍ତୁ, ମୁଁ ସାହାଯ୍ୟ କରିବି।'] },
@@ -282,14 +300,16 @@
   function score(qn, words) {
     let best = null, second = 0;
     for (const it of I) {
-      let s = 0, hits = 0; const got = it.k.filter(([t]) => has(qn, words, t));
-      for (const [t, w] of got) if (!got.some(([u]) => u !== t && u.includes(t))) { s += w; hits++; }
+      const got = it.k.map(([t, w]) => [t, w, has(qn, words, t, it.exact)]).filter(x => x[2]);
+      const by = {};   // one score per word of the question: "samaroh", "samaaroh" and "samroh" all matching one word count once
+      for (const [t, w, at] of got) if (!got.some(([u]) => u !== t && u.includes(t))) by[at] = Math.max(by[at] || 0, w);
+      let s = 0, hits = 0; for (const k in by) { s += by[k]; hits++; }
       if (!s) continue;
       if (it.max && words.length > it.max + 1) s *= 0.35;          // "hi" inside a long question shouldn't win
       s += hits > 1 ? 0.5 * (hits - 1) : 0;
       if (!best || s > best.s) { second = best ? best.s : 0; best = { it, s }; } else if (s > second) second = s;
     }
-    if (best && ['price', 'delivery', 'recommend', 'certificate', 'honours', 'nominate'].includes(best.it.id)) {   // "how much is the trophy" → trophy
+    if (best && ['price', 'recommend', 'certificate', 'honours', 'nominate'].includes(best.it.id)) {   // "how much is the trophy" → trophy
       for (const id of ['free', 'fee', 'signature', 'trophy', 'film', 'samaroh', 'hardbound', 'ecert', 'medal', 'gita', 'abroad', 'recommend', 'h_seva', 'h_vidya', 'h_yuva', 'h_gaurav', 'h_prerana', 'h_vibhuti']) {
         if (id === best.it.id) continue; const it = I.find(x => x.id === id); if (!it) continue;
         const got = it.k.filter(([t]) => has(qn, words, t)); const sc = got.reduce((a, [, w]) => a + w, 0);

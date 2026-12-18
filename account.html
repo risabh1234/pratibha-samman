@@ -89,7 +89,7 @@ h2{font:600 30px/1.1 'Cormorant Garamond',serif;color:var(--maroon)}
 .sub{margin-top:6px;color:var(--ink-2);font-size:14.5px}
 form{margin-top:22px;display:grid;gap:14px}
 .f{position:relative}
-.f input{width:100%;height:56px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:22px 16px 8px;font:500 15.5px Inter,sans-serif;color:var(--ink);outline:none;
+.f input{width:100%;height:56px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:22px 16px 8px;font:500 16px Inter,sans-serif;color:var(--ink);outline:none;
   transition:border-color .2s,box-shadow .25s}
 .f input::placeholder{color:transparent}
 .f label{position:absolute;left:16px;top:18px;font-size:15px;color:#8a7466;pointer-events:none;transform-origin:0 0;transition:transform .22s var(--ease),color .22s}
@@ -202,6 +202,10 @@ body.member .card:before{display:none}
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .chip.review{background:#f3ead9;color:#6b4f19}.chip.selected{background:#fff1cc;color:#7a5410}.chip.paid{background:#e9f1fb;color:#1f4f7a}
 .chip.approved{background:#e5f3ea;color:#1f5a35}.chip.declined{background:#f4ecec;color:#7d1d24}
+.nom.due{border-color:#d9b866;background:#fffaf0}
+.due-box{grid-column:1/-1;margin-top:8px;padding-top:12px;border-top:1px solid #efe1c2}
+.due-box p{font-size:14px;line-height:1.55;color:var(--ink-2);margin:0 0 12px}
+.due-box .pay{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:linear-gradient(180deg,#f0d58a,#c9a24b);color:#2a0a0e;font-weight:600;font-size:15px;text-decoration:none}
 .nom .go{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--maroon)}
 .empty{text-align:center;padding:28px 10px 8px;color:var(--ink-2)}
 .empty svg{width:54px;height:54px;opacity:.8;margin-bottom:10px}
@@ -514,8 +518,10 @@ async function openProfile() {
     const list = noms.data || [];
     $('noms').innerHTML = list.length ? list.map(n => {
       const [label, cls] = STATUS[n.status] || ['In progress', 'review'];
-      const link = n.cert_id ? `<a class="go" href="certificate.html?id=${encodeURIComponent(n.cert_id)}">View certificate →</a>` : (n.status === 'selected' || n.status === 'paid') ? `<a class="go" href="./?pay=${encodeURIComponent(n.ref)}">Open your honour page →</a>` : '';
-      return `<div class="nom"><b>${esc(n.name)}</b><small>${esc((n.category || '').replace(/^Bhaktivedanta\s+/, ''))} · ${new Date(n.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · Ref ${esc(n.ref)}</small><div class="st"><span class="chip ${cls}">${label}</span>${link}</div></div>`;
+      const pay = `./?pay=${encodeURIComponent(n.ref)}`;
+      const link = n.cert_id ? `<a class="go" href="certificate.html?id=${encodeURIComponent(n.cert_id)}">View certificate →</a>` : n.status === 'paid' ? `<a class="go" href="${pay}">Open your honour page →</a>` : '';
+      const due = n.status === 'selected' ? `<div class="due-box"><p><b>Congratulations! 🎉</b> ${esc(n.name)} has been selected. Pay for the ${esc(n.package || 'package')} to receive the honour; your e-certificate and award letter appear as soon as the payment is confirmed.</p><a class="pay" href="${pay}">Pay and view your honour →</a></div>` : '';
+      return `<div class="nom${due ? ' due' : ''}"><b>${esc(n.name)}</b><small>${esc((n.category || '').replace(/^Bhaktivedanta\s+/, ''))} · ${new Date(n.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · Ref ${esc(n.ref)}</small><div class="st"><span class="chip ${cls}">${label}</span>${link}</div>${due}</div>`;
     }).join('') : `<div class="empty"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lotus"/></svg><p>No nominations with <b>${esc(user.email)}</b> yet.</p><p style="margin-top:14px"><a class="btn btn-gold" href="./#nominate" style="width:auto;padding:0 24px;height:48px">Nominate someone inspiring</a></p></div>`;
     if (!fullName) { openTab('details'); msg('mDetails', 'Welcome! Tell us your name so we can greet you properly.', 'info'); if (HOVER) $('dName').focus(); }
   } finally { state.opening = false; }

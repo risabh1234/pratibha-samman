@@ -33,7 +33,7 @@ h1{font-size:34px;margin-bottom:6px} h2{font-size:26px;margin-bottom:12px}
 .btn-sm{padding:6px 12px;font-size:13px}
 .btn:disabled{opacity:.55;cursor:wait}
 label{display:block;font-size:13px;font-weight:600;color:var(--maroon-2);margin:12px 0 4px}
-input,select,textarea{width:100%;font:15px Inter,sans-serif;padding:10px 12px;border:1px solid #d9c7a4;border-radius:10px;background:#fffdf8;color:var(--ink)}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid #d9c7a4;border-radius:10px;background:#fffdf8;color:var(--ink)}
 textarea{min-height:120px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-2);border-color:var(--gold)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -83,6 +83,10 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
 .wa-item:hover,.wa-item.on{background:#fbf1dc}
 .wa-item b{display:block}.wa-item span{font-size:12.5px;color:#7a5f55;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wa-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f9d55;margin-left:6px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);max-width:min(560px,calc(100vw - 24px));background:#fffdf8;color:#2a1a17;border:1px solid #e0cfa8;border-radius:14px;box-shadow:0 14px 40px -12px rgba(30,5,8,.45);padding:12px 40px 12px 16px;font-size:14px;line-height:1.55;opacity:0;pointer-events:none;transition:opacity .2s,transform .26s cubic-bezier(.16,1,.3,1);z-index:99}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast .btn{margin-top:8px}
+#toast .tx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;line-height:1;color:#8a7768;cursor:pointer;padding:4px}
 .wa-want{display:inline-block;font-style:normal;margin-left:8px;background:#b3261e;color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:10px;vertical-align:1px}
 .wa-item.want{background:#fdecea}
 #tabWa .wa-want{margin-left:6px}
@@ -357,7 +361,7 @@ function drawNoms(){
       <div class="actions">
         <label style="margin:0">Status</label>
         <select style="width:auto" data-status="${esc(n.ref)}">${STATUSES.map(s=>`<option value="${s}"${s===n.status?' selected':''}>${SLABEL[s]}</option>`).join('')}</select>
-        <button class="btn btn-wa btn-sm" data-select="${esc(n.ref)}">✓ Select &amp; send payment link (WhatsApp)</button>
+        ${n.status==='new'?`<button class="btn btn-wa btn-sm" data-select="${esc(n.ref)}">✓ Select &amp; send payment link</button>`:n.status==='selected'?`<button class="btn btn-wa btn-sm" data-resend="${esc(n.ref)}">Send payment link again</button>`:''}
         <button class="btn btn-gold btn-sm" data-issue="${esc(n.ref)}">Issue certificate →</button>
       </div>
     </td></tr>`).join('');
@@ -369,6 +373,8 @@ $('nBody').addEventListener('click',e=>{
   if(iss){issueFrom(iss.dataset.issue);return;}
   const sel=e.target.closest('[data-select]');
   if(sel){selectAndSend(sel.dataset.select);return;}
+  const rs=e.target.closest('[data-resend]');
+  if(rs){notify(rs.dataset.resend,'selected');return;}
   const tr=e.target.closest('tr.row'); if(tr) $('d-'+tr.dataset.ref).classList.toggle('hide');
 });
 $('nBody').addEventListener('change',async e=>{
@@ -379,41 +385,35 @@ $('nBody').addEventListener('change',async e=>{
   const nn=NOMS.find(n=>n.ref===ref); nn.status=status;
   if(status==='paid'||status==='approved'){ if(!nn.paid_at) nn.paid_at=new Date().toISOString(); } else nn.paid_at=null;
   const pill=s.closest('tr').previousElementSibling.querySelector('.pill'); pill.className='pill '+status; pill.textContent=SSHORT[status]||status;
-  if(status==='paid'&&!DEMO){ await loadNoms(); await loadHonorees(); sendReady(ref); }   // the database issues the certificate itself; then the honoree gets their links
+  if(status==='selected'&&!DEMO){ drawNoms(); $('d-'+ref)?.classList.remove('hide'); notify(ref,'selected'); }
+  if(status==='paid'&&!DEMO){ await loadNoms(); await loadHonorees(); $('d-'+ref)?.classList.remove('hide'); notify(ref,'paid'); }   // the database issues the certificate itself; then the honoree gets their links
 });
 
-/* payment confirmed: the honoree receives certificate, award letter and page links on WhatsApp */
-async function sendReady(ref){
-  const n=NOMS.find(x=>x.ref===ref); if(!n) return;
-  const who=(n.title&&n.title!=='—'?n.title+' ':'')+n.name, payer=n.nominating!=='Myself'&&n.nominator_phone?n.nominator_phone:n.phone;
-  if(WA_ON){
-    const j=await waCall({action:'notify_paid',ref});                       // the honoree: their links (template if needed)
-    if(payer!==n.phone) await waCall({action:'send',to:waNum(payer),ref,text:`Namaste 🙏 Thank you, the payment for ${who}'s honour is confirmed. Their certificate, award letter and official page: ${SITE}?pay=${encodeURIComponent(n.ref)}`});
-    if(j.ok) return;
-  }
-  const msg=`Namaste ${who} 🙏\n\nThank you, your payment is confirmed and your honour is ready.\n\nYour certificate, award letter and official page: ${SITE}?pay=${encodeURIComponent(n.ref)}\n${n.package!=='E-Certificate'?'\nYour '+pkgLabel(n)+' is now being prepared; the same link shows its progress and courier tracking.\n':''}\nWith respect,\nTeam Bhaktivedanta Awards`;
-  window.open(`https://wa.me/${waNum(payer)}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
-}
-
-/* select a nomination: open WhatsApp with the congratulations + payment link, and mark it "selected" */
+/* tell the honoree: WhatsApp (sent automatically whenever WhatsApp allows it) and email, both from the server.
+   If WhatsApp could not send it, a button opens WhatsApp with the message already written: press Send. */
 const waNum=p=>String(p||'').replace(/\D/g,'').replace(/^0+/,'').replace(/^(\d{10})$/,'91$1');
+function toast(html,ms){let t=$('toast'); if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t);}
+  t.innerHTML=html+'<button class="tx" aria-label="Close">×</button>'; t.className='show'; t.querySelector('.tx').onclick=()=>t.className='';
+  clearTimeout(t._h); if(ms) t._h=setTimeout(()=>t.className='',ms);}
+async function notify(ref,event){
+  const n=NOMS.find(x=>x.ref===ref); if(!n||DEMO) return;
+  toast(`Sending to ${esc(n.name)}…`);
+  let j={}; try{ j=await waCall({action:'notify',ref,event}); }catch(e){ j={error:String(e)}; }
+  const to=n.nominating!=='Myself'&&n.nominator_phone?n.nominator_phone:n.phone;
+  const em=j.email&&j.email.ok?'<b>Email sent ✓</b>':`Email not sent: ${esc((j.email&&j.email.error)||j.error||'error')}`;
+  if(j.wa&&j.wa.ok){ toast(`${em} · <b>WhatsApp sent ✓</b>`,7000); }
+  else if(j.text){ toast(`${em}<br>WhatsApp could not send it automatically. <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waNum(to)}?text=${encodeURIComponent(j.text)}">Open WhatsApp to send →</a>`); }
+  else toast(`Could not send: ${esc(j.error||'error')}`);
+  if(typeof loadWa==='function') loadWa();
+}
 async function selectAndSend(ref){
   const n=NOMS.find(x=>x.ref===ref); if(!n) return;
-  const who=(n.title&&n.title!=='—'?n.title+' ':'')+n.name;
-  const msg=`Namaste ${who} 🙏\n\nCongratulations! You have been selected for the *${n.category}* 2027 by the Bhaktivedanta Awards.\n\nYour package: ${pkgLabel(n)} (₹${Number(n.amount).toLocaleString('en-IN')}).\nYour personal link: ${SITE}?pay=${encodeURIComponent(n.ref)}\nPay there by UPI. As soon as the payment is confirmed, the same link shows your certificate, ready to download, and your official honoree page goes live.\n\nWith respect,\nTeam Bhaktivedanta Awards`;
-  const to=n.nominating!=='Myself'&&n.nominator_phone?n.nominator_phone:n.phone;
-  let sent=false;
-  if(WA_ON&&!DEMO){ // official number: approved template, sent automatically
-    const j=await waCall({action:'send',to:waNum(to),template:'bva_selected',ref:n.ref,preview:msg,
-      params:[who,n.category,pkgLabel(n),Number(n.amount).toLocaleString('en-IN'),SITE+'?pay='+encodeURIComponent(n.ref)]});
-    sent=!!j.ok; if(!sent) alert('Automatic WhatsApp failed ('+(j.error||'error')+'). Opening WhatsApp instead.');
-  }
-  if(!sent) window.open(`https://wa.me/${waNum(to)}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   if(n.status==='new'){
     const {error}=DEMO?{}:await sb.from('nominations').update({status:'selected'}).eq('ref',ref);
-    if(error) return alert('WhatsApp opened, but the status could not be saved: '+error.message);
-    n.status='selected'; drawNoms();
+    if(error) return alert('Could not select: '+error.message);
+    n.status='selected'; drawNoms(); $('d-'+ref)?.classList.remove('hide');
   }
+  notify(ref,'selected');
 }
 
 /* ---------- Orders: everything that needs hands after payment ---------- */
@@ -528,13 +528,17 @@ $('waBot').addEventListener('change',async e=>{ if(DEMO) return; const j=await w
 async function loadWa(){ if(DEMO) return drawWa();
   const {data,error}=await sb.from('wa_messages').select('*').order('created_at',{ascending:true}).limit(2000);
   if(error){say('waMsg','Could not load messages: '+error.message,'err');return;} WA=data; drawWa(); }
-const wantsPerson=ms=>{ for(let i=ms.length-1;i>=0;i--){ const m=ms[i]; if(m.direction!=='out') continue; if(m.kind==='text') return false;
-  if(m.kind==='bot:handoff') return Date.now()-new Date(m.created_at)<12*3600e3; } return false; };
+/* what a conversation needs from a person: '' | 'Wants a person' | 'Payment to confirm' | 'Needs a reply' (until someone replies by hand) */
+const wantsPerson=ms=>{ for(let i=ms.length-1;i>=0;i--){ const m=ms[i]; if(m.direction!=='out') continue; if(m.kind==='text') return '';
+  const age=Date.now()-new Date(m.created_at);
+  if(m.kind==='bot:handoff') return age<12*3600e3?'Wants a person':'';
+  if(m.kind==='bot:screenshot') return age<72*3600e3?'Payment to confirm':'';
+  if(m.kind==='bot:flag') return age<24*3600e3?'Needs a reply':''; } return ''; };
 function drawWa(){ const by={}; WA.forEach(m=>{(by[m.phone]=by[m.phone]||[]).push(m);});
-  const convs=Object.entries(by).map(([ph,ms])=>({ph,ms,want:wantsPerson(ms),last:ms[ms.length-1],name:(ms.find(m=>m.name)||{}).name})).sort((a,b)=>(b.want-a.want)||(new Date(b.last.created_at)-new Date(a.last.created_at)));
+  const convs=Object.entries(by).map(([ph,ms])=>({ph,ms,want:wantsPerson(ms),last:ms[ms.length-1],name:(ms.find(m=>m.name)||{}).name})).sort((a,b)=>(!!b.want-!!a.want)||(new Date(b.last.created_at)-new Date(a.last.created_at)));
   const nWant=convs.filter(c=>c.want).length;
   $('tabWa').innerHTML='WhatsApp'+(nWant?`<i class="wa-want">${nWant}</i>`:''); document.title=(nWant?`(${nWant}) `:'')+document.title.replace(/^\(\d+\) /,'');
-  $('waList').innerHTML=convs.length?convs.map(c=>`<div class="wa-item${c.ph===WA_SEL?' on':''}${c.want?' want':''}" data-ph="${esc(c.ph)}"><b>${esc(c.name||'+'+c.ph)}${c.want?'<i class="wa-want">Wants a person</i>':c.last.direction==='in'?'<i class="wa-dot"></i>':''}</b><span>${esc(c.last.body||'')}</span></div>`).join(''):'<p class="muted">No messages yet.</p>';
+  $('waList').innerHTML=convs.length?convs.map(c=>`<div class="wa-item${c.ph===WA_SEL?' on':''}${c.want?' want':''}" data-ph="${esc(c.ph)}"><b>${esc(c.name||'+'+c.ph)}${c.want?`<i class="wa-want">${c.want}</i>`:c.last.direction==='in'?'<i class="wa-dot"></i>':''}</b><span>${esc(c.last.body||'')}</span></div>`).join(''):'<p class="muted">No messages yet.</p>';
   if(WA_SEL){ const ms=by[WA_SEL]||[]; const nm=(ms.find(m=>m.name)||{}).name;
     $('waHead').innerHTML=`<b>${esc(nm||'')}</b> <span class="muted">+${esc(WA_SEL)}</span>`;
     $('waBody').innerHTML=ms.map(m=>`<div class="wa-m ${m.direction}">${esc(m.body||'')}<small>${new Date(m.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}${m.direction==='out'&&m.status?' · '+esc(m.status):''}</small></div>`).join('');
