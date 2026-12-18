@@ -872,7 +872,7 @@ body.paying #wa-fab{display:none}
         <a href="#top" class="brand"><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span></a>
         <p>Honouring talent and service, in the spirit of Śrīla Prabhupāda.</p><p id="initLine" style="margin-top:8px"></p>
       </div>
-      <div><h3>Explore</h3><a href="#awards">The honours</a><a href="#packages">Packages</a><a href="#nominate">Nominate</a><a href="#verify">Verify a certificate</a><a href="privacy.html">Privacy policy</a></div>
+      <div><h3>Explore</h3><a href="#awards">The honours</a><a href="#packages">Packages</a><a href="#nominate">Nominate</a><a href="#verify">Verify a certificate</a><a href="terms.html">Terms &amp; refunds</a><a href="privacy.html">Privacy policy</a></div>
       <div><h3>Contact</h3><a href="#chat" data-open-chat>Chat with us</a><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp us</a><a id="ftMail" href="#">hello@bhaktivedantaawards.com</a><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a></div>
     </div>
     <div class="disclaimer">The Bhaktivedanta Awards is an independent, paid recognition programme. It is not a government award and is not affiliated with or endorsed by any government body, religious institution or publisher. Śrīla Prabhupāda's name is used respectfully to honour his example. © <span id="yr"></span> Bhaktivedanta Awards.</div>
@@ -1068,7 +1068,7 @@ async function openPay(ref){
   const w=document.getElementById('waLink'); w.textContent=noUpi?'Get UPI details on WhatsApp':'Send payment screenshot on WhatsApp';
   w.href=wa(`Namaste! Payment for ref ${r.ref}\nHonoree: ${r.name}\nPackage: ${r.package} (₹${amt})\n\n${noUpi?'Please share the UPI details.':'Attaching the payment screenshot.'}`);
   document.querySelector('#pay .form-note').textContent=noUpi?'Our team will reply on WhatsApp with the payment details.':'After paying, tap the green button and send the screenshot. As soon as we confirm it, usually within a few hours, this same page shows your e-certificate and award letter.';
-  if(!document.getElementById('payFee')) document.querySelector('#pay .form-note').insertAdjacentHTML('afterend','<p class="form-note" id="payFee">Where your fee goes: it covers making and delivering your honour and paying the staff who prepare it. The rest goes to charity.</p>');
+  if(!document.getElementById('payFee')) document.querySelector('#pay .form-note').insertAdjacentHTML('afterend','<p class="form-note" id="payFee">Where your fee goes: it covers making and delivering your honour and paying the staff who prepare it. The rest goes to charity.</p><p class="form-note">By paying you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Refund Policy</a>.</p>');
 }
 /* delivery progress for physical honours and films (stage set by the team in the admin "Orders" tab) */
 function trackHtml(r){
