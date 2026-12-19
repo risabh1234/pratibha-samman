@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://nygsftbcfhwblcfuucdx.supabase.co; frame-src https://www.youtube-nocookie.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://sdk.cashfree.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://nygsftbcfhwblcfuucdx.supabase.co https://*.cashfree.com; frame-src https://www.youtube-nocookie.com https://*.cashfree.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.cashfree.com; upgrade-insecure-requests">
 <script>/* sign-in links (one-time code, password reset) that land on the homepage go on to the account page */
 (function(){var h=location.hash,q=location.search;if(/(^#|&)(access_token|error_code)=/.test(h)||/[?&]token_hash=/.test(q)||/[?&]code=[^&]/.test(q)&&!/[?&](pay|id)=/.test(q))location.replace('account.html'+q+h)})();</script>
 
@@ -1190,7 +1190,7 @@ function drawQR(el,text,size){var q=qrcode(0,'M');q.addData(unescape(encodeURICo
 /* ===================== CONFIG — EDIT THESE ===================== */
 const CONFIG = {
   UPI_ID: "9861804981@idfcfirst",    // ← where every payment goes (empty = payment details are sent on WhatsApp)
-  PAYEE_NAME: "Risabh Bharadwaj",     // must match the bank account name, or UPI apps may warn the payer
+  PAYEE_NAME: "Risabh Bharadwaj",     // goes only inside the UPI link (must match the bank account name); never shown on the page
   PAYEE_BANK: "IDFC FIRST Bank",
   WHATSAPP: "917735315201",          // ← official WhatsApp number (+91 77353 15201), country code, no +
   EMAIL: "hello@bhaktivedantaawards.com",  // ← contact email (empty = Email link hidden)
@@ -1334,7 +1334,15 @@ async function openPay(ref){
   document.getElementById('coBody').innerHTML='<p class="sub" style="text-align:center;margin:30px 0">One moment…</p>';
   if(DEMO){ const ch=/choose/i.test(ref), rd=/ready/i.test(ref);
     CO.demo={ref:'BVA7K2Q9X',name:'Dr. Ananya Mishra',category:'Bhaktivedanta Vidyā Gaurav Sammān',package:ch?'':'Trophy',amount:ch?0:3499,status:rd?'approved':'selected',cert_id:rd?'SAMPLE-1':null,fulfil_stage:rd?'dispatched':null,courier:rd?'DTDC':null,tracking:rd?'D12345678':null,has_address:true,paid_claimed:false}; }
-  let r=null; try{ r=await coLoad(); }catch(_){}
+  let r=null; await gwCheck(); try{ r=await coLoad(); }catch(_){}
+  const back=new URLSearchParams(location.search).get('cf');
+  if(back&&r&&r.status==='selected'&&!DEMO){
+    document.getElementById('coBody').innerHTML='<div class="co-ok">✓</div><h2 style="text-align:center">Confirming your payment…</h2><p class="sub" style="text-align:center">This takes a few seconds.</p>';
+    let v={}; for(let i=0;i<4&&!v.paid;i++){ try{ v=await payFn({action:'verify',ref:CO.ref,order:back}); }catch(_){ } if(!v.paid) await new Promise(ok=>setTimeout(ok,2500)); }
+    history.replaceState(null,'','?pay='+encodeURIComponent(CO.ref));
+    if(v.paid){ try{ r=await coLoad(); }catch(_){} CO.r=r; return coRender(); }
+    CO.r=r; return coPay(r,'Your payment is not confirmed yet. If money left your account, open this link again in a few minutes and it will show as paid. If not, please try again.');
+  }
   CO.r=r; coRender();
 }
 function coRender(view){ const r=CO.r, b=document.getElementById('coBody');
@@ -1388,7 +1396,30 @@ async function saveQR(box,r){ const svg=box.querySelector('svg'); if(!svg) retur
   const blob=await new Promise(ok=>c.toBlob(ok,'image/png')), file=new File([blob],`Bhaktivedanta-Awards-${r.ref}.png`,{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:'Payment QR'}); return; }catch(_){ } }
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; a.click(); }
-function coPay(r){ const b=document.getElementById('coBody'), phone=matchMedia('(hover:none)').matches;
+/* Cashfree online payment: switched on by itself once the keys are saved on the server (pay function "status") */
+const GW={on:false,mode:'sandbox'};
+const payFn=body=>fetch(`${CONFIG.SUPABASE_URL}/functions/v1/pay`,{method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_KEY},body:JSON.stringify(body)}).then(r=>r.json());
+async function gwCheck(){ if(DEMO) return; try{ const j=await payFn({action:'status'}); GW.on=!!j.enabled; GW.mode=j.mode||'sandbox'; }catch(_){ GW.on=false; } }
+const loadJs=src=>new Promise((ok,no)=>{ const t=document.createElement('script'); t.src=src; t.onload=ok; t.onerror=no; document.head.appendChild(t); });
+function coPay(r,note){ return GW.on?coPayGw(r,note):coPayUpi(r); }
+function coPayGw(r,note){ const b=document.getElementById('coBody');
+  b.innerHTML=`${coSteps(2)}<p class="co-lbl">${esc(r.package)} · <button type="button" class="co-link" id="coChg">Change</button></p><div class="co-amt">${inr(r.amount)}</div>
+   ${note?`<p class="co-err">${esc(note)}</p>`:''}
+   <button class="co-btn gold" id="coGw">Pay ${inr(r.amount)} securely</button>
+   <div class="co-works"><span style="flex-basis:100%;text-align:center">UPI · Cards · Net banking</span>${['phonepe','gpay','paytm','upi'].map(l=>`<img src="img/pay/${l}.svg" alt="">`).join('')}</div>
+   <p class="co-trust">🔒 Secure payment to <b>Bhaktivedanta Awards</b>. It confirms by itself, and your certificate appears right here.</p>
+   <p class="co-err" id="coE" hidden></p>
+   <details class="co-more"><summary>Prefer to scan a QR?</summary><p class="co-note"><button type="button" class="co-link" id="coUpi">Pay by UPI QR and send the screenshot</button></p></details>`;
+  document.getElementById('coChg').onclick=()=>coRender('choose');
+  document.getElementById('coUpi').onclick=()=>coPayUpi(r);
+  const go=document.getElementById('coGw'), E=document.getElementById('coE');
+  go.onclick=async()=>{ go.disabled=true; go.textContent='Opening secure payment…'; E.hidden=true;
+    try{ const j=await payFn({action:'create',ref:r.ref}); if(!j.session) throw new Error(j.error||'no session');
+      if(!window.Cashfree) await loadJs('https://sdk.cashfree.com/js/v3/cashfree.js');
+      window.Cashfree({mode:j.mode}).checkout({paymentSessionId:j.session,redirectTarget:'_self'});
+    }catch(x){ E.textContent='The payment page did not open. Please try again, or pay by UPI QR below.'; E.hidden=false; go.disabled=false; go.textContent='Pay '+inr(r.amount)+' securely'; } };
+}
+function coPayUpi(r){ const b=document.getElementById('coBody'), phone=matchMedia('(hover:none)').matches;
   const q=`pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${r.amount}&cu=INR&tn=${encodeURIComponent('Award '+r.ref)}`, upi='upi://pay?'+q;
   b.innerHTML=`${coSteps(2)}<p class="co-lbl">${esc(r.package)} · <button type="button" class="co-link" id="coChg">Change</button></p><div class="co-amt">${inr(r.amount)}</div>
    ${phone?`<div class="co-works"><span>Works with</span>${['phonepe','gpay','paytm','upi'].map(l=>`<img src="img/pay/${l}.svg" alt="${{phonepe:'PhonePe',gpay:'Google Pay',paytm:'Paytm',upi:'UPI'}[l]}" loading="eager">`).join('')}</div>
@@ -1401,10 +1432,12 @@ function coPay(r){ const b=document.getElementById('coBody'), phone=matchMedia('
           :`<div class="co-qr" id="coQr"></div><p class="co-note" style="margin-top:2px">Scan with PhonePe, Google Pay, Paytm or any UPI app.<br>The amount fills in by itself.</p>
       <div class="co-works" style="margin-top:10px">${['phonepe','gpay','paytm','upi'].map(l=>`<img src="img/pay/${l}.svg" alt="">`).join('')}</div>`}
    <button class="co-btn line" id="coPaid">I've paid ✓</button>
-   <p class="co-trust">🔒 Paying <b>${esc(CONFIG.PAYEE_NAME)}</b>${CONFIG.PAYEE_BANK?' · '+esc(CONFIG.PAYEE_BANK):''}, our official account</p>
+   <p class="co-trust">🔒 Official account of the Bhaktivedanta Awards${CONFIG.PAYEE_BANK?' · '+esc(CONFIG.PAYEE_BANK):''}. Your UPI app shows the account holder's name.</p>
+   ${GW.on?'<p class="co-note"><button type="button" class="co-link" id="coGwBack">← Back to secure online payment</button></p>':''}
    ${phone?'':`<details class="co-more"><summary>Pay with the UPI ID instead</summary><p class="co-note">UPI ID <b>${esc(CONFIG.UPI_ID)}</b> <button type="button" class="copy" data-copy="${esc(CONFIG.UPI_ID)}">Copy</button><br>Amount ${inr(r.amount)}</p></details>`}`;
   const qb=document.getElementById('coQr'); makeQR(qb,upi,phone?170:190);
   document.getElementById('coChg').onclick=()=>coRender('choose');
+  const gb=document.getElementById('coGwBack'); if(gb) gb.onclick=()=>coPayGw(r);
   const sv=document.getElementById('coSave'); if(sv) sv.onclick=async()=>{ await saveQR(qb,r); CO.tapped=1; sv.textContent='Saved ✓ Now open your UPI app'; };
   b.querySelectorAll('[data-copy]').forEach(x=>x.onclick=async()=>{ try{ await navigator.clipboard.writeText(x.dataset.copy); x.textContent='Copied ✓'; }catch(_){ x.textContent=x.dataset.copy; } CO.tapped=1; setTimeout(()=>x.textContent='Copy',2500); });
   const paid=document.getElementById('coPaid');
