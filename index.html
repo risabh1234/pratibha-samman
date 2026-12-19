@@ -274,6 +274,20 @@ nav.scrolled .brand svg{width:38px;height:38px}
 @media (max-width:600px){.finale-ctas{flex-direction:column;gap:18px}.finale-ctas .btn{width:100%;justify-content:center}.finale{padding-bottom:150px}}
 html.lite .next-up i{animation:none}
 @media (prefers-reduced-motion:reduce){nav,nav .wrap,.lamp{transition:none}.next-up i{animation:none}}
+
+/* menu cards with pictures */
+.ms-ic.pic{overflow:hidden;background:#2a070a;box-shadow:inset 0 0 0 1.5px rgba(232,200,119,.55),0 6px 16px -8px rgba(0,0,0,.7)}
+.ms-ic.pic img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;transform:scale(1.02)}
+.ms-ic.pic .ms-medal{width:86%;height:86%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+/* the sound switch: green when on */
+.sw{display:flex;align-items:center;justify-content:space-between;width:100%;gap:14px;min-height:50px;padding:0;border:0;background:none;color:#efe2cc;font:inherit;font-size:16.5px;cursor:pointer;text-align:left}
+.sw-t{position:relative;flex:none;width:50px;height:30px;border-radius:999px;background:#6b5550;transition:background-color .25s}
+.sw-t i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .32s cubic-bezier(.16,1,.3,1)}
+.sw[aria-checked="true"] .sw-t{background:#34c759}
+.sw[aria-checked="true"] .sw-t i{transform:translateX(20px)}
+.sw:focus-visible .sw-t{outline:2px solid #e8c877;outline-offset:2px}
+.ft-sw{width:auto;min-height:40px;margin-top:8px;font-size:14px;color:inherit;opacity:.9}
+@media (max-width:960px){.ft-sw{display:none}}
 </style>
 <style>
 /* =====================================================================
@@ -794,8 +808,8 @@ body.paying #wa-fab{display:none}
 
 <div id="msheet" class="ms" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="ms-top"><a href="#top" class="brand" data-ms-go><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span></a><button type="button" class="ms-close" id="msClose">Close <span aria-hidden="true">×</span></button></div>
-  <ul class="ms-list"><li style="--i:0"><a href="#awards" class="ms-item" data-ms-go><span class="ms-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span class="ms-t"><b>Six honours</b><small>Tap one to see its trophy</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:1"><a href="#packages" class="ms-item" data-ms-go><span class="ms-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM3 5h18v4H3zM12 5v15M12 5c-1.5-2.5-5-2.5-5 0M12 5c1.5-2.5 5-2.5 5 0"/></svg></span><span class="ms-t"><b>Packages</b><small>From ₹499 · pay only if selected</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:2"><a href="#how" class="ms-item" data-ms-go><span class="ms-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.3 7.2l7.4 3.6M15.7 13.2l-7.4 3.6"/></svg></span><span class="ms-t"><b>How it works</b><small>Nominate, get selected, receive</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:3"><a href="#verify" class="ms-item" data-ms-go><span class="ms-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="ms-t"><b>Verify a certificate</b><small>Scan the QR or type the ID</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:4"><a href="#faq" class="ms-item" data-ms-go><span class="ms-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg></span><span class="ms-t"><b>Questions</b><small>Answers in plain words</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li></ul>
-  <ul class="ms-plain" style="--i:5"><li><a href="#chat" data-open-chat data-ms-go>Ask a question</a></li><li><a href="#" id="msWa" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="account.html" id="msAcct">Sign in</a></li></ul>
+  <ul class="ms-list"><li style="--i:0"><a href="#awards" class="ms-item" data-ms-go><span class="ms-ic pic"><img src="img/trophy.webp" alt="" style="object-position:50% 18%" loading="lazy" decoding="async"></span><span class="ms-t"><b>Six honours</b><small>Tap one to see its trophy</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:1"><a href="#packages" class="ms-item" data-ms-go><span class="ms-ic pic"><svg viewBox="0 0 200 200" class="ms-medal" aria-hidden="true"><use href="#medallion"/></svg></span><span class="ms-t"><b>Packages</b><small>From ₹499 · pay only if selected</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:2"><a href="#how" class="ms-item" data-ms-go><span class="ms-ic pic"><img src="img/menu/how.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-t"><b>How it works</b><small>Nominate, get selected, receive</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:3"><a href="#verify" class="ms-item" data-ms-go><span class="ms-ic pic"><img src="img/certificate.webp" alt="" style="object-position:30% 50%" loading="lazy" decoding="async"></span><span class="ms-t"><b>Verify a certificate</b><small>Scan the QR or type the ID</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:4"><a href="#faq" class="ms-item" data-ms-go><span class="ms-ic pic"><img src="img/menu/faq.jpg" alt="" style="object-position:50% 20%" loading="lazy" decoding="async"></span><span class="ms-t"><b>Questions</b><small>Answers in plain words</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li></ul>
+  <ul class="ms-plain" style="--i:5"><li><a href="#chat" data-open-chat data-ms-go>Ask a question</a></li><li><a href="#" id="msWa" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="account.html" id="msAcct">Sign in</a></li><li><button type="button" class="sw" role="switch" aria-checked="true" id="msSnd"><span>Sounds</span><span class="sw-t" aria-hidden="true"><i></i></span></button></li></ul>
   <a href="#nominate" class="btn btn-gold ms-cta" data-ms-go style="--i:6">Nominate · free</a>
 </div>
 <header class="hero" id="top">
@@ -1053,7 +1067,7 @@ body.paying #wa-fab{display:none}
         <p>Honouring talent and service, in the spirit of Śrīla Prabhupāda.</p><p id="initLine" style="margin-top:8px"></p>
       </div>
       <div><h3>Explore</h3><a href="#awards">The honours</a><a href="#packages">Packages</a><a href="#nominate">Nominate</a><a href="#verify">Verify a certificate</a><a href="terms.html">Terms &amp; refunds</a><a href="privacy.html">Privacy policy</a></div>
-      <div><h3>Contact</h3><a href="#chat" data-open-chat>Chat with us</a><button type="button" class="snd-sw" id="sndSw"></button><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp us</a><a id="ftMail" href="#">hello@bhaktivedantaawards.com</a><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a></div>
+      <div><h3>Contact</h3><a href="#chat" data-open-chat>Chat with us</a><button type="button" class="sw ft-sw" role="switch" aria-checked="true" id="sndSw"><span>Sounds</span><span class="sw-t" aria-hidden="true"><i></i></span></button><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp us</a><a id="ftMail" href="#">hello@bhaktivedantaawards.com</a><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a></div>
     </div>
     <div class="disclaimer">The Bhaktivedanta Awards is an independent, paid recognition programme. It is not a government award and is not affiliated with or endorsed by any government body, religious institution or publisher. Śrīla Prabhupāda's name is used respectfully to honour his example. © <span id="yr"></span> Bhaktivedanta Awards.</div>
   </div>
@@ -1199,7 +1213,9 @@ function snd(kind){ if(!SND.on) return; try{ const C=SND.C||(SND.C=new (window.A
   if(navigator.vibrate&&kind!=='chime') navigator.vibrate(kind==='success'?[8,40,10]:5); }catch(_){} }
 /* the soft click only on real buttons people press to act: hero shortcuts, main buttons, choosing and paying. Links, menus, chat and folds stay quiet. */
 document.addEventListener('click',e=>{ const t=e.target.closest('.btn,.qk,.co-btn,.co-opt,.co-app,.who label'); if(!t||t.closest('nav,#msheet,#chat,footer,.hon')) return; snd('tap'); },{capture:true});
-const sw=document.getElementById('sndSw'), swT=()=>sw.textContent=SND.on?'Sounds: on':'Sounds: off'; swT(); sw.onclick=()=>{ SND.on=!SND.on; localStorage.setItem('bva_sound',SND.on?'on':'off'); swT(); snd('tap'); };
+const SWS=[document.getElementById('sndSw'),document.getElementById('msSnd')].filter(Boolean);
+const swT=()=>SWS.forEach(x=>x.setAttribute('aria-checked',SND.on?'true':'false'));
+SWS.forEach(x=>x.onclick=()=>{ SND.on=!SND.on; localStorage.setItem('bva_sound',SND.on?'on':'off'); swT(); snd('tap'); }); swT();
 document.getElementById('yr').textContent = new Date().getFullYear();
 function loadCities(){ if(window._cities) return; window._cities=1;
   const t=document.createElement('script'); t.src='cities.js';
