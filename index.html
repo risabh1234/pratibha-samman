@@ -220,6 +220,46 @@ html.lite .ms.in .ms-list li,html.lite .ms.in .ms-plain,html.lite .ms.in .ms-cta
 html.lite .hs-back,html.lite .cx-b{backdrop-filter:none;-webkit-backdrop-filter:none}
 html.lite .hs-tro,html.lite .hs-stage.turn .hs-tro,html.lite .hs-sheen,html.lite .hs-glow,html.lite .showcase img,html.lite .track{animation:none!important}
 html.lite .hon,html.lite .co-card,html.lite .ms-item{box-shadow:none}
+
+/* ---- the top bar: a floating capsule with a gold progress line (inspired by the Āroha header, our own form) ---- */
+:root{--nav:84px}
+nav{position:sticky;top:0;z-index:40;padding:10px clamp(8px,2.4vw,22px) 0;background:linear-gradient(180deg,var(--night-2) 55%,transparent);border:0!important;pointer-events:none;transition:transform .42s var(--ease-spring,cubic-bezier(.16,1,.3,1))}
+nav .wrap{pointer-events:auto;position:relative;height:64px;max-width:calc(var(--wrap) + 40px);padding:0 10px 0 16px;border-radius:22px;
+  background:linear-gradient(180deg,rgba(74,15,22,.94),rgba(34,6,10,.94));border:1px solid rgba(232,200,119,.24);
+  box-shadow:0 14px 34px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,236,190,.09);transition:height .35s var(--ease-spring,cubic-bezier(.16,1,.3,1)),box-shadow .35s,border-color .35s}
+nav.scrolled .wrap{height:56px;border-color:rgba(232,200,119,.34);box-shadow:0 18px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,236,190,.1)}
+nav.away{transform:translateY(-112%)}
+nav .brand svg{transition:width .35s var(--ease-spring,cubic-bezier(.16,1,.3,1)),height .35s}
+nav.scrolled .brand svg{width:38px;height:38px}
+.nav-prog{position:absolute;left:18px;right:18px;bottom:-1px;height:2px;border-radius:2px;overflow:hidden;pointer-events:none}
+.nav-prog i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8f6420,#e8c877,#fff2c4)}
+.navlinks{position:relative}
+.navlinks a.on{color:var(--gold-hi,#f3dc9a)}
+.lamp{position:absolute;bottom:-10px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#e8c877,transparent);opacity:0;pointer-events:none;transition:transform .45s var(--ease-spring,cubic-bezier(.16,1,.3,1)),width .45s var(--ease-spring,cubic-bezier(.16,1,.3,1)),opacity .25s}
+.nav-nom{display:none}
+@media (max-width:960px){
+  nav .wrap{padding:0 6px 0 12px;border-radius:20px}
+  .lamp{display:none}
+  .nav-nom{display:inline-flex;align-items:center;height:36px;padding:0 14px;margin-left:auto;margin-right:6px;border-radius:999px;border:1px solid rgba(232,200,119,.55);color:var(--gold-hi,#f3dc9a);font:600 13.5px Inter,sans-serif;text-decoration:none;opacity:0;transform:translateX(8px) scale(.96);pointer-events:none;transition:opacity .3s,transform .35s var(--ease-spring,cubic-bezier(.16,1,.3,1))}
+  body.past-hero .nav-nom{opacity:1;transform:none;pointer-events:auto}
+  nav .brand b{font-size:13px;letter-spacing:.2em}nav .brand small{font-size:9px}
+}
+@media (max-width:380px){nav .brand span{display:none}}
+/* "next" links: every section ends by pointing to the next one */
+.next-up{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:100%;margin:46px auto 0;padding:12px 20px;border-radius:999px;border:1px solid rgba(232,200,119,.3);color:var(--gold-2,#e8c877);text-decoration:none;font-size:14.5px;transition:transform .25s var(--ease-spring,cubic-bezier(.16,1,.3,1)),border-color .2s,background-color .2s}
+.next-up b{font-weight:500;color:var(--ivory)}.next-up i{font-style:normal;display:inline-block;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.next-up:active{transform:scale(.97)}@media (hover:hover){.next-up:hover{border-color:rgba(232,200,119,.7);background:rgba(232,200,119,.08)}}
+.paper .next-up,.verify .next-up{color:var(--maroon)}
+/* the closing invitation: end on a high note */
+.finale{position:relative;text-align:center;padding:110px 0 120px;background:radial-gradient(90% 70% at 50% 30%,#7a1d26 0%,#4a0f14 45%,var(--night) 100%);overflow:hidden}
+.finale .medal{width:110px;height:110px;margin:0 auto 26px;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.finale h2{font-size:clamp(38px,6vw,64px);line-height:1.05;color:var(--ivory);margin-bottom:18px}
+.finale p{max-width:560px;margin:0 auto 32px;color:#e9dccb;font-size:17px;line-height:1.65}
+.finale-ctas{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+@media (max-width:600px){.finale-ctas{flex-direction:column;gap:18px}.finale-ctas .btn{width:100%;justify-content:center}.finale{padding-bottom:150px}}
+html.lite .next-up i{animation:none}
+@media (prefers-reduced-motion:reduce){nav,nav .wrap,.lamp{transition:none}.next-up i{animation:none}}
 </style>
 <style>
 /* =====================================================================
@@ -730,7 +770,10 @@ body.paying #wa-fab{display:none}
       <a href="#chat" data-open-chat>Ask us</a>
       <a href="account.html" id="navAcct" class="acct">Sign in</a>
       <a href="#nominate" class="btn btn-sm">Nominate</a>
+      <span class="lamp" aria-hidden="true"></span>
     </div>
+    <a href="#nominate" class="nav-nom" id="navNom">Nominate</a>
+    <span class="nav-prog" aria-hidden="true"><i id="navProg"></i></span>
     <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="msheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
   </div>
 </nav>
@@ -804,7 +847,7 @@ body.paying #wa-fab{display:none}
   </div>
 </section>
 
-<section class="duo showcase sep">
+<section class="duo showcase sep" id="trophy">
   <div class="wrap">
     <figure><img src="img/trophy.webp" alt="The Lotus Arch trophy: a gold-rimmed arch with Śrīla Prabhupāda's portrait, on a dark wood base with a gold name plate" width="688" height="1078" loading="lazy" decoding="async"></figure>
     <div>
@@ -976,6 +1019,15 @@ body.paying #wa-fab{display:none}
       </div>
     </div>
     <div class="faq-more"><button type="button" class="btn btn-ghost btn-sm" id="faqMoreBtn" aria-expanded="false" aria-controls="faqMore">More questions</button><button type="button" class="btn btn-ghost btn-sm" data-open-chat>Ask our assistant</button><a class="btn btn-ghost btn-sm" id="faqWa" href="#" target="_blank" rel="noopener">WhatsApp us</a></div>
+  </div>
+</section>
+
+<section class="finale" id="finale">
+  <div class="wrap">
+    <svg class="medal" viewBox="0 0 200 200" aria-hidden="true"><use href="#medallion"/></svg>
+    <h2>Someone you know<br>deserves this.</h2>
+    <p>A teacher who stayed late. A doctor who never said no. A young person quietly lifting others. It takes one minute, it is free, and they will remember who nominated them.</p>
+    <div class="finale-ctas"><a href="#nominate" class="btn btn-gold">Nominate · free</a><a href="#chat" class="link" data-open-chat>Ask a question first</a></div>
   </div>
 </section>
 
@@ -1371,10 +1423,28 @@ document.getElementById('vform').addEventListener('submit',e=>{
   if(!id){out.textContent='Enter a certificate ID.';return;}
   out.textContent=''; openProfile(id);
 });
+/* the bar: which section you are in lights up; on desktop a gold lamp glides under the link you point at */
+(()=>{ const links=[...document.querySelectorAll('.navlinks a[href^="#"]:not(.btn)')], lamp=document.querySelector('.lamp'), box=document.querySelector('.navlinks');
+  const put=a=>{ if(!a||innerWidth<=960){lamp.style.opacity=0;return;} lamp.style.width=a.offsetWidth+'px'; lamp.style.transform=`translateX(${a.offsetLeft}px)`; lamp.style.opacity=1; };
+  let cur=null; links.forEach(a=>a.addEventListener('mouseenter',()=>put(a))); box.addEventListener('mouseleave',()=>put(cur));
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ const id='#'+e.target.id; cur=links.find(a=>a.getAttribute('href')===id)||null; links.forEach(a=>a.classList.toggle('on',a===cur)); if(!box.matches(':hover')) put(cur); } }); },{rootMargin:'-45% 0px -50% 0px'}); secs.forEach(x=>io.observe(x)); }
+})();
+/* every section ends by pointing to the next one, so the page reads like a story to the end */
+(()=>{ const N=[['#awards','#trophy','Next','See the trophy up close'],['#trophy','#packages','Next','Choose how your honour arrives'],['#packages','#how','Next','How it works, in four steps'],['#how','#nominate','Next','Nominate in one minute'],['#verify','#faq','Next','Your questions, answered']];
+  N.forEach(([from,to,k,t])=>{ const sec=document.querySelector(from), w=sec&&sec.querySelector('.wrap'); if(!w) return;
+    w.insertAdjacentHTML('beforeend',`<a class="next-up" href="${to}">${k} · <b>${t}</b> <i aria-hidden="true">↓</i></a>`); });
+})();
 /* reveals: section heads and pictures arrive once; cards and text never move */
 (()=>{
   const nav=document.querySelector('nav'), hero=document.querySelector('.hero'); let tick=false;
-  const onScroll=()=>{nav.classList.toggle('scrolled',scrollY>10);document.body.classList.toggle('past-hero',scrollY>hero.offsetHeight-80);tick=false;};
+  const prog=document.getElementById('navProg'); let lastY=scrollY;
+  const onScroll=()=>{ const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+    nav.classList.toggle('scrolled',y>10); document.body.classList.toggle('past-hero',y>hero.offsetHeight-80);
+    prog.style.transform=`scaleX(${max>0?Math.min(1,y/max):0})`;
+    const open=document.documentElement.classList.contains('ms-open')||document.documentElement.classList.contains('hs-open')||document.documentElement.classList.contains('co-open');
+    if(!open){ if(y>lastY+6&&y>360) nav.classList.add('away'); else if(y<lastY-6||y<200) nav.classList.remove('away'); }
+    lastY=y; tick=false; };
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true}); onScroll();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.classList.remove('rv','in'),1200);}}),{rootMargin:'0px 0px -8% 0px',threshold:.1});
