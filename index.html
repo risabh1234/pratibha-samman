@@ -183,6 +183,43 @@ html.hs-open,html.hs-open body{overflow:hidden}
 .hon-pick button{border:0;background:#f3dfa8;color:#5a3d0e;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
 .hon-pick[hidden]{display:none}
 .snd-sw{display:block;border:0;background:none;padding:0;margin-top:6px;color:inherit;font:inherit;opacity:.8;cursor:pointer;text-align:left}
+
+/* phone menu sheet (Āroha-style): circle wipe from the button, cascading rows, one gold action */
+:root{--ease-ui:cubic-bezier(.4,0,.2,1);--ease-spring:cubic-bezier(.16,1,.3,1)}
+.menu-btn .mb-l{display:none}
+@media (max-width:960px){.menu-btn{width:auto;height:40px;gap:8px;padding:0 12px 0 16px;border:1px solid var(--hair-2);border-radius:999px;font:500 14px Inter,sans-serif;color:var(--ivory);transition:transform .2s var(--ease-spring),border-color .2s}.menu-btn .mb-l{display:inline}.menu-btn svg{width:18px;height:18px}.menu-btn:active{transform:scale(.95)}}
+html.ms-open,html.ms-open body{overflow:hidden}
+.ms{position:fixed;inset:0;z-index:96;overflow-y:auto;overscroll-behavior:contain;padding:14px clamp(18px,5vw,40px) 40px;
+  background:radial-gradient(120% 70% at 85% 0%,#6a1620 0%,#3a0b11 45%,#1e0508 100%);color:var(--ivory)}
+.ms.in{animation:msIn 460ms var(--ease-ui) both}
+.ms.out{animation:msOut 300ms var(--ease-ui) both}
+@keyframes msIn{from{clip-path:circle(0 at var(--ox,90%) var(--oy,30px))}to{clip-path:circle(150% at var(--ox,90%) var(--oy,30px))}}
+@keyframes msOut{from{clip-path:circle(150% at var(--ox,90%) var(--oy,30px))}to{clip-path:circle(0 at var(--ox,90%) var(--oy,30px))}}
+.ms-top{display:flex;align-items:center;justify-content:space-between;min-height:52px;margin-bottom:18px}
+.ms-close{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--hair-2);border-radius:999px;background:none;color:var(--ivory);font:500 14px Inter,sans-serif;cursor:pointer;transition:transform .2s var(--ease-spring)}
+.ms-close span{font-size:20px;line-height:1}.ms-close:active{transform:scale(.95)}
+.ms-list{list-style:none;display:grid;gap:10px;margin:0;padding:0}
+.ms-list li,.ms-plain,.ms-cta{opacity:0}
+.ms.in .ms-list li,.ms.in .ms-plain,.ms.in .ms-cta{animation:msRow 420ms var(--ease-spring) both;animation-delay:calc(110ms + var(--i,0)*45ms)}
+@keyframes msRow{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ms-item{display:flex;align-items:center;gap:14px;min-height:76px;padding:10px 14px 10px 10px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(232,200,119,.18);color:var(--ivory);text-decoration:none;transition:transform .2s var(--ease-spring),background-color .2s}
+.ms-item:active{transform:scale(.98);background:rgba(232,200,119,.1)}
+.ms-ic{flex:none;width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#8c2a32,#3a0b10);box-shadow:inset 0 0 0 1.5px rgba(232,200,119,.55)}
+.ms-ic svg{width:26px;height:26px;fill:none;stroke:var(--gold-2,#e8c877);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ms-t{flex:1;min-width:0}.ms-t b{display:block;font:500 21px/1.15 "Cormorant Garamond",serif}.ms-t small{display:block;font-size:13.5px;color:#cdb9a6;margin-top:3px}
+.ms-arrow{font-size:24px;color:var(--gold-2,#e8c877);opacity:.7}
+.ms-plain{list-style:none;margin:22px 4px 0;padding:0;display:grid;gap:2px}
+.ms-plain a{display:block;min-height:46px;line-height:46px;color:#efe2cc;text-decoration:none;font-size:16.5px;border-bottom:1px solid rgba(232,200,119,.12)}
+.ms-cta{display:flex;width:100%;justify-content:center;min-height:56px;margin-top:24px;font-size:17px}
+@media (min-width:961px){.ms{display:none!important}}
+/* lite mode for slow phones and reduced motion: same layout, cheaper effects */
+html.lite .ms.in,html.lite .ms.out{animation-name:none}
+html.lite .ms.in{animation:msFade 120ms linear both}html.lite .ms.out{animation:msFade 120ms linear reverse both}
+@keyframes msFade{from{opacity:0}to{opacity:1}}
+html.lite .ms.in .ms-list li,html.lite .ms.in .ms-plain,html.lite .ms.in .ms-cta{animation:none;opacity:1}
+html.lite .hs-back,html.lite .cx-b{backdrop-filter:none;-webkit-backdrop-filter:none}
+html.lite .hs-tro,html.lite .hs-stage.turn .hs-tro,html.lite .hs-sheen,html.lite .hs-glow,html.lite .showcase img,html.lite .track{animation:none!important}
+html.lite .hon,html.lite .co-card,html.lite .ms-item{box-shadow:none}
 </style>
 <style>
 /* =====================================================================
@@ -694,10 +731,16 @@ body.paying #wa-fab{display:none}
       <a href="account.html" id="navAcct" class="acct">Sign in</a>
       <a href="#nominate" class="btn btn-sm">Nominate</a>
     </div>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="msheet"><span class="mb-l">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button>
   </div>
 </nav>
 
+<div id="msheet" class="ms" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="ms-top"><a href="#top" class="brand" data-ms-go><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>BHAKTIVEDANTA</b><small>AWARDS</small></span></a><button type="button" class="ms-close" id="msClose">Close <span aria-hidden="true">×</span></button></div>
+  <ul class="ms-list"><li style="--i:0"><a href="#awards" class="ms-item" data-ms-go><span class="ms-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span class="ms-t"><b>Six honours</b><small>Tap one to see its trophy</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:1"><a href="#packages" class="ms-item" data-ms-go><span class="ms-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM3 5h18v4H3zM12 5v15M12 5c-1.5-2.5-5-2.5-5 0M12 5c1.5-2.5 5-2.5 5 0"/></svg></span><span class="ms-t"><b>Packages</b><small>From ₹499 · pay only if selected</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:2"><a href="#how" class="ms-item" data-ms-go><span class="ms-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.3 7.2l7.4 3.6M15.7 13.2l-7.4 3.6"/></svg></span><span class="ms-t"><b>How it works</b><small>Nominate, get selected, receive</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:3"><a href="#verify" class="ms-item" data-ms-go><span class="ms-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="ms-t"><b>Verify a certificate</b><small>Scan the QR or type the ID</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li><li style="--i:4"><a href="#faq" class="ms-item" data-ms-go><span class="ms-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg></span><span class="ms-t"><b>Questions</b><small>Answers in plain words</small></span><span class="ms-arrow" aria-hidden="true">›</span></a></li></ul>
+  <ul class="ms-plain" style="--i:5"><li><a href="#chat" data-open-chat data-ms-go>Ask a question</a></li><li><a href="#" id="msWa" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="account.html" id="msAcct">Sign in</a></li></ul>
+  <a href="#nominate" class="btn btn-gold ms-cta" data-ms-go style="--i:6">Nominate · free</a>
+</div>
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
@@ -1358,9 +1401,27 @@ document.getElementById('vform').addEventListener('submit',e=>{
       an.addEventListener('finish',()=>{d.style.overflow='';an=null;});
     });});})();
 /* mobile menu */
-(()=>{const b=document.getElementById('menuBtn'),m=document.getElementById('navlinks');
-  b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
-  m.addEventListener('click',e=>{if(e.target.closest('a')){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+/* phone menu: a full sheet that opens from the Menu button's corner, its rows cascading in (after the Āroha site) */
+(()=>{const b=document.getElementById('menuBtn'), m=document.getElementById('msheet'), x=document.getElementById('msClose');
+  const open=()=>{ const r=b.getBoundingClientRect(); m.style.setProperty('--ox',Math.round(r.left+r.width/2)+'px'); m.style.setProperty('--oy',Math.round(r.top+r.height/2)+'px');
+    const ac=document.getElementById('navAcct'); document.getElementById('msAcct').textContent=/^[A-Z]{1,2}$/.test(ac.textContent.trim())?'My account':ac.textContent.trim()||'Sign in';
+    m.hidden=false; m.classList.remove('out'); void m.offsetWidth; m.classList.add('in'); b.setAttribute('aria-expanded','true'); document.documentElement.classList.add('ms-open'); setTimeout(()=>x.focus({preventScroll:true}),200); };
+  const close=(then)=>{ if(m.hidden) return then&&then(); m.classList.remove('in'); m.classList.add('out'); b.setAttribute('aria-expanded','false');
+    setTimeout(()=>{ m.hidden=true; m.classList.remove('out'); document.documentElement.classList.remove('ms-open'); then&&then(); }, document.documentElement.classList.contains('lite')?120:320); };
+  window.closeMenu=close;
+  b.addEventListener('click',()=>m.hidden?open():close()); x.addEventListener('click',()=>close(()=>b.focus({preventScroll:true})));
+  m.addEventListener('click',e=>{ const a=e.target.closest('[data-ms-go]'); if(!a||a.hasAttribute('data-open-chat')) return; const h=a.getAttribute('href'); if(!h||h[0]!=='#') return;
+    e.preventDefault(); close(()=>{ const t=document.querySelector(h); if(t) t.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'',h==='#top'?location.pathname+location.search:h); }); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!m.hidden) close(()=>b.focus({preventScroll:true})); });
+  document.getElementById('msWa').href=wa("Namaste! I'd like to know more about the Bhaktivedanta Awards.");
+})();
+/* slow phones: measure the frame rate once, then switch to lighter animations so nothing ever lags (like Netflix on low-end devices) */
+(()=>{ const H=document.documentElement, slowHW=(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2||(navigator.connection&&navigator.connection.saveData);
+  if(slowHW||matchMedia('(prefers-reduced-motion: reduce)').matches){ H.classList.add('lite'); return; }
+  const go=()=>{ let n=0, last=performance.now(), worst=0, sum=0;
+    const tick=t=>{ const d=t-last; last=t; if(n>2){ sum+=d; worst=Math.max(worst,d); } if(++n<64) requestAnimationFrame(tick); else if(sum/(n-3)>26||worst>120) H.classList.add('lite'); };
+    requestAnimationFrame(tick); };
+  if(document.readyState==='complete') setTimeout(go,600); else addEventListener('load',()=>setTimeout(go,600),{once:true}); })();
 /* questions: five on the surface, the rest one tap away */
 (()=>{const b=document.getElementById('faqMoreBtn'),m=document.getElementById('faqMore');
   b.addEventListener('click',()=>{m.hidden=false;b.parentElement.remove();m.querySelector('summary').focus({preventScroll:true});});})();
@@ -1538,7 +1599,7 @@ function closeChat(){chatEl.classList.remove('open');chatEl.setAttribute('aria-h
 fab.onclick=()=>chatEl.classList.contains('open')?closeChat():openChat();
 ['pointerenter','touchstart','focus'].forEach(e=>fab.addEventListener(e,()=>{loadKB();ping();},{once:true,passive:true}));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-open-chat]'); if(!a) return; e.preventDefault();
-  const nl=document.getElementById('navlinks'); if(nl&&nl.classList.contains('open')) document.getElementById('menuBtn').click(); openChat();});
+  if(window.closeMenu) closeMenu(openChat); else openChat();});
 const chatFromHash=()=>{ if(location.hash==='#chat'){ history.replaceState(null,'',location.pathname+location.search); openChat(); } };
 addEventListener('hashchange',chatFromHash); chatFromHash();
 document.getElementById('chat-x').onclick=closeChat;
