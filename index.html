@@ -306,6 +306,29 @@ nav .brand small{font-weight:700;letter-spacing:.55em;color:#e0b65a}
 }
 @keyframes nomGlow{0%,100%{box-shadow:0 8px 18px -10px rgba(201,162,75,.9)}50%{box-shadow:0 0 0 5px rgba(232,200,119,.22),0 8px 18px -10px rgba(201,162,75,.9)}}
 html.lite .nav-nom{animation:none}
+
+/* package cards: a picture of what arrives */
+.pk-media{position:relative;margin:-34px -22px 18px;height:150px;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#6a1620,#2a070a 75%);display:flex;align-items:center;justify-content:center}
+.pk-media img{display:block}
+.m-ecert img{width:78%;transform:rotate(-4deg);box-shadow:0 14px 26px -10px rgba(0,0,0,.7);border-radius:3px}
+.m-hard img{width:70%;transform:rotate(-5deg) translateX(-8%);box-shadow:0 14px 26px -10px rgba(0,0,0,.7);border-radius:3px}
+.m-hard svg{position:absolute;right:12%;bottom:10%;width:74px;height:74px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6));transform:rotate(8deg)}
+.m-trophy img{height:132px;width:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.7))}
+.m-sig .frame{position:absolute;right:10%;top:16px;width:58%;padding:5px;background:linear-gradient(135deg,#f3dc9a,#9a6a1f 50%,#f3dc9a);box-shadow:0 12px 22px -10px rgba(0,0,0,.7);transform:rotate(3deg)}
+.m-sig .frame img{width:100%}
+.m-sig .t{position:absolute;left:14%;bottom:8px;height:118px;width:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.75))}
+.m-sam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.35) saturate(1.2) brightness(.8)}
+.m-sam:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(90,18,25,.15),rgba(42,7,10,.85))}
+.m-sam span{position:absolute;left:14px;bottom:12px;z-index:1;font:500 italic 19px "Cormorant Garamond",serif;color:#f3dc9a}
+.pk .tag{z-index:2}
+@media (hover:hover){.pk .pk-media img,.pk .pk-media svg{transition:transform .5s cubic-bezier(.16,1,.3,1)}.pk:hover .m-trophy img{transform:translateY(-4px) scale(1.03)}.pk:hover .m-ecert img{transform:rotate(-2deg) scale(1.03)}}
+/* type: two families with clear jobs. Cormorant (prestige) for headings and prices, at a firmer weight so it reads on dark;
+   Inter (clarity) for everything you read or tap. Cinzel only in the wordmark and small labels. */
+h1,h2,h3{font-weight:600;letter-spacing:-.012em}
+.hon-t b,.hs-body h2,.ms-t b,.co h2,.finale h2{font-weight:600}
+.price,.co-amt,.pk .price{font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.sec-head p,.hs-body p,.finale p{max-width:62ch}
 </style>
 <style>
 /* =====================================================================
@@ -915,32 +938,32 @@ body.paying #wa-fab{display:none}
     </div>
     <div class="pk-rail" id="pkRail">
       <article class="pk">
-        <h3>E-Certificate</h3><div class="price">₹499</div>
+        <div class="pk-media m-ecert" aria-hidden="true"><img src="img/certificate.webp" alt="" loading="lazy" decoding="async"></div><h3>E-Certificate</h3><div class="price">₹499</div>
         <p class="sub">A verifiable digital honour, within 48 hours.</p>
         <details><summary>What's included</summary><ul><li>Personalised e-certificate, print-ready</li><li>Unique ID and QR code</li><li>Authorised e-letter of recognition</li><li>Written feature with photos of your work on our website</li><li>Feature on our Instagram</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="E-Certificate">Nominate free<span class="sr"> ( E-Certificate )</span></a>
       </article>
       <article class="pk">
-        <h3>Hardbound</h3><div class="price">₹1,999</div>
+        <div class="pk-media m-hard" aria-hidden="true"><img src="img/certificate.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 200 200"><use href="#medallion"/></svg></div><h3>Hardbound</h3><div class="price">₹1,999</div>
         <p class="sub">A laminated certificate, a medal and your award letter as a ribbon-tied scroll, couriered home.</p>
         <details><summary>What's included</summary><ul><li>Everything in E-Certificate</li><li>Laminated certificate</li><li>Award medal with ribbon</li><li>Authorised award letter, rolled as a scroll and tied with a ribbon</li><li>Couriered to your home</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="Hardbound">Nominate free<span class="sr"> ( Hardbound )</span></a>
       </article>
       <article class="pk featured">
         <div class="tag">Most chosen</div>
-        <h3>Trophy</h3><div class="price">₹3,499</div>
+        <div class="pk-media m-trophy" aria-hidden="true"><img src="img/trophy.webp" alt="" loading="lazy" decoding="async"></div><h3>Trophy</h3><div class="price">₹3,499</div>
         <p class="sub">The Lotus Arch trophy, with everything in Hardbound.</p>
         <details><summary>What's included</summary><ul><li>Everything in Hardbound</li><li>Lotus Arch trophy with your name plate</li></ul></details>
         <a href="#nominate" class="btn btn-gold" data-pick="Trophy">Nominate free<span class="sr"> ( Trophy )</span></a>
       </article>
       <article class="pk">
-        <h3>Signature</h3><div class="price">₹4,999</div>
+        <div class="pk-media m-sig" aria-hidden="true"><span class="frame"><img src="img/certificate.webp" alt="" loading="lazy" decoding="async"></span><img class="t" src="img/trophy.webp" alt="" loading="lazy" decoding="async"></div><h3>Signature</h3><div class="price">₹4,999</div>
         <p class="sub">The complete honour: the trophy, your own film, a framed certificate and a gift from us.</p>
         <details><summary>What's included</summary><ul><li>Everything in Trophy</li><li>Framed certificate, in place of the laminated one</li><li>Feature Film: 2–3 minutes on the honoree's life and work, also featured on our platforms</li><li>A token gift from us</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="Signature">Nominate free<span class="sr"> ( Signature )</span></a>
       </article>
       <article class="pk">
-        <h3>Sammān Samāroh</h3><div class="price">₹9,999</div>
+        <div class="pk-media m-sam" aria-hidden="true"><img src="img/menu/stage.jpg" alt="" loading="lazy" decoding="async"><span>On stage, in your city</span></div><h3>Sammān Samāroh</h3><div class="price">₹9,999</div>
         <p class="sub">Everything in Signature, honoured on stage in your city, with a lunch for your family.</p>
         <details><summary>What's included</summary><ul><li>Everything in Signature</li><li>Honoured on stage in the city of your choice</li><li>Felicitation at an event programme, before the gathering</li><li>A 2-minute address to the audience</li><li>Event photographs for your socials</li><li>A family lunch on the day</li><li>Date fixed with you on WhatsApp</li></ul></details>
         <a href="#nominate" class="btn btn-ghost" data-pick="Sammān Samāroh">Nominate free<span class="sr"> ( Sammān Samāroh )</span></a>
