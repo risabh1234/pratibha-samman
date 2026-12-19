@@ -45,6 +45,64 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 .acct{display:inline-flex;align-items:center;gap:8px}
 .acct-av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font:600 13px/1 'Cormorant Garamond',serif;color:var(--gold-hi);background:radial-gradient(circle at 50% 35%,#86222c,#2a070a 72%);box-shadow:inset 0 0 0 1.2px var(--gold),inset 0 0 0 3px rgba(28,4,7,.9)}
+
+/* checkout: one calm screen over everything; three taps (choose, pay, "I've paid") */
+html.co-open,html.co-open body{overflow:hidden}
+.co{position:fixed;inset:0;z-index:95;background:radial-gradient(120% 60% at 50% 0%,#fff7e6 0%,#f4ead6 70%);color:#2a1a17;overflow-y:auto;-webkit-overflow-scrolling:touch;color-scheme:light;overscroll-behavior:contain}
+.co[hidden]{display:none}
+.co-top{display:flex;align-items:center;justify-content:space-between;max-width:480px;margin:0 auto;padding:14px 18px 10px}
+.co-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#3a0b11}
+.co-logo svg{width:30px;height:30px}
+.co-logo span{font:600 12px/1.1 Inter,sans-serif;letter-spacing:.28em}.co-logo small{display:block;font-size:9.5px;letter-spacing:.5em;color:#9a6f22;margin-top:3px}
+.co-x{border:0;background:none;font-size:30px;line-height:1;color:#8a7768;cursor:pointer;padding:4px 8px}
+.co-card{max-width:480px;margin:0 auto 14px;background:#fffdf8;border:1px solid #eadcbf;border-radius:22px;padding:24px 20px 22px;box-shadow:0 24px 60px -34px rgba(58,11,17,.45);animation:coIn .35s cubic-bezier(.16,1,.3,1)}
+@media (min-width:520px){.co-card{padding:30px 30px 26px}}
+@keyframes coIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.co-steps{display:flex;gap:8px;margin:0 0 20px}
+.co-steps span{flex:1;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b8a48c}
+.co-steps i{display:block;height:4px;border-radius:4px;background:#ece2cf;margin-bottom:7px}
+.co-steps span.on{color:#7a1d26}.co-steps span.on i{background:linear-gradient(90deg,#e8c877,#c9a24b)}
+.co h2{font:500 30px/1.12 "Cormorant Garamond",serif;color:#3a0b11;margin:0 0 8px}
+.co .sub{font-size:15.5px;color:#5f4a40;margin:0 0 18px;line-height:1.55}
+.co-opt{display:flex;align-items:center;gap:12px;border:1.5px solid #eadcbf;border-radius:14px;padding:13px 14px;margin-bottom:9px;cursor:pointer;background:#fff;transition:border-color .2s,background-color .2s,transform .2s}
+.co-opt:active{transform:scale(.99)}
+.co-opt input{accent-color:#7a1d26;width:20px;height:20px;flex:none;margin:0}
+.co-opt b{display:block;font-size:15.5px;color:#2a1a17}.co-opt small{display:block;font-size:12.5px;color:#7d6a5e;line-height:1.4;margin-top:2px}
+.co-opt .pr{margin-left:auto;font-weight:700;color:#7a1d26;font-size:15.5px;white-space:nowrap;padding-left:6px}
+.co-opt:has(input:checked){border-color:#c9a24b;background:#fffaf0;box-shadow:0 0 0 3px rgba(232,200,119,.25)}
+.co-opt.film{border-style:dashed}
+.co-field{margin:8px 0 12px}.co-field label{display:block;font-size:13px;font-weight:600;color:#6f5a4f;margin-bottom:6px}
+.co-field textarea,.co-field input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid #d9c6a2;border-radius:12px;background:#fff;color:#2a1a17}
+.co-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:15px;font:600 17px Inter,sans-serif;cursor:pointer;text-decoration:none;margin-top:10px;transition:transform .2s,opacity .2s}
+.co-btn:active{transform:scale(.98)}
+.co-btn.gold{background:linear-gradient(180deg,#f2d891,#c9a24b);color:#2a0a0e;box-shadow:0 12px 26px -14px rgba(150,105,30,.8)}
+.co-btn.line{background:#fff;color:#7a1d26;border:1.5px solid rgba(122,29,38,.55)}
+.co-btn:disabled{opacity:.45;cursor:default}
+.co-lbl{text-align:center;font-size:14px;color:#6f5a4f;margin:0}
+.co-amt{font:600 54px/1.05 "Cormorant Garamond",serif;color:#3a0b11;text-align:center;margin:2px 0 14px}
+.co-link{border:0;background:none;color:#7a1d26;font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.co-qr{display:flex;justify-content:center;margin:4px auto 8px;padding:10px;background:#fff;border:1px solid #eadcbf;border-radius:16px;width:max-content}
+.co-note{font-size:13px;color:#8a7768;text-align:center;line-height:1.55;margin:10px 0 0}
+.co-trust{font-size:13px;color:#5f4a40;text-align:center;margin:14px 0 0}
+.co-err{color:#a3262f;font-size:14px;margin:6px 0 0}
+.co-ok{width:66px;height:66px;border-radius:50%;background:#e6f3e8;color:#1f7a3a;display:flex;align-items:center;justify-content:center;font-size:34px;margin:2px auto 14px}
+.co-more{margin-top:14px;font-size:14px;color:#6f5a4f;text-align:center}.co-more summary{cursor:pointer;color:#7d6a5e;font-size:13.5px}
+.co-pulse{animation:coPulse 1.4s ease-in-out 4;border-color:#7a1d26}
+@keyframes coPulse{50%{box-shadow:0 0 0 7px rgba(122,29,38,.15)}}
+.co-foot{max-width:480px;margin:0 auto 34px;padding:0 20px;font-size:12px;color:#8a7768;text-align:center;line-height:1.6}.co-foot a{color:#7a1d26}
+@media (prefers-reduced-motion:reduce){.co-card,.co-pulse{animation:none}}
+
+/* one-screen nomination */
+.nf-q{font-size:30px;line-height:1.1;color:var(--maroon);margin-bottom:14px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.who label{cursor:pointer}.who input{position:absolute;opacity:0;pointer-events:none}
+.who span{display:block;height:100%;border:1.5px solid #d9c6a2;border-radius:14px;padding:14px 16px;background:#fffdf8;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.who b{display:block;font-size:16px;color:var(--ink)}.who small{display:block;font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.35}
+.who input:checked+span{border-color:var(--gold-3,#c9a24b);background:#fff8e8;box-shadow:0 0 0 3px rgba(232,200,119,.3)}
+.who input:focus-visible+span{outline:2px solid var(--maroon);outline-offset:2px}
+.opt{font-weight:400;color:var(--ink-2)}
+.nf-go{width:100%;justify-content:center;min-height:56px;font-size:17px;margin-top:6px}
+.nf-fine{text-align:center;margin-top:12px}
 </style>
 <style>
 /* =====================================================================
@@ -637,39 +695,39 @@ body.paying #wa-fab{display:none}
       <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
       <div class="eyebrow">Honour packages</div>
       <h2>Choose how your honour arrives</h2>
-      <p>Nominating is free. If you are selected, you pay once for the package you chose. No hidden charges.</p>
+      <p>Nominating is free. If you are selected, you choose your package on your personal link and pay once. No hidden charges.</p>
     </div>
     <div class="pk-rail" id="pkRail">
       <article class="pk">
         <h3>E-Certificate</h3><div class="price">₹499</div>
         <p class="sub">A verifiable digital honour, within 48 hours.</p>
         <details><summary>What's included</summary><ul><li>Personalised e-certificate, print-ready</li><li>Unique ID and QR code</li><li>Authorised e-letter of recognition</li><li>Written feature with photos of your work on our website</li><li>Feature on our Instagram</li></ul></details>
-        <a href="#nominate" class="btn btn-ghost" data-pick="E-Certificate">Choose<span class="sr"> E-Certificate</span></a>
+        <a href="#nominate" class="btn btn-ghost" data-pick="E-Certificate">Nominate free<span class="sr"> ( E-Certificate )</span></a>
       </article>
       <article class="pk">
         <h3>Hardbound</h3><div class="price">₹1,999</div>
         <p class="sub">A laminated certificate, a medal and your award letter as a ribbon-tied scroll, couriered home.</p>
         <details><summary>What's included</summary><ul><li>Everything in E-Certificate</li><li>Laminated certificate</li><li>Award medal with ribbon</li><li>Authorised award letter, rolled as a scroll and tied with a ribbon</li><li>Couriered to your home</li></ul></details>
-        <a href="#nominate" class="btn btn-ghost" data-pick="Hardbound">Choose<span class="sr"> Hardbound</span></a>
+        <a href="#nominate" class="btn btn-ghost" data-pick="Hardbound">Nominate free<span class="sr"> ( Hardbound )</span></a>
       </article>
       <article class="pk featured">
         <div class="tag">Most chosen</div>
         <h3>Trophy</h3><div class="price">₹3,499</div>
         <p class="sub">The Lotus Arch trophy, with everything in Hardbound.</p>
         <details><summary>What's included</summary><ul><li>Everything in Hardbound</li><li>Lotus Arch trophy with your name plate</li></ul></details>
-        <a href="#nominate" class="btn btn-gold" data-pick="Trophy">Choose<span class="sr"> Trophy</span></a>
+        <a href="#nominate" class="btn btn-gold" data-pick="Trophy">Nominate free<span class="sr"> ( Trophy )</span></a>
       </article>
       <article class="pk">
         <h3>Signature</h3><div class="price">₹4,999</div>
         <p class="sub">The complete honour: the trophy, your own film, a framed certificate and a gift from us.</p>
         <details><summary>What's included</summary><ul><li>Everything in Trophy</li><li>Framed certificate, in place of the laminated one</li><li>Feature Film: 2–3 minutes on the honoree's life and work, also featured on our platforms</li><li>A token gift from us</li></ul></details>
-        <a href="#nominate" class="btn btn-ghost" data-pick="Signature">Choose<span class="sr"> Signature</span></a>
+        <a href="#nominate" class="btn btn-ghost" data-pick="Signature">Nominate free<span class="sr"> ( Signature )</span></a>
       </article>
       <article class="pk">
         <h3>Sammān Samāroh</h3><div class="price">₹9,999</div>
         <p class="sub">Everything in Signature, honoured on stage in your city, with a lunch for your family.</p>
         <details><summary>What's included</summary><ul><li>Everything in Signature</li><li>Honoured on stage in the city of your choice</li><li>Felicitation at an event programme, before the gathering</li><li>A 2-minute address to the audience</li><li>Event photographs for your socials</li><li>A family lunch on the day</li><li>Date fixed with you on WhatsApp</li></ul></details>
-        <a href="#nominate" class="btn btn-ghost" data-pick="Sammān Samāroh">Choose<span class="sr"> Sammān Samāroh</span></a>
+        <a href="#nominate" class="btn btn-ghost" data-pick="Sammān Samāroh">Nominate free<span class="sr"> ( Sammān Samāroh )</span></a>
       </article>
     </div>
     <p class="swipe" aria-hidden="true">Swipe to compare</p>
@@ -700,7 +758,7 @@ body.paying #wa-fab{display:none}
       <div class="divider"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
       <div class="eyebrow">Nomination</div>
       <h2>Nominate someone inspiring</h2>
-      <p>Three short steps, about three minutes. Free: you pay only if our team selects the nomination.</p>
+      <p>One short form, about a minute. Free: you pay only if our team selects the nomination.</p>
     </div>
     <div class="assure" id="assure">
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6"/></svg>Read by a real person within 24 hours</span>
@@ -709,86 +767,28 @@ body.paying #wa-fab{display:none}
     </div>
     <div class="form-card paper">
       <form id="nomForm" novalidate>
-        <ol class="progress" aria-hidden="true"><li data-n="1" class="on">The person</li><li data-n="2">Their story</li><li data-n="3">Honour &amp; contact</li></ol>
-
-        <fieldset class="fstep on" data-step="1">
-          <legend class="sr">Step 1 of 3: the person</legend>
-          <h3>Who are you honouring?</h3>
-          <p class="hint">Yourself, someone you admire, or an organisation.</p>
-          <div class="row one">
-            <div class="seg" role="radiogroup" aria-label="This nomination is for">
-              <label><input type="radio" name="nominating" value="Myself" checked><span>Myself</span></label>
-              <label><input type="radio" name="nominating" value="Someone else"><span>Someone else</span></label>
-              <label><input type="radio" name="nominating" value="An organisation"><span>An organisation</span></label>
-            </div>
-          </div>
-          <div class="row" id="nominatorRow" style="display:none">
-            <div><label for="nominatorName">Your name (nominator)</label><input id="nominatorName" name="nominatorName" autocomplete="name"></div>
-            <div><label for="nominatorPhone">Your WhatsApp</label><input id="nominatorPhone" name="nominatorPhone" inputmode="tel" autocomplete="tel"></div>
-          </div>
-          <div class="row three">
-            <div><label for="title">Title</label><select id="title" name="title"><option>Mr.</option><option>Ms.</option><option>Mrs.</option><option>Dr.</option><option>Prof.</option><option>Shri</option><option>Smt.</option><option>—</option></select></div>
-            <div><label for="name">Honoree's full name</label><input id="name" name="name" required placeholder="As it should appear on the certificate"></div>
-            <div><label for="profession">Profession or role</label><input id="profession" name="profession" required placeholder="e.g. School teacher"></div>
-          </div>
-          <div class="row one">
-            <div><label for="city">City and state</label><input id="city" name="city" required placeholder="e.g. Bhubaneswar, Odisha"></div>
-          </div>
-        </fieldset>
-
-        <fieldset class="fstep" data-step="2">
-          <legend class="sr">Step 2 of 3: their story</legend>
-          <h3>Tell us their story</h3>
-          <p class="hint">A few honest lines are enough. This is what our team reads.</p>
-          <div class="row one">
-            <div><label for="category">Honour</label><select id="category" name="category" required></select></div>
-          </div>
-          <div class="row one">
-            <div><label for="story">The story of their sevā</label><textarea id="story" name="story" required placeholder="What have they done, for whom, and for how long?"></textarea>
-            <div class="form-note" id="storyNote">At least 60 characters.</div></div>
-          </div>
-          <div class="row one">
-            <div><label for="links">Instagram, website or news link (optional)</label><input id="links" name="links" placeholder="https://"></div>
-          </div>
-        </fieldset>
-
-        <fieldset class="fstep" data-step="3">
-          <legend class="sr">Step 3 of 3: honour and contact</legend>
-          <h3>The honour, and how to reach you</h3>
-          <p class="hint">Nothing to pay now. If selected, we message you on WhatsApp.</p>
-          <div class="row one">
-            <div><label id="pkgLabel">Package, if selected</label>
-              <div class="seg" id="pkgSeg" role="radiogroup" aria-labelledby="pkgLabel">
-                <label><input type="radio" name="package" value="E-Certificate" data-amt="499"><span>E-Certificate<b>₹499</b></span></label>
-                <label><input type="radio" name="package" value="Hardbound" data-amt="1999"><span>Hardbound<b>₹1,999</b></span></label>
-                <label><input type="radio" name="package" value="Trophy" data-amt="3499" checked><span>Trophy<b>₹3,499</b></span></label>
-                <label><input type="radio" name="package" value="Signature" data-amt="4999"><span>Signature<b>₹4,999</b></span></label>
-                <label><input type="radio" name="package" value="Sammān Samāroh" data-amt="9999"><span>Samāroh<b>₹9,999</b></span></label>
-              </div>
-              <label class="check" id="filmAdd"><input type="checkbox" name="addFilm" value="yes"> Add a Feature Film (+₹1,499)</label>
-            </div>
-          </div>
-          <div class="row one" id="samRow" hidden>
-            <div><label for="samarohCity">City for your Samāroh</label><input id="samarohCity" name="samarohCity" list="samCities" placeholder="Search any city in India or the world" autocomplete="off"><datalist id="samCities"></datalist>
-            <div class="form-note">Choose from 500+ cities, or type your own. We confirm the date with you on WhatsApp.</div></div>
-          </div>
-          <div class="row one" id="addrRow">
-            <div><label for="address">Delivery address with PIN</label><textarea id="address" name="address" style="min-height:84px" autocomplete="street-address"></textarea></div>
-          </div>
-          <div class="row">
-            <div><label for="phone">WhatsApp number</label><input id="phone" name="phone" required inputmode="tel" placeholder="+91" autocomplete="tel"></div>
-            <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-          </div>
-          <label class="check"><input type="checkbox" id="c1" required> I understand nominating is free, and that if selected, I pay for my chosen package only after selection.</label>
-          <label class="check"><input type="checkbox" id="c2" required> The details are true, and the honoree is happy for their name, photo and story to be featured.</label>
-        </fieldset>
-
-        <div class="err" id="err" role="alert"></div>
-        <div class="fnav">
-          <button type="button" class="back" id="fBack" hidden>← Back</button>
-          <button type="button" class="btn btn-gold" id="fNext">Continue</button>
-          <button type="submit" class="btn btn-gold" id="fSubmit" hidden>Submit nomination</button>
+        <h3 class="nf-q">Who are you nominating?</h3>
+        <div class="who" role="radiogroup" aria-label="This nomination is for">
+          <label><input type="radio" name="nominating" value="Myself" checked><span><b>Myself</b><small>My own work and service</small></span></label>
+          <label><input type="radio" name="nominating" value="Someone else"><span><b>Someone I admire</b><small>A teacher, doctor, sevak…</small></span></label>
         </div>
+        <div class="row">
+          <div><label for="name" data-me="Your full name" data-other="Their full name">Your full name</label><input id="name" name="name" autocomplete="name" placeholder="As it should appear on the certificate"></div>
+          <div><label for="profession" data-me="Your work" data-other="Their work">Your work</label><input id="profession" name="profession" placeholder="e.g. School teacher"></div>
+        </div>
+        <div class="row">
+          <div><label for="city">City</label><input id="city" name="city" placeholder="e.g. Bhubaneswar" autocomplete="address-level2"></div>
+          <div><label for="phone" data-me="Your WhatsApp number" data-other="Their WhatsApp (if you have it)">Your WhatsApp number</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+91"></div>
+        </div>
+        <div class="row" id="nominatorRow" hidden>
+          <div><label for="nominatorName">Your name</label><input id="nominatorName" name="nominatorName" autocomplete="name"></div>
+          <div><label for="nominatorPhone">Your WhatsApp number</label><input id="nominatorPhone" name="nominatorPhone" inputmode="tel" autocomplete="tel" placeholder="+91"></div>
+        </div>
+        <div class="row one"><div><label for="story" data-me="In a few lines, what is your work?" data-other="In a few lines, what have they done?">In a few lines, what is your work?</label><textarea id="story" name="story" placeholder="What, for whom, and for how long?"></textarea></div></div>
+        <div class="row one"><div><label for="email">Email <span class="opt">(optional, for updates)</span></label><input id="email" name="email" type="email" autocomplete="email"></div></div>
+        <div class="err" id="err" role="alert"></div>
+        <button type="submit" class="btn btn-gold nf-go" id="fSubmit">Submit nomination · free</button>
+        <p class="form-note nf-fine">By submitting, you confirm the details are true and that the honoree is happy to be featured. Nothing to pay now.</p>
       </form>
 
       <div class="done" id="done">
@@ -799,30 +799,13 @@ body.paying #wa-fab{display:none}
         <div class="free">Nothing to pay now</div>
         <ol>
           <li>Our team reads the story within 24 hours.</li>
-          <li>If selected, we send you the good news by WhatsApp and email, with a payment link for <b id="donePkg">your package</b>. You can also see it any time by signing in on this website.</li>
-          <li>After payment, your e-certificate and award letter arrive at once; anything physical is prepared and couriered, and you are featured on our website and Instagram.</li>
+          <li>If selected, we send you one link on WhatsApp and email.</li>
+          <li>On that link, choose how your honour arrives and pay with any UPI app. Your e-certificate and award letter follow at once.</li>
         </ol>
         <div class="btns"><a class="btn btn-wa" id="doneWa" href="#" target="_blank" rel="noopener">Get updates on WhatsApp</a></div>
         <p class="form-note" style="margin-top:14px">Tap it and press send: we will reply with your status and message you there the moment there is news. You can also share the honoree's photo in the same chat; it helps us review faster.</p>
       </div>
 
-      <div class="pay" id="pay">
-        <svg class="medal" viewBox="0 0 200 200" aria-hidden="true"><use href="#medallion"/></svg>
-        <h3 id="payH">Congratulations</h3>
-        <p id="payWho" style="max-width:520px;margin:0 auto 6px"></p>
-        <p>Reference ID</p>
-        <div class="ref" id="refId">—</div>
-        <p>Amount to pay</p>
-        <div class="amt" id="payAmt">₹—</div>
-        <div class="qr" id="qr" style="display:flex;align-items:center;justify-content:center"></div>
-        <p style="font-size:14px;color:var(--muted-ink)" id="upiNote">Scan with any UPI app. The amount fills in by itself.</p>
-        <div class="payto" id="payTo" hidden><span>Paying to <b id="payName"></b> · <span id="payBank"></span></span><span class="payto-id"><b id="upiText"></b><button type="button" id="copyUpi" class="copy">Copy</button></span><small>Our official collection account for the Bhaktivedanta Awards. Your UPI app will show this name.</small></div>
-        <div class="btns">
-          <a class="btn btn-maroon" id="upiLink" href="#">Pay with UPI app</a>
-          <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a>
-        </div>
-        <p class="form-note" style="margin-top:18px">After payment, send the screenshot on WhatsApp with your reference ID.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -851,7 +834,7 @@ body.paying #wa-fab{display:none}
       <details><summary>Is nominating really free?</summary><p>Yes. Nominating costs nothing. Every story is read by a person, and only if our team selects the nomination does the honoree pay for the package they chose.</p></details>
       <details><summary>Is this a paid award?</summary><p>Yes, after selection. We say this upfront because honesty is the point.</p></details>
       <details><summary>Where does my fee go?</summary><p>It covers making and delivering your honour (certificate, medal, trophy, film or felicitation) and paying the staff who prepare it. The rest goes to charity.</p></details>
-      <details><summary>When and how do I pay?</summary><p>Only after you are selected. We message you on WhatsApp with a secure payment link showing the exact amount and a UPI QR code. Pay with any UPI app and send the screenshot.</p></details>
+      <details><summary>When and how do I pay?</summary><p>Only after you are selected. We send you one personal link on WhatsApp and email. On it you choose your package, pay with one tap in any UPI app, and tap “I've paid”. That's all.</p></details>
       <details><summary>Can I nominate someone else?</summary><p>Absolutely. That's our favourite kind of nomination. Choose “Someone else” in the first step and tell us their story.</p></details>
       <details><summary>How do people know a certificate is genuine?</summary><p>Each certificate has a unique ID and QR code. Anyone can scan it or enter the ID in the Verify section to open the honoree's official page.</p></details>
       <div id="faqMore" hidden>
@@ -887,6 +870,12 @@ body.paying #wa-fab{display:none}
 
 <!-- Chat assistant -->
 <button id="chat-fab" aria-label="Ask the Bhaktivedanta Awards assistant" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#ai-spark"/></svg></button>
+<div id="checkout" class="co" hidden role="dialog" aria-modal="true" aria-label="Your honour: checkout">
+  <div class="co-top"><a class="co-logo" href="./"><svg aria-hidden="true"><use href="#lotus"/></svg><span>BHAKTIVEDANTA<small>AWARDS</small></span></a><button type="button" class="co-x" id="coX" aria-label="Close">×</button></div>
+  <div class="co-card" id="coBody"></div>
+  <p class="co-foot">Nominating is free; you pay only after selection. <a href="terms.html" target="_blank" rel="noopener">Terms &amp; refunds</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+</div>
+
 <section id="chat" role="dialog" aria-modal="false" aria-label="Bhaktivedanta Awards assistant" aria-hidden="true">
   <header class="cx-h">
     <span class="cx-av"><svg><use href="#ai-spark"/></svg></span>
@@ -955,12 +944,12 @@ const grid = document.getElementById('awardGrid'), sel = document.getElementById
 AWARDS.forEach(([ab,n,d],i)=>{
   const [pre,...rest]=n.split(' ');
   grid.insertAdjacentHTML('beforeend',`<div class="award"><div class="ic">${String(i+1).padStart(2,'0')}</div><h3><small>${pre}</small>${rest.join(' ')}</h3><p>${d}</p></div>`);
-  sel.insertAdjacentHTML('beforeend',`<option>${n}</option>`);
+  if(sel) sel.insertAdjacentHTML('beforeend',`<option>${n}</option>`);
 });
 document.getElementById('yr').textContent = new Date().getFullYear();
 function loadCities(){ if(window._cities) return; window._cities=1;
   const t=document.createElement('script'); t.src='cities.js';
-  t.onload=()=>{ document.getElementById('samCities').innerHTML=(window.SAM_CITIES||[]).map(c=>`<option value="${c}">`).join(''); };
+  t.onload=()=>{ const dl=document.getElementById('samCities'); if(dl) dl.innerHTML=(window.SAM_CITIES||[]).map(c=>`<option value="${c}">`).join(''); };
   document.head.appendChild(t); }
 document.getElementById('initLine').textContent = CONFIG.INITIATIVE_LINE;
 const wa = (t)=>`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t)}`;
@@ -969,109 +958,121 @@ document.getElementById('ftWa').href = wa("Namaste! I'd like to know more about 
 if(CONFIG.EMAIL) document.getElementById('ftMail').href = "mailto:"+CONFIG.EMAIL; else document.getElementById('ftMail').remove();
 if(CONFIG.INSTAGRAM) document.getElementById('ftIg').href = CONFIG.INSTAGRAM; else document.getElementById('ftIg').remove();
 
-/* package buttons preselect */
-document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
-  const r=document.querySelector(`input[name=package][value="${b.dataset.pick}"]`); if(r){r.checked=true;toggleAddr();}
-}));
-/* show nominator fields */
-document.querySelectorAll('input[name=nominating]').forEach(r=>r.addEventListener('change',()=>{
-  document.getElementById('nominatorRow').style.display = document.querySelector('input[name=nominating]:checked').value==='Myself'?'none':'grid';
-}));
-function toggleAddr(){
-  const p=document.querySelector('input[name=package]:checked').value;
-  document.getElementById('addrRow').style.display = p==='E-Certificate'?'none':'grid';
-  const fa=document.getElementById('filmAdd'); fa.hidden = p==='Signature'||p==='Sammān Samāroh'; if(fa.hidden) fa.querySelector('input').checked=false;
-  document.getElementById('samRow').hidden = p!=='Sammān Samāroh';
-  if(p==='Sammān Samāroh') loadCities();
-}
-document.querySelectorAll('input[name=package]').forEach(r=>r.addEventListener('change',toggleAddr));
-toggleAddr();
+/* who is it for: the labels speak to the right person */
+const nf=document.getElementById('nomForm');
+function whoChanged(){ const me=nf.nominating.value==='Myself';
+  document.getElementById('nominatorRow').hidden=me;
+  nf.querySelectorAll('label[data-me]').forEach(l=>l.textContent=me?l.dataset.me:l.dataset.other); }
+nf.querySelectorAll('input[name=nominating]').forEach(r=>r.addEventListener('change',whoChanged)); whoChanged();
+nf.addEventListener('input',()=>{document.getElementById('err').style.display='none';});
 
 /* submit */
-document.getElementById('nomForm').addEventListener('submit', async e=>{
+nf.addEventListener('submit', async e=>{
   e.preventDefault();
-  const f=e.target, err=document.getElementById('err'), data=Object.fromEntries(new FormData(f).entries());
-  const pk=document.querySelector('input[name=package]:checked');
-  const problems=[];
-  ['name','profession','phone','email','city','story'].forEach(k=>{ if(!String(data[k]||'').trim()) problems.push(k); });
-  if((data.story||'').trim().length<60) problems.push('story (60+ characters)');
-  if(pk.value!=='E-Certificate' && !(data.address||'').trim()) problems.push('delivery address');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email||'')) problems.push('valid email');
-  if(!document.getElementById('c1').checked||!document.getElementById('c2').checked) problems.push('both confirmations');
-  if(problems.length){err.textContent='Please complete: '+[...new Set(problems)].join(', ');err.style.display='block';return;}
+  const err=document.getElementById('err'), data=Object.fromEntries(new FormData(nf).entries()), me=data.nominating==='Myself';
+  for(const k in data) data[k]=String(data[k]).trim();
+  const miss=[];
+  if(!data.name) miss.push(me?'your name':'their name');
+  if(!data.profession) miss.push(me?'your work':'their work');
+  if(!data.city) miss.push('the city');
+  if(me&&!data.phone) miss.push('your WhatsApp number');
+  if(!me&&!data.nominatorName) miss.push('your name');
+  if(!me&&!data.nominatorPhone) miss.push('your WhatsApp number');
+  if(data.story.length<20) miss.push(data.story?'a little more about the work':'a few lines about the work');
+  if(data.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) miss.push('a valid email (or leave it empty)');
+  if(miss.length){ err.textContent='Please add '+miss.join(', ')+'.'; err.style.display='block'; err.scrollIntoView({block:'center',behavior:'smooth'}); return; }
   err.style.display='none';
-  const film=document.querySelector('input[name=addFilm]').checked && ['E-Certificate','Hardbound','Trophy'].includes(pk.value);
-  let amt=String(Number(pk.dataset.amt)+(film?1499:0)); data.package=pk.value+(film?' + Feature Film':'');
+  if(!me&&!data.phone) data.phone=data.nominatorPhone;
   let ref='BVA'+Date.now().toString(36).toUpperCase().slice(-6);
-  const btn=f.querySelector('button[type=submit]'); const btnTxt=btn?btn.textContent:'';
-  if(btn){btn.disabled=true;btn.textContent='Saving…';}
-  try{
-    if(DEMO){ ref='BVA7K2Q9X'; } else {
-    const res=await rpc('submit_nomination',{p:{...data,package:pk.value}});
-    ref=res.ref; amt=String(res.amount); }
-  }catch(x){
-    /* Database unreachable: keep going so the nominee is not lost — the WhatsApp message carries every detail. */
-    console.warn('Nomination not saved to database:',x.message);
-    ref+='-W';
-  }
-  if(btn){btn.disabled=false;btn.textContent=btnTxt;}
-  data.ref=ref; data.amount=amt;
+  const btn=document.getElementById('fSubmit'), btnTxt=btn.textContent; btn.disabled=true; btn.textContent='Sending…';
+  try{ if(DEMO) ref='BVA7K2Q9X'; else ref=(await rpc('submit_nomination',{p:data})).ref; }
+  catch(x){ console.warn('Nomination not saved to database:',x.message); ref+='-W'; }   // keep going: the WhatsApp message carries every detail
+  btn.disabled=false; btn.textContent=btnTxt;
   document.getElementById('doneRef').textContent=ref;
-  document.getElementById('donePkg').textContent=`${data.package} (₹${Number(amt).toLocaleString('en-IN')})`;
-  document.getElementById('doneWa').href=wa(`Namaste! Please send me updates on my nomination ${ref} (${data.title&&data.title!=='—'?data.title+' ':''}${data.name}, ${data.category}).`);
-  if(!DEMO&&!/-W$/.test(ref)) fetch(`${CONFIG.SUPABASE_URL}/functions/v1/whatsapp`,{method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_KEY},body:JSON.stringify({action:'notify_received',ref})}).catch(()=>{});   // official WhatsApp confirmation, once connected
-  f.style.display='none'; document.getElementById('done').style.display='block';
+  document.getElementById('doneWa').href=wa(`Namaste! Please send me updates on my nomination ${ref} (${data.name}).`+(/-W$/.test(ref)?`\n${data.profession}, ${data.city}\n${data.story}`:''));
+  if(!DEMO&&!/-W$/.test(ref)) fetch(`${CONFIG.SUPABASE_URL}/functions/v1/whatsapp`,{method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.SUPABASE_KEY},body:JSON.stringify({action:'notify_received',ref})}).catch(()=>{});
+  nf.style.display='none'; document.getElementById('done').style.display='block';
   document.getElementById('done').closest('.form-card').scrollIntoView({behavior:'smooth',block:'start'});
 });
 
-/* payment page: ?pay=REF (works only after the team marks the nomination "selected") */
+/* ---------- checkout: ?pay=REF opens one calm screen over everything. Three taps: choose, pay, "I've paid". ---------- */
+const PKGS=[['E-Certificate',499,'E-certificate and authorised e-letter, ready at once'],['Hardbound',1999,'Laminated certificate, medal and award-letter scroll, couriered to you'],['Trophy',3499,'Everything in Hardbound, plus the Lotus Arch trophy'],['Signature',4999,'Trophy, framed certificate, 2–3 min feature film and a gift'],['Sammān Samāroh',9999,'Everything in Signature, honoured on stage in your city, with a family lunch']];
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const CO={ref:null,r:null,poll:0,tapped:0};
+function coShow(on){const el=document.getElementById('checkout');el.hidden=!on;document.documentElement.classList.toggle('co-open',on);if(on)el.scrollTop=0;}
+function coSteps(n){return `<div class="co-steps" aria-label="Step ${n} of 3">${['Choose','Pay','Done'].map((t,i)=>`<span class="${i<n?'on':''}"><i></i>${t}</span>`).join('')}</div>`;}
+async function coLoad(){ if(DEMO) return CO.demo; const rows=await rpc('order_view',{p_ref:CO.ref}); return rows&&rows[0]; }
 async function openPay(ref){
-  const f=document.getElementById('nomForm'), pay=document.getElementById('pay');
-  f.style.display='none'; pay.style.display='block'; document.getElementById('assure').hidden=true; document.body.classList.add('paying');
-  document.querySelector('#nominate .sec-head .eyebrow').textContent='Payment';
-  document.querySelector('#nominate .sec-head h2').textContent='Complete your honour';
-  document.querySelector('#nominate .sec-head p').textContent='Thank you for your patience. Here are your payment details.';
-  document.getElementById('nominate').scrollIntoView();
-  let r=null;
-  if(DEMO) r={ref:'BVA7K2Q9X',name:'Dr. Ananya Mishra',category:'Bhaktivedanta Vidyā Gaurav Sammān',package:'Trophy',amount:3499,status:/ready/.test(ref)?'approved':'selected',cert_id:/ready/.test(ref)?'SAMPLE-1':null,fulfil_stage:/ready/.test(ref)?'dispatched':null,courier:/ready/.test(ref)?'DTDC':null,tracking:/ready/.test(ref)?'D12345678':null};
-  else try{ const rows=await rpc('order_track',{p_ref:ref}); r=rows&&rows[0]; }catch(_){}
-  if(r&&r.status!=='selected'){
-    // paid: the honour is ready, no one had to lift a finger
-    document.querySelector('#nominate .sec-head .eyebrow').textContent='Your honour';
-    document.querySelector('#nominate .sec-head h2').textContent='Your honour is ready';
-    document.querySelector('#nominate .sec-head p').textContent='Thank you. Your payment is confirmed.';
-    document.getElementById('payH').textContent='Congratulations, '+r.name;
-    document.getElementById('payWho').innerHTML=`Honoured with the <b>${esc(r.category)}</b>.<br>Package: ${esc(r.package)}`;
-    document.getElementById('refId').textContent=r.cert_id||r.ref;
-    ['payAmt','qr','upiNote','upiLink'].forEach(i=>document.getElementById(i).style.display='none');
-    pay.querySelectorAll('p').forEach(p=>{if(/^(Amount to pay)$/.test(p.textContent))p.style.display='none';if(p.textContent==='Reference ID')p.textContent='Certificate ID';});
-    const box=pay.querySelector('.btns'); box.innerHTML='';
-    if(r.cert_id){ box.insertAdjacentHTML('beforeend',`<a class="btn btn-gold" href="certificate.html?id=${encodeURIComponent(r.cert_id)}" target="_blank" rel="noopener">Download your certificate</a><a class="btn btn-maroon" href="letter.html?id=${encodeURIComponent(r.cert_id)}" target="_blank" rel="noopener">Your award letter</a><a class="btn btn-maroon" href="?id=${encodeURIComponent(r.cert_id)}${DEMO?'&demo':''}">Your official page</a>`); }
-    if(r.video_url) box.insertAdjacentHTML('beforeend',`<a class="btn btn-maroon" href="${esc(r.video_url)}" target="_blank" rel="noopener">Watch your film</a>`);
-    const note=document.querySelector('#pay .form-note'), physical=r.package!=='E-Certificate';
-    note.textContent=physical?'':'Share your official page with family and friends. Its QR code is on your certificate.';
-    if(physical) note.insertAdjacentHTML('beforebegin',trackHtml(r));
-    return;
-  }
-  const amt=r.amount, noUpi=!CONFIG.UPI_ID;
-  document.getElementById('payWho').innerHTML=`<b>${esc(r.name)}</b> has been selected for the <b>${esc(r.category)}</b>.<br>Package: ${esc(r.package)}`;
-  document.getElementById('refId').textContent=r.ref;
-  document.getElementById('payAmt').textContent='₹'+Number(amt).toLocaleString('en-IN');
-  document.getElementById('qr').style.display=noUpi?'none':'flex';
-  document.getElementById('upiLink').style.display=noUpi?'none':'';
-  document.getElementById('upiNote').textContent=noUpi?'Tap the WhatsApp button below and our team will share the UPI details.':(matchMedia('(hover:none)').matches?'Tap "Pay with UPI app", or scan from another phone. The amount fills in by itself.':'Scan with any UPI app on your phone. The amount fills in by itself.');
-  document.getElementById('payTo').hidden=noUpi;
-  if(!noUpi&&matchMedia('(hover:none)').matches){ const amtEl=document.getElementById('payAmt'), up=document.getElementById('upiLink');   // phones: tap to pay first, the QR is for paying from another phone
-    up.classList.add('pay-now'); amtEl.after(up); }
-  if(!noUpi){ const upi=`upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${amt}&cu=INR&tn=${encodeURIComponent('Award '+r.ref)}`;
-    document.getElementById('upiText').textContent=CONFIG.UPI_ID; document.getElementById('payName').textContent=CONFIG.PAYEE_NAME; document.getElementById('payBank').textContent=CONFIG.PAYEE_BANK||'';
-    document.getElementById('upiLink').href=upi; makeQR(document.getElementById('qr'),upi,200);
-    document.getElementById('copyUpi').onclick=async e=>{ try{ await navigator.clipboard.writeText(CONFIG.UPI_ID); e.target.textContent='Copied ✓'; }catch(_){ e.target.textContent=CONFIG.UPI_ID; } setTimeout(()=>e.target.textContent='Copy',2200); }; }
-  const w=document.getElementById('waLink'); w.textContent=noUpi?'Get UPI details on WhatsApp':'Send payment screenshot on WhatsApp';
-  w.href=wa(`Namaste! Payment for ref ${r.ref}\nHonoree: ${r.name}\nPackage: ${r.package} (₹${amt})\n\n${noUpi?'Please share the UPI details.':'Attaching the payment screenshot.'}`);
-  document.querySelector('#pay .form-note').textContent=noUpi?'Our team will reply on WhatsApp with the payment details.':'After paying, tap the green button and send the screenshot. As soon as we confirm it, usually within a few hours, this same page shows your e-certificate and award letter.';
-  if(!document.getElementById('payFee')) document.querySelector('#pay .form-note').insertAdjacentHTML('afterend','<p class="form-note" id="payFee">Where your fee goes: it covers making and delivering your honour and paying the staff who prepare it. The rest goes to charity.</p><p class="form-note">By paying you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Refund Policy</a>.</p>');
+  CO.ref=String(ref).toUpperCase().trim(); coShow(true);
+  document.getElementById('coBody').innerHTML='<p class="sub" style="text-align:center;margin:30px 0">One moment…</p>';
+  if(DEMO){ const ch=/choose/i.test(ref), rd=/ready/i.test(ref);
+    CO.demo={ref:'BVA7K2Q9X',name:'Dr. Ananya Mishra',category:'Bhaktivedanta Vidyā Gaurav Sammān',package:ch?'':'Trophy',amount:ch?0:3499,status:rd?'approved':'selected',cert_id:rd?'SAMPLE-1':null,fulfil_stage:rd?'dispatched':null,courier:rd?'DTDC':null,tracking:rd?'D12345678':null,has_address:true,paid_claimed:false}; }
+  let r=null; try{ r=await coLoad(); }catch(_){}
+  CO.r=r; coRender();
 }
+function coRender(view){ const r=CO.r, b=document.getElementById('coBody');
+  if(!r){ b.innerHTML=`<h2>This link isn't open yet</h2><p class="sub">Payment opens only after our team selects a nomination, and we message you the moment that happens. If you think this is a mistake, just ask us.</p><a class="co-btn line" href="${wa('Namaste! My payment link '+CO.ref+' is not opening.')}" target="_blank" rel="noopener">Ask us on WhatsApp</a>`; return; }
+  if(r.status!=='selected') return coReady(r);
+  if(view==='choose'||!r.package) return coChoose(r);
+  if(r.paid_claimed&&view!=='pay') return coClaimed(r);
+  coPay(r);
+}
+function coChoose(r){ const b=document.getElementById('coBody'), cur=(r.package||'').replace(' + Feature Film','');
+  b.innerHTML=`${coSteps(1)}<h2>Congratulations, ${esc(String(r.name).replace(/^(dr|shri|sri|smt|mr|mrs|ms|prof)\.?\s+/i,'').split(' ')[0])}! 🎉</h2><p class="sub">You have been selected for the <b>${esc(r.category)}</b>. Choose how your honour arrives:</p>
+  <form id="coF" novalidate>${PKGS.map(([p,a,d])=>`<label class="co-opt"><input type="radio" name="pk" value="${p}"${p===cur?' checked':''}><span><b>${p==='Sammān Samāroh'?'Sammān Samāroh':p}</b><small>${d}</small></span><span class="pr">${inr(a)}</span></label>`).join('')}
+  <label class="co-opt film" id="coFilm" hidden><input type="checkbox" name="film"${/Feature Film/.test(r.package||'')?' checked':''}><span><b>Add a Feature Film</b><small>A 2–3 minute film on your life and work</small></span><span class="pr">+₹1,499</span></label>
+  <div class="co-field" id="coAddr" hidden><label for="coA">Where should we send it?</label><textarea id="coA" rows="3" autocomplete="street-address" placeholder="House, street, city and PIN code"></textarea></div>
+  <div class="co-field" id="coCity" hidden><label for="coC">City for your Samāroh</label><input id="coC" placeholder="e.g. Bhubaneswar"></div>
+  <p class="co-err" id="coE" hidden></p>
+  <button class="co-btn gold" id="coGo" disabled>Choose an option</button></form>`;
+  const f=document.getElementById('coF'), go=document.getElementById('coGo');
+  const upd=()=>{ const p=f.pk.value, base=(PKGS.find(x=>x[0]===p)||[])[1]||0, filmOk=['E-Certificate','Hardbound','Trophy'].includes(p);
+    document.getElementById('coFilm').hidden=!filmOk; if(!filmOk) f.film.checked=false;
+    document.getElementById('coAddr').hidden=!(['Hardbound','Trophy','Signature'].includes(p)&&!r.has_address);
+    document.getElementById('coCity').hidden=p!=='Sammān Samāroh';
+    go.disabled=!p; go.textContent=p?'Continue · '+inr(base+(f.film.checked?1499:0)):'Choose an option'; };
+  f.addEventListener('change',upd); upd();
+  f.onsubmit=async e=>{ e.preventDefault(); const p=f.pk.value, E=document.getElementById('coE'); E.hidden=true; if(!p) return;
+    const addr=document.getElementById('coA').value.trim(), city=document.getElementById('coC').value.trim();
+    if(!document.getElementById('coAddr').hidden&&addr.length<10){E.textContent='Please add your full address with PIN code.';E.hidden=false;return;}
+    if(p==='Sammān Samāroh'&&!city){E.textContent='Please tell us the city for your Samāroh.';E.hidden=false;return;}
+    go.disabled=true; go.textContent='One moment…';
+    try{ const film=f.film.checked; const res=DEMO?{package:p+(film?' + Feature Film':''),amount:(PKGS.find(x=>x[0]===p)[1])+(film?1499:0)}
+        :await rpc('choose_package',{p_ref:r.ref,p_package:p,p_film:film,p_address:addr||null,p_city:city||null});
+      Object.assign(r,{package:res.package,amount:res.amount,paid_claimed:false,has_address:r.has_address||!!addr}); coPay(r); }
+    catch(x){ E.textContent='Something went wrong. Please try again, or message us on WhatsApp.'; E.hidden=false; upd(); } };
+}
+function coPay(r){ const b=document.getElementById('coBody'), phone=matchMedia('(hover:none)').matches;
+  const upi=`upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${r.amount}&cu=INR&tn=${encodeURIComponent('Award '+r.ref)}`;
+  b.innerHTML=`${coSteps(2)}<p class="co-lbl">${esc(r.package)} · <button type="button" class="co-link" id="coChg">Change</button></p><div class="co-amt">${inr(r.amount)}</div>
+   ${phone?`<a class="co-btn gold" id="coUpi" href="${upi}">Pay ${inr(r.amount)}</a><p class="co-note" style="margin-top:8px">Opens PhonePe, Google Pay, Paytm or your bank app, with the amount filled in.</p>`
+          :`<div class="co-qr" id="coQr"></div><p class="co-note" style="margin-top:2px">Scan with PhonePe, Google Pay, Paytm or any UPI app.<br>The amount fills in by itself.</p>`}
+   <button class="co-btn line" id="coPaid">I've paid ✓</button>
+   <p class="co-trust">🔒 Paying <b>${esc(CONFIG.PAYEE_NAME)}</b>${CONFIG.PAYEE_BANK?' · '+esc(CONFIG.PAYEE_BANK):''}, our official account</p>
+   <details class="co-more"><summary>Other ways to pay</summary>${phone?'<div class="co-qr" id="coQr"></div><p class="co-note">Scan from another phone</p>':''}<p class="co-note">UPI ID <b>${esc(CONFIG.UPI_ID)}</b> <button type="button" class="copy" id="coCopy">Copy</button></p></details>`;
+  const q=document.getElementById('coQr'); if(q) makeQR(q,upi,phone?150:190);
+  document.getElementById('coChg').onclick=()=>coRender('choose');
+  document.getElementById('coCopy').onclick=async e=>{try{await navigator.clipboard.writeText(CONFIG.UPI_ID);e.target.textContent='Copied ✓';}catch(_){e.target.textContent=CONFIG.UPI_ID;}};
+  const paid=document.getElementById('coPaid'), u=document.getElementById('coUpi');
+  if(u) u.addEventListener('click',()=>{CO.tapped=1;});
+  const back=()=>{ if(document.visibilityState!=='visible'||!CO.tapped||!document.body.contains(paid)) return; paid.classList.add('co-pulse'); paid.textContent='Done? Tap here: I\'ve paid ✓'; document.removeEventListener('visibilitychange',back); };
+  document.addEventListener('visibilitychange',back);
+  paid.onclick=async()=>{ paid.disabled=true; paid.textContent='One moment…'; try{ if(!DEMO) await rpc('claim_paid',{p_ref:r.ref}); }catch(_){} r.paid_claimed=true; coClaimed(r); };
+}
+function coClaimed(r){ const b=document.getElementById('coBody');
+  b.innerHTML=`${coSteps(3)}<div class="co-ok">✓</div><h2 style="text-align:center">Thank you!</h2><p class="sub" style="text-align:center">We are confirming your payment of <b>${inr(r.amount)}</b> with the bank, usually within a few hours. Your e-certificate and award letter will appear right here, and we will message you as soon as they are ready.</p>
+  <p class="co-note">You can close this page; this same link always shows your honour.</p>
+  <details class="co-more"><summary>Need help?</summary><p class="co-note"><a href="${wa('Namaste! I have paid for '+r.ref+' ('+inr(r.amount)+').')}" target="_blank" rel="noopener">Message us on WhatsApp</a> · <button type="button" class="co-link" id="coAgain">Back to payment</button></p></details>`;
+  document.getElementById('coAgain').onclick=()=>coRender('pay');
+  clearInterval(CO.poll); if(!DEMO) CO.poll=setInterval(async()=>{ if(document.hidden) return; try{ const x=await coLoad(); if(x&&x.status!=='selected'){ clearInterval(CO.poll); CO.r=x; coReady(x); } }catch(_){} },20000);
+}
+function coReady(r){ const b=document.getElementById('coBody'), physical=r.package&&r.package!=='E-Certificate';
+  b.innerHTML=`<div class="co-ok">✓</div><h2 style="text-align:center">Your honour is ready</h2><p class="sub" style="text-align:center">Congratulations, ${esc(r.name)}. Honoured with the <b>${esc(r.category)}</b>.${r.cert_id?`<br>Certificate ID <b>${esc(r.cert_id)}</b>`:''}</p>
+   ${r.cert_id?`<a class="co-btn gold" href="certificate.html?id=${encodeURIComponent(r.cert_id)}" target="_blank" rel="noopener">Download your certificate</a><a class="co-btn line" href="letter.html?id=${encodeURIComponent(r.cert_id)}" target="_blank" rel="noopener">Your award letter</a><a class="co-btn line" href="./?id=${encodeURIComponent(r.cert_id)}${DEMO?'&demo':''}">Your official page</a>`:''}
+   ${r.video_url?`<a class="co-btn line" href="${esc(r.video_url)}" target="_blank" rel="noopener">Watch your film</a>`:''}
+   ${physical?trackHtml(r):'<p class="co-note">Share your official page with family and friends. Its QR code is on your certificate.</p>'}`;
+}
+document.getElementById('coX').onclick=()=>{ clearInterval(CO.poll); coShow(false); history.replaceState(null,'',location.pathname+(DEMO?'?demo':'')); };
 /* delivery progress for physical honours and films (stage set by the team in the admin "Orders" tab) */
 function trackHtml(r){
   const sam=/Samāroh/.test(r.package);
@@ -1177,31 +1178,6 @@ document.getElementById('vform').addEventListener('submit',e=>{
 (()=>{const r=document.getElementById('pkRail'),f=r.querySelector('.featured');
   const centre=()=>{if(r.scrollWidth>r.clientWidth+4) r.scrollLeft=f.offsetLeft-(r.clientWidth-f.offsetWidth)/2;};
   if(document.readyState==='complete') centre(); else addEventListener('load',centre,{once:true});})();
-/* the nomination form, in three steps: small steps feel easy, and each finished one pulls you forward */
-(()=>{
-  const f=document.getElementById('nomForm'), steps=[...f.querySelectorAll('.fstep')], dots=[...f.querySelectorAll('.progress li')];
-  const next=document.getElementById('fNext'), back=document.getElementById('fBack'), sub=document.getElementById('fSubmit'), err=document.getElementById('err');
-  const v=k=>String((f.elements[k]&&f.elements[k].value)||'').trim();
-  const need=[
-    ()=>[!v('name')&&"the honoree's name",!v('profession')&&'their profession or role',!v('city')&&'their city and state'].filter(Boolean),
-    ()=>{const n=v('story').length;return n<60?[n?`a little more of the story (${60-n} more characters)`:'their story']:[];}
-  ];
-  let i=0;
-  function show(n,move){
-    i=n; steps.forEach((x,k)=>x.classList.toggle('on',k===n)); dots.forEach((d,k)=>{d.classList.toggle('on',k===n);d.classList.toggle('done',k<n);});
-    back.hidden=n===0; next.hidden=n===steps.length-1; sub.hidden=n!==steps.length-1; err.style.display='none';
-    if(move){ const card=f.closest('.form-card'), top=card.getBoundingClientRect().top;
-      if(top<0||top>innerHeight*.35) card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-      const first=steps[n].querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea');
-      if(first&&matchMedia('(hover:hover)').matches) setTimeout(()=>first.focus({preventScroll:true}),380); }
-  }
-  next.addEventListener('click',()=>{const p=(need[i]||(()=>[]))(); if(p.length){err.textContent='Please add '+p.join(', ')+'.';err.style.display='block';return;} show(i+1,true);});
-  back.addEventListener('click',()=>show(i-1,true));
-  f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'&&i<steps.length-1){e.preventDefault();next.click();}});
-  const note=document.getElementById('storyNote'), story=document.getElementById('story');
-  story.addEventListener('input',()=>{const n=story.value.trim().length;note.textContent=n>=60?'That is enough for our team to review. Add more if you like.':`${60-n} more characters, please.`;});
-  window.formStep=show;
-})();
 
 /* ---- honorees: moving strip after the hero + "All honorees" page ---- */
 const DEMO_HON=[

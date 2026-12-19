@@ -25,6 +25,25 @@ main{max-width:1100px;margin:0 auto;padding:26px 20px 80px}
 h1,h2{font-family:"Cormorant Garamond",serif;color:var(--maroon);font-weight:600;line-height:1.15}
 h1{font-size:34px;margin-bottom:6px} h2{font-size:26px;margin-bottom:12px}
 .muted{color:var(--muted)} .small{font-size:13px}
+#board{display:grid;gap:18px;margin-bottom:18px}
+@media (min-width:1100px){#board{grid-template-columns:1.25fr 1fr .8fr;align-items:start}}
+.lane{background:#fffaf0;border:1px solid #e6d7bb;border-radius:16px;padding:16px}
+.lane h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:18px}
+.lane h3 span{width:26px;height:26px;border-radius:50%;background:var(--maroon,#7a1d26);color:#fff;font:600 13px/26px Inter,sans-serif;text-align:center;flex:none}
+.lane h3 i{font-style:normal;font-size:13px;font-weight:600;background:#f1e6cf;color:#7a5410;padding:1px 9px;border-radius:999px}
+.lane>p{margin:0 0 12px}
+.nc{background:#fff;border:1px solid #eadcbf;border-radius:14px;padding:14px;margin-bottom:10px}
+.nc.claim{border-color:#c9a24b;box-shadow:0 0 0 3px rgba(232,200,119,.3)}
+.nc-h{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.nc-h b{font-size:16px}.nc-d{margin-left:auto;font-size:12px;color:#9a8678}
+.nc-s{margin:8px 0;font-size:14px;line-height:1.5;color:#3d2b26;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.nc-s.open{-webkit-line-clamp:unset}
+.nc-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.nc-a select{width:auto;flex:1 1 220px;font-size:14px;padding:8px 10px}
+.nc-a .btn{min-height:40px}
+.nc-claim{display:inline-block;background:#fff1cc;color:#7a5410;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;margin-top:6px}
+.btn-ok{background:#1f7a3a;color:#fff;border:0}.btn-ok:hover{background:#18652f}
+.nc-empty{font-size:14px;color:#9a8678;padding:6px 2px}
+.alltab>summary{cursor:pointer;font-weight:600;color:var(--maroon,#7a1d26);margin:4px 0 12px}
 .card{background:#fff;border:1px solid #e6d7bb;border-radius:14px;padding:22px;margin-bottom:18px}
 .btn{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;font:600 14px Inter,sans-serif;padding:10px 18px;border-radius:999px;text-decoration:none;white-space:nowrap}
 .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--ink)}
@@ -136,6 +155,12 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
     <div class="demo hide" id="demoBar">SAMPLE MODE: made-up data to show how the admin works. Nothing here is real, and nothing is saved.</div>
 
     <div id="tNoms">
+      <div id="board">
+        <section class="lane"><h3><span>1</span>New nominations <i id="cNew"></i></h3><p class="muted small">Read the story, pick the honour, then Select or Decline. Selecting sends the honoree their link automatically.</p><div id="lNew"></div></section>
+        <section class="lane"><h3><span>2</span>Waiting for payment <i id="cPay"></i></h3><p class="muted small">When the money is in the bank, tap <b>Payment received</b>. The certificate, letter and messages go out by themselves.</p><div id="lPay"></div></section>
+        <section class="lane"><h3><span>3</span>Honoured <i id="cDone"></i></h3><p class="muted small">Trophies, medals, films and Samārohs continue in the Orders tab.</p><div id="lDone"></div></section>
+      </div>
+      <details class="alltab"><summary>All nominations as a table</summary>
       <div class="toolbar">
         <h2 style="margin:0">Nominations</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -144,6 +169,7 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
         </div>
       </div>
       <div class="card" style="padding:8px 14px"><table><thead><tr><th>Received</th><th>Ref</th><th>Honoree</th><th class="hide-m">Honour</th><th class="hide-m">Package</th><th>₹</th><th>Status</th></tr></thead><tbody id="nBody"></tbody></table></div>
+      </details>
     </div>
 
     <div id="tOrd" class="hide">
@@ -332,7 +358,56 @@ async function loadNoms(){
   if(error){$('nBody').innerHTML=`<tr><td colspan="7" class="muted">Could not load: ${esc(error.message)}</td></tr>`;return;}
   NOMS=data; drawNoms(); drawOrders();
 }
-function drawNoms(){
+/* the board: three lanes, one or two buttons each */
+const ago=d=>{const m=Math.round((Date.now()-new Date(d))/60000);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago';};
+function suggestHonour(n){ const t=(n.profession+' '+n.story).toLowerCase();
+  if(/teach|professor|school|lecturer|scholar|tutor|writer|author|educat/.test(t)) return HONOURS[1];
+  if(/student|young|youth|\b1\d\b|\b2\d\b years/.test(t)) return HONOURS[2];
+  if(/doctor|nurse|social|ngo|volunteer|seva|sevak|feed|food|charity|health|serve/.test(t)) return HONOURS[0];
+  if(/retired|lifetime|decades|40 years|50 years/.test(t)) return HONOURS[5];
+  if(/mentor|coach|spiritual|motivat|counsel|women|inspir/.test(t)) return HONOURS[4];
+  return HONOURS[3]; }
+function drawBoard(){
+  const by=s=>NOMS.filter(n=>n.status===s);
+  const nw=by('new').sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  const pay=by('selected').sort((a,b)=>(!!b.paid_claimed_at-!!a.paid_claimed_at)||(new Date(b.paid_claimed_at||0)-new Date(a.paid_claimed_at||0)));
+  const done=NOMS.filter(n=>n.status==='approved'||n.status==='paid').sort((a,b)=>new Date(b.paid_at||b.created_at)-new Date(a.paid_at||a.created_at));
+  $('cNew').textContent=nw.length; $('cPay').textContent=pay.length; $('cDone').textContent=done.length;
+  const who=n=>n.nominating==='Myself'||!n.nominator_name?'Self-nominated':'Nominated by '+esc(n.nominator_name);
+  $('lNew').innerHTML=nw.length?nw.map(n=>{ const h=n.category||suggestHonour(n);
+    return `<div class="nc" data-ref="${esc(n.ref)}"><div class="nc-h"><b>${esc(n.name)}</b><span class="muted">${esc(n.profession)} · ${esc(n.city)}</span><span class="nc-d">${ago(n.created_at)}</span></div>
+    <p class="nc-s" title="Tap to read all">${esc(n.story)}</p><div class="small muted">${who(n)} · <a href="https://wa.me/${waNum(n.phone)}" target="_blank" rel="noopener">${esc(n.phone)}</a> · ${esc(n.ref)}</div>
+    <div class="nc-a"><select class="nc-hon" aria-label="Honour">${HONOURS.map(x=>`<option${x===h?' selected':''}>${x}</option>`).join('')}</select>
+    <button class="btn btn-ok btn-sm" data-bsel="${esc(n.ref)}">✓ Select</button><button class="btn btn-ghost btn-sm" data-bdec="${esc(n.ref)}">Decline</button></div></div>`;}).join('')
+    :'<p class="nc-empty">Nothing new. All caught up ✓</p>';
+  $('lPay').innerHTML=pay.length?pay.map(n=>`<div class="nc${n.paid_claimed_at?' claim':''}" data-ref="${esc(n.ref)}"><div class="nc-h"><b>${esc(n.name)}</b><span class="muted">${n.package?esc(pkgLabel(n))+' · ₹'+Number(n.amount).toLocaleString('en-IN'):'Choosing a package'}</span><span class="nc-d">${esc(n.ref)}</span></div>
+    ${n.paid_claimed_at?`<span class="nc-claim">Says paid ✓ ${ago(n.paid_claimed_at)}${n.paid_utr?' · UTR '+esc(n.paid_utr):''}</span>`:'<div class="small muted" style="margin-top:6px">Link sent. Waiting for them to choose and pay.</div>'}
+    <div class="nc-a">${n.package?`<button class="btn btn-gold btn-sm" data-bpaid="${esc(n.ref)}">✓ Payment received</button>`:''}<button class="btn btn-ghost btn-sm" data-resend="${esc(n.ref)}">Send link again</button></div></div>`).join('')
+    :'<p class="nc-empty">No one is waiting to pay.</p>';
+  $('lDone').innerHTML=done.length?done.slice(0,12).map(n=>`<div class="nc"><div class="nc-h"><b>${esc(n.name)}</b><span class="muted">${esc(pkgLabel(n))}</span></div><div class="small muted">${esc((n.category||'').replace(/^Bhaktivedanta /,''))} · <a href="./?pay=${encodeURIComponent(n.ref)}" target="_blank" rel="noopener">Honoree's view ↗</a></div></div>`).join('')
+    :'<p class="nc-empty">The first honoree will appear here.</p>';
+}
+$('board').addEventListener('click',async e=>{
+  const st=e.target.closest('.nc-s'); if(st){st.classList.toggle('open');return;}
+  const rs=e.target.closest('[data-resend]'); if(rs){notify(rs.dataset.resend,'selected');return;}
+  const sel=e.target.closest('[data-bsel]'), dec=e.target.closest('[data-bdec]'), pd=e.target.closest('[data-bpaid]');
+  const ref=(sel||dec||pd||{}).dataset?.bsel||(dec&&dec.dataset.bdec)||(pd&&pd.dataset.bpaid); if(!ref) return;
+  const n=NOMS.find(x=>x.ref===ref); if(!n) return;
+  if(sel){ const category=e.target.closest('.nc').querySelector('.nc-hon').value; sel.disabled=true; sel.textContent='Selecting…';
+    const {error}=DEMO?{}:await sb.from('nominations').update({status:'selected',category}).eq('ref',ref);
+    if(error){alert('Could not select: '+error.message);sel.disabled=false;sel.textContent='✓ Select';return;}
+    Object.assign(n,{status:'selected',category}); drawNoms(); notify(ref,'selected'); }
+  if(dec){ if(!confirm(`Decline the nomination of ${n.name}? They will not be charged anything.`)) return;
+    const {error}=DEMO?{}:await sb.from('nominations').update({status:'declined'}).eq('ref',ref);
+    if(error) return alert('Could not decline: '+error.message); n.status='declined'; drawNoms(); }
+  if(pd){ if(!confirm(`Has ₹${Number(n.amount).toLocaleString('en-IN')} from ${n.name} arrived in the bank account?\n\nOnly confirm after checking the bank. The certificate is issued at once.`)) return;
+    pd.disabled=true; pd.textContent='Confirming…';
+    const {error}=DEMO?{}:await sb.from('nominations').update({status:'paid'}).eq('ref',ref);
+    if(error){alert('Could not confirm: '+error.message);pd.disabled=false;pd.textContent='✓ Payment received';return;}
+    if(DEMO){n.status='approved';drawNoms();return;}
+    await loadNoms(); await loadHonorees(); notify(ref,'paid'); }
+});
+function drawNoms(){ drawBoard();
   const q=$('nSearch').value.trim().toLowerCase(), f=$('nFilter').value;
   const rows=NOMS.filter(n=>(!f||n.status===f)&&(!q||[n.ref,n.name,n.city,n.phone,n.email,n.category].join(' ').toLowerCase().includes(q)));
   if(!rows.length){$('nBody').innerHTML='<tr><td colspan="7" class="muted">No nominations match.</td></tr>';return;}
