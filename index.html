@@ -82,6 +82,12 @@ html.co-open,html.co-open body{overflow:hidden}
 .co-amt{font:600 54px/1.05 "Cormorant Garamond",serif;color:#3a0b11;text-align:center;margin:2px 0 14px}
 .co-link{border:0;background:none;color:#7a1d26;font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
 .co-qr{display:flex;justify-content:center;margin:4px auto 8px;padding:10px;background:#fff;border:1px solid #eadcbf;border-radius:16px;width:max-content}
+.co-with{text-align:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a7768;margin:0 0 10px}
+.co-apps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-app{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;border:1.5px solid #eadcbf;border-radius:14px;background:#fff;text-decoration:none;color:#2a1a17;font:600 15px Inter,sans-serif;transition:transform .15s,border-color .2s}
+.co-app:active{transform:scale(.97)}.co-app:focus-visible{outline:2px solid #7a1d26;outline-offset:2px}
+.co-app i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;font:700 12px/34px Inter,sans-serif;font-style:normal;text-align:center;letter-spacing:.02em}
+.co-or{display:flex;align-items:center;gap:10px;margin:18px 0 10px;color:#9a8678;font-size:13px}.co-or:before,.co-or:after{content:"";flex:1;height:1px;background:#eadcbf}
 .co-note{font-size:13px;color:#8a7768;text-align:center;line-height:1.55;margin:10px 0 0}
 .co-trust{font-size:13px;color:#5f4a40;text-align:center;margin:14px 0 0}
 .co-err{color:#a3262f;font-size:14px;margin:6px 0 0}
@@ -1042,19 +1048,40 @@ function coChoose(r){ const b=document.getElementById('coBody'), cur=(r.package|
       Object.assign(r,{package:res.package,amount:res.amount,paid_claimed:false,has_address:r.has_address||!!addr}); coPay(r); }
     catch(x){ E.textContent='Something went wrong. Please try again, or message us on WhatsApp.'; E.hidden=false; upd(); } };
 }
+/* UPI links that open a chosen app directly (Android: intent with the app's package; iPhone: the app's own scheme) */
+function upiApps(q){ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const and=(pkg)=>`intent://pay?${q}#Intent;scheme=upi;package=${pkg};end`;
+  return [
+    ['PhonePe','#5f259f', ios?`phonepe://pay?${q}`:and('com.phonepe.app')],
+    ['Google Pay','#1a73e8', ios?`gpay://upi/pay?${q}`:and('com.google.android.apps.nbu.paisa.user')],
+    ['Paytm','#00b9f1', ios?`paytmmp://pay?${q}`:and('net.one97.paytm')],
+    ['Other UPI app','#7a1d26', `upi://pay?${q}`]]; }
+/* save the QR as a picture, so it can be scanned from the gallery in any UPI app */
+async function saveQR(box,r){ const svg=box.querySelector('svg'); if(!svg) return;
+  const img=new Image(), url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
+  await new Promise(ok=>{img.onload=ok;img.src=url;});
+  const W=640,c=document.createElement('canvas'); c.width=W; c.height=W+150; const x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,60,60,W-120,W-120); URL.revokeObjectURL(url);
+  x.fillStyle='#3a0b11'; x.textAlign='center'; x.font='600 40px Georgia,serif'; x.fillText(inr(r.amount)+' · Bhaktivedanta Awards',W/2,W+30);
+  x.font='26px Arial,sans-serif'; x.fillStyle='#6f5a4f'; x.fillText('Scan from gallery in any UPI app · Ref '+r.ref,W/2,W+80);
+  const blob=await new Promise(ok=>c.toBlob(ok,'image/png')), file=new File([blob],`Bhaktivedanta-Awards-${r.ref}.png`,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:'Payment QR'}); return; }catch(_){ } }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; a.click(); }
 function coPay(r){ const b=document.getElementById('coBody'), phone=matchMedia('(hover:none)').matches;
-  const upi=`upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${r.amount}&cu=INR&tn=${encodeURIComponent('Award '+r.ref)}`;
+  const q=`pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${r.amount}&cu=INR&tn=${encodeURIComponent('Award '+r.ref)}`, upi='upi://pay?'+q;
   b.innerHTML=`${coSteps(2)}<p class="co-lbl">${esc(r.package)} · <button type="button" class="co-link" id="coChg">Change</button></p><div class="co-amt">${inr(r.amount)}</div>
-   ${phone?`<a class="co-btn gold" id="coUpi" href="${upi}">Pay ${inr(r.amount)}</a><p class="co-note" style="margin-top:8px">Opens PhonePe, Google Pay, Paytm or your bank app, with the amount filled in.</p>`
+   ${phone?`<p class="co-with">Pay with</p><div class="co-apps">${upiApps(q).map(([n,c,h])=>`<a class="co-app" href="${h}" style="--c:${c}"><i>${n==='Other UPI app'?'UPI':n.split(' ').map(w=>w[0]).join('')}</i><span>${n}</span></a>`).join('')}</div>
+      <div class="co-or"><span>or scan the QR</span></div><div class="co-qr" id="coQr"></div><p class="co-note" style="margin-top:2px">From another phone, or <button type="button" class="co-link" id="coSave">save this QR</button> and scan it from your gallery.</p>`
           :`<div class="co-qr" id="coQr"></div><p class="co-note" style="margin-top:2px">Scan with PhonePe, Google Pay, Paytm or any UPI app.<br>The amount fills in by itself.</p>`}
    <button class="co-btn line" id="coPaid">I've paid ✓</button>
    <p class="co-trust">🔒 Paying <b>${esc(CONFIG.PAYEE_NAME)}</b>${CONFIG.PAYEE_BANK?' · '+esc(CONFIG.PAYEE_BANK):''}, our official account</p>
-   <details class="co-more"><summary>Other ways to pay</summary>${phone?'<div class="co-qr" id="coQr"></div><p class="co-note">Scan from another phone</p>':''}<p class="co-note">UPI ID <b>${esc(CONFIG.UPI_ID)}</b> <button type="button" class="copy" id="coCopy">Copy</button></p></details>`;
-  const q=document.getElementById('coQr'); if(q) makeQR(q,upi,phone?150:190);
+   <details class="co-more"><summary>Pay with the UPI ID instead</summary><p class="co-note">UPI ID <b>${esc(CONFIG.UPI_ID)}</b> <button type="button" class="copy" id="coCopy">Copy</button><br>Enter the amount ${inr(r.amount)} and the note ${esc(r.ref)}.</p></details>`;
+  const qb=document.getElementById('coQr'); makeQR(qb,upi,phone?170:190);
   document.getElementById('coChg').onclick=()=>coRender('choose');
+  const sv=document.getElementById('coSave'); if(sv) sv.onclick=()=>saveQR(qb,r);
   document.getElementById('coCopy').onclick=async e=>{try{await navigator.clipboard.writeText(CONFIG.UPI_ID);e.target.textContent='Copied ✓';}catch(_){e.target.textContent=CONFIG.UPI_ID;}};
-  const paid=document.getElementById('coPaid'), u=document.getElementById('coUpi');
-  if(u) u.addEventListener('click',()=>{CO.tapped=1;});
+  const paid=document.getElementById('coPaid');
+  b.querySelectorAll('.co-app').forEach(a=>a.addEventListener('click',()=>{CO.tapped=1;}));
   const back=()=>{ if(document.visibilityState!=='visible'||!CO.tapped||!document.body.contains(paid)) return; paid.classList.add('co-pulse'); paid.textContent='Done? Tap here: I\'ve paid ✓'; document.removeEventListener('visibilitychange',back); };
   document.addEventListener('visibilitychange',back);
   paid.onclick=async()=>{ paid.disabled=true; paid.textContent='One moment…'; try{ if(!DEMO) await rpc('claim_paid',{p_ref:r.ref}); }catch(_){} r.paid_claimed=true; coClaimed(r); };
