@@ -107,6 +107,13 @@ html.lite .co-app,html.lite .co-app:after{animation:none}html.lite .co-app:after
 .co-drop b{display:block;font-size:16px;color:#7a1d26}.co-drop small{display:block;font-size:13px;color:#8a7768;margin-top:4px}
 .co-drop img{max-height:260px;max-width:100%;border-radius:10px;display:block}
 .co-drop:focus-within{border-color:#7a1d26}
+.co-works{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;font-size:11.5px;color:#8a7768;letter-spacing:.06em;text-transform:uppercase}
+.co-works img{height:18px;width:auto;opacity:.95}
+.co-way{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:16px 0 10px}
+.co-way>b{flex:none;width:26px;height:26px;border-radius:50%;background:#7a1d26;color:#fff;font:600 13px/26px Inter,sans-serif;text-align:center}
+.co-way strong{display:block;font-size:16px;color:#2a1a17}.co-way small{display:block;font-size:13.5px;color:#6f5a4f;line-height:1.45;margin-top:2px}.co-way em{font-style:normal;font-weight:600;color:#2a1a17}
+.co-copy{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 14px;margin-bottom:8px;border:1.5px solid #eadcbf;border-radius:14px;background:#fff;text-align:left}
+.co-copy small{display:block;font-size:11.5px;color:#8a7768;text-transform:uppercase;letter-spacing:.06em}.co-copy b{display:block;font-size:17px;color:#2a1a17;word-break:break-all}
 .co-note{font-size:13px;color:#8a7768;text-align:center;line-height:1.55;margin:10px 0 0}
 .co-trust{font-size:13px;color:#5f4a40;text-align:center;margin:14px 0 0}
 .co-err{color:#a3262f;font-size:14px;margin:6px 0 0}
@@ -288,6 +295,17 @@ html.lite .next-up i{animation:none}
 .sw:focus-visible .sw-t{outline:2px solid #e8c877;outline-offset:2px}
 .ft-sw{width:auto;min-height:40px;margin-top:8px;font-size:14px;color:inherit;opacity:.9}
 @media (max-width:960px){.ft-sw{display:none}}
+
+/* the bar stays; Nominate always in sight; a bolder, gilded wordmark */
+nav .brand b{font-weight:700;font-size:16px;letter-spacing:.2em;background:linear-gradient(180deg,#fff6dc 0%,#f3dc9a 55%,#d6a84c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+nav .brand small{font-weight:700;letter-spacing:.55em;color:#e0b65a}
+.navlinks .btn{background:linear-gradient(180deg,#f2d891,#c9a24b);color:#2a0a0e!important;border:0;font-weight:600;box-shadow:0 8px 18px -10px rgba(201,162,75,.8)}
+@media (max-width:960px){
+  .nav-nom{opacity:1!important;transform:none!important;pointer-events:auto!important;background:linear-gradient(180deg,#f2d891,#c9a24b);color:#2a0a0e;border:0;font-weight:700;box-shadow:0 8px 18px -10px rgba(201,162,75,.9);animation:nomGlow 3.2s ease-in-out 1.2s 3}
+  nav .brand b{font-size:13.5px;letter-spacing:.17em}
+}
+@keyframes nomGlow{0%,100%{box-shadow:0 8px 18px -10px rgba(201,162,75,.9)}50%{box-shadow:0 0 0 5px rgba(232,200,119,.22),0 8px 18px -10px rgba(201,162,75,.9)}}
+html.lite .nav-nom{animation:none}
 </style>
 <style>
 /* =====================================================================
@@ -1334,18 +1352,23 @@ async function saveQR(box,r){ const svg=box.querySelector('svg'); if(!svg) retur
 function coPay(r){ const b=document.getElementById('coBody'), phone=matchMedia('(hover:none)').matches;
   const q=`pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.PAYEE_NAME)}&am=${r.amount}&cu=INR&tn=${encodeURIComponent('Award '+r.ref)}`, upi='upi://pay?'+q;
   b.innerHTML=`${coSteps(2)}<p class="co-lbl">${esc(r.package)} · <button type="button" class="co-link" id="coChg">Change</button></p><div class="co-amt">${inr(r.amount)}</div>
-   ${phone?`<p class="co-with">Pay with</p><div class="co-apps">${upiApps(q).map(([n,c,h,logo,sub],k)=>`<a class="co-app${logo==='gpay'?' gp':logo==='upi'?' up':''}" href="${h}" style="--c:${c};--k:${k}" aria-label="Pay with ${n}"><img src="img/pay/${logo}.svg" alt="" loading="eager" decoding="async">${sub?`<small>${sub}</small>`:''}</a>`).join('')}</div>
-      <div class="co-or"><span>or scan the QR</span></div><div class="co-qr" id="coQr"></div><p class="co-note" style="margin-top:2px">From another phone, or <button type="button" class="co-link" id="coSave">save this QR</button> and scan it from your gallery.</p>`
-          :`<div class="co-qr" id="coQr"></div><p class="co-note" style="margin-top:2px">Scan with PhonePe, Google Pay, Paytm or any UPI app.<br>The amount fills in by itself.</p>`}
+   ${phone?`<div class="co-works"><span>Works with</span>${['phonepe','gpay','paytm','upi'].map(l=>`<img src="img/pay/${l}.svg" alt="${{phonepe:'PhonePe',gpay:'Google Pay',paytm:'Paytm',upi:'UPI'}[l]}" loading="eager">`).join('')}</div>
+      <div class="co-way"><b>1</b><div><strong>Save the QR</strong><small>Then in PhonePe, Google Pay or Paytm tap <em>Scan</em> and choose this photo from your gallery.</small></div></div>
+      <div class="co-qr" id="coQr"></div>
+      <button type="button" class="co-btn gold" id="coSave">Save QR to gallery</button>
+      <div class="co-way"><b>2</b><div><strong>Or pay to our UPI ID</strong><small>Open any UPI app, choose <em>Pay UPI ID</em>, then enter:</small></div></div>
+      <div class="co-copy"><div><small>UPI ID</small><b>${esc(CONFIG.UPI_ID)}</b></div><button type="button" class="copy" data-copy="${esc(CONFIG.UPI_ID)}">Copy</button></div>
+      <div class="co-copy"><div><small>Amount</small><b>${inr(r.amount)}</b></div><button type="button" class="copy" data-copy="${r.amount}">Copy</button></div>`
+          :`<div class="co-qr" id="coQr"></div><p class="co-note" style="margin-top:2px">Scan with PhonePe, Google Pay, Paytm or any UPI app.<br>The amount fills in by itself.</p>
+      <div class="co-works" style="margin-top:10px">${['phonepe','gpay','paytm','upi'].map(l=>`<img src="img/pay/${l}.svg" alt="">`).join('')}</div>`}
    <button class="co-btn line" id="coPaid">I've paid ✓</button>
    <p class="co-trust">🔒 Paying <b>${esc(CONFIG.PAYEE_NAME)}</b>${CONFIG.PAYEE_BANK?' · '+esc(CONFIG.PAYEE_BANK):''}, our official account</p>
-   <details class="co-more"><summary>Pay with the UPI ID instead</summary><p class="co-note">UPI ID <b>${esc(CONFIG.UPI_ID)}</b> <button type="button" class="copy" id="coCopy">Copy</button><br>Enter the amount ${inr(r.amount)} and the note ${esc(r.ref)}.</p></details>`;
+   ${phone?'':`<details class="co-more"><summary>Pay with the UPI ID instead</summary><p class="co-note">UPI ID <b>${esc(CONFIG.UPI_ID)}</b> <button type="button" class="copy" data-copy="${esc(CONFIG.UPI_ID)}">Copy</button><br>Amount ${inr(r.amount)}</p></details>`}`;
   const qb=document.getElementById('coQr'); makeQR(qb,upi,phone?170:190);
   document.getElementById('coChg').onclick=()=>coRender('choose');
-  const sv=document.getElementById('coSave'); if(sv) sv.onclick=()=>saveQR(qb,r);
-  document.getElementById('coCopy').onclick=async e=>{try{await navigator.clipboard.writeText(CONFIG.UPI_ID);e.target.textContent='Copied ✓';}catch(_){e.target.textContent=CONFIG.UPI_ID;}};
+  const sv=document.getElementById('coSave'); if(sv) sv.onclick=async()=>{ await saveQR(qb,r); CO.tapped=1; sv.textContent='Saved ✓ Now open your UPI app'; };
+  b.querySelectorAll('[data-copy]').forEach(x=>x.onclick=async()=>{ try{ await navigator.clipboard.writeText(x.dataset.copy); x.textContent='Copied ✓'; }catch(_){ x.textContent=x.dataset.copy; } CO.tapped=1; setTimeout(()=>x.textContent='Copy',2500); });
   const paid=document.getElementById('coPaid');
-  b.querySelectorAll('.co-app').forEach(a=>a.addEventListener('click',()=>{CO.tapped=1;}));
   const back=()=>{ if(document.visibilityState!=='visible'||!CO.tapped||!document.body.contains(paid)) return; paid.classList.add('co-pulse'); paid.textContent='Done? Tap here: I\'ve paid ✓'; document.removeEventListener('visibilitychange',back); };
   document.addEventListener('visibilitychange',back);
   paid.onclick=()=>coProof(r);
@@ -1474,7 +1497,6 @@ document.getElementById('vform').addEventListener('submit',e=>{
     nav.classList.toggle('scrolled',y>10); document.body.classList.toggle('past-hero',y>hero.offsetHeight-80);
     prog.style.transform=`scaleX(${max>0?Math.min(1,y/max):0})`;
     const open=document.documentElement.classList.contains('ms-open')||document.documentElement.classList.contains('hs-open')||document.documentElement.classList.contains('co-open');
-    if(!open){ if(y>lastY+6&&y>360) nav.classList.add('away'); else if(y<lastY-6||y<200) nav.classList.remove('away'); }
     lastY=y; tick=false; };
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true}); onScroll();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
