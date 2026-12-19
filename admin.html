@@ -226,7 +226,7 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
 
         <div class="grid2">
           <div><label for="hNom">From nomination (ref)</label><input id="hNom" placeholder="optional, e.g. BVAF98A3A"></div>
-          <div><label class="check"><input type="checkbox" id="hPub" checked> Profile page is public (shows on the Honorees page)</label></div>
+          <div><label class="check"><input type="checkbox" id="hPub" checked> Show on the Honorees page (only if they agreed)</label></div>
           <div><label class="check"><input type="checkbox" id="hFeat"> ★ Featured: show in the moving strip on the home page</label></div>
           <div><label for="hSort">Order in the strip (1 = first)</label><input id="hSort" type="number" min="1" max="999" value="100"></div>
         </div>
@@ -652,7 +652,7 @@ function drawHonorees(){
   const rows=HON.filter(h=>!q||(h.id+' '+h.name).toLowerCase().includes(q));
   $('hBody').innerHTML=rows.length?rows.map(h=>`
     <tr class="row" data-id="${esc(h.id)}">
-      <td><b>${esc(h.id)}</b></td><td>${h.featured?'★ ':''}${esc(h.name)}${h.published?'':' <span class="pill off">hidden</span>'}</td>
+      <td><b>${esc(h.id)}</b></td><td>${h.featured?'★ ':''}${esc(h.name)}${h.listed?'':' <span class="pill off">not on Honorees page</span>'}</td>
       <td class="hide-m">${esc(h.honour)}</td><td>${esc(h.year)}</td>
       <td><a href="${esc(profileUrl(h.id))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">View ↗</a></td>
     </tr>`).join(''):'<tr><td colspan="5" class="muted">No honorees yet.</td></tr>';
@@ -674,7 +674,7 @@ function fillForm(h){
   $('hHonour').value=h.honour||HONOURS[0];
   $('hProf').value=h.profession||''; $('hCity').value=h.city||''; $('hCite').value=h.citation||'';
   $('hPhoto').value=h.photo_url||''; $('hVideo').value=h.video_url||''; $('hNom').value=h.nomination_ref||'';
-  $('hPub').checked=h.published!==false; $('hFeat').checked=!!h.featured; $('hSort').value=h.sort_order||100; GALLERY=Array.isArray(h.gallery)?[...h.gallery]:[];
+  $('hPub').checked=!!h.listed; $('hFeat').checked=!!h.featured; $('hSort').value=h.sort_order||100; GALLERY=Array.isArray(h.gallery)?[...h.gallery]:[];
   $('hPhotoFile').value=''; $('hGalFile').value='';
   drawPhoto(); drawGallery(); hush('mHon'); setLinks(EDITING);
 }
@@ -755,7 +755,7 @@ $('fHon').addEventListener('submit',async e=>{
     id:$('hId').value.trim().toUpperCase(), name:$('hName').value.trim(), honour:$('hHonour').value, year:$('hYear').value.trim(),
     profession:$('hProf').value.trim()||null, city:$('hCity').value.trim()||null, citation:$('hCite').value.trim()||null,
     photo_url:$('hPhoto').value.trim()||null, video_url:$('hVideo').value.trim()||null, gallery:GALLERY,
-    nomination_ref:$('hNom').value.trim().toUpperCase()||null, published:$('hPub').checked,
+    nomination_ref:$('hNom').value.trim().toUpperCase()||null, published:true, listed:$('hPub').checked,
     featured:$('hFeat').checked, sort_order:Math.max(1,parseInt($('hSort').value,10)||100)
   };
   for(const k of ['photo_url','video_url']) if(rec[k]&&!/^https:\/\//i.test(rec[k])) return say('mHon','Links must start with https://','err');

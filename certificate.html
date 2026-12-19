@@ -84,6 +84,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(90% 70% at 50% 0%,#7a1
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;max-width:1160px;margin:0 auto;padding:20px 22px}
 .bar b{font-family:Cinzel,serif;letter-spacing:.22em;font-size:13px;color:#e8c877}
 .bar .acts{display:flex;gap:10px;flex-wrap:wrap}
+.bar button:disabled{opacity:.7}
 .bar a,.bar button{font:600 14px Inter,sans-serif;border-radius:999px;padding:12px 22px;cursor:pointer;text-decoration:none;border:1px solid rgba(232,200,119,.5);background:none;color:#f6ecd9}
 .bar .gold{background:linear-gradient(180deg,#f3d890,#d6a84c);color:#1d0a06;border-color:transparent}
 .stage{width:1123px;height:794px;margin:0 auto 40px;transform-origin:top left;box-shadow:0 50px 120px -30px rgba(0,0,0,.8)}
@@ -93,7 +94,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(90% 70% at 50% 0%,#7a1
 </style>
 </head>
 <body>
-<div class="bar"><b>BHAKTIVEDANTA AWARDS</b><div class="acts"><a id="lt" href="letter.html">Award letter</a><a id="pf" href="./">View the official page</a><button class="gold" type="button" onclick="print()">Download PDF</button></div></div>
+<div class="bar"><b>BHAKTIVEDANTA AWARDS</b><div class="acts"><a id="lt" href="letter.html">Award letter</a><a id="pf" href="./">View the official page</a><button class="gold" type="button" onclick="BVA_DL('pdf','Bhaktivedanta-Award-Certificate-'+(new URLSearchParams(location.search).get('id')||'sample'),'landscape',this)">Download PDF</button><button type="button" onclick="BVA_DL('jpg','Bhaktivedanta-Award-Certificate-'+(new URLSearchParams(location.search).get('id')||'sample'),'landscape',this)">Save as image (JPG)</button></div></div>
 <div class="wrapper" id="wrap"><div class="stage" id="stage">
 <div class="page">
   <div class="b1"></div><div class="b2"></div><div class="b3"></div>
@@ -121,6 +122,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(90% 70% at 50% 0%,#7a1
 </div>
 </div></div>
 <script src="cert-defs.js"></script>
+<script src="docdl.js"></script>
 <script src="qr.js"></script>
 <script>
 const SUPA="https://nygsftbcfhwblcfuucdx.supabase.co", KEY="sb_publishable_AgzHslvNbo4YnW1mOzXpKA_pxZSusMx";
