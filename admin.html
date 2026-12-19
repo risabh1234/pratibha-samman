@@ -480,9 +480,11 @@ async function notify(ref,event){
   toast(`Sending to ${esc(n.name)}…`);
   let j={}; try{ j=await waCall({action:'notify',ref,event}); }catch(e){ j={error:String(e)}; }
   const to=n.nominating!=='Myself'&&n.nominator_phone?n.nominator_phone:n.phone;
-  const em=j.email&&j.email.ok?'<b>Email sent ✓</b>':`Email not sent: ${esc((j.email&&j.email.error)||j.error||'error')}`;
+  const emErr=(j.email&&j.email.error)||j.error||'error';
+  const em=j.email&&j.email.ok?'<b>Email sent ✓</b>':/not connected/.test(emErr)?'Email: not switched on yet (needs the Resend key)':`Email not sent: ${esc(emErr)}`;
+  const waWhy=j.wa&&j.wa.error?`<br><small class="muted">WhatsApp says: ${esc(j.wa.error)}</small>`:'';
   if(j.wa&&j.wa.ok){ toast(`${em} · <b>WhatsApp sent ✓</b>`,7000); }
-  else if(j.text){ toast(`${em}<br>WhatsApp could not send it automatically. <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waNum(to)}?text=${encodeURIComponent(j.text)}">Open WhatsApp to send →</a>`); }
+  else if(j.text){ toast(`${em}<br>WhatsApp could not send it automatically.${waWhy} <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waNum(to)}?text=${encodeURIComponent(j.text)}">Open WhatsApp to send →</a>`); }
   else toast(`Could not send: ${esc(j.error||'error')}`);
   if(typeof loadWa==='function') loadWa();
 }
