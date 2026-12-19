@@ -605,7 +605,10 @@ async function waCall(body){const {data:{session}}=await sb.auth.getSession();
   return r.json().catch(()=>({ok:false,error:'HTTP '+r.status}));}
 async function waStatus(){ if(DEMO) return; const j=await waCall({action:'status'}); WA_ON=!!j.configured; if('bot' in j) $('waBot').checked=!!j.bot;
   if(WA_ON&&!waBg){ waBg=setInterval(()=>{ if($('tWa').classList.contains('hide')) loadWa(); },60000); loadWa(); }
-  $('waSub').textContent=WA_ON?'Connected · messages to the Bhaktivedanta Awards number':'Not connected yet: add the Meta secrets in Supabase, then this inbox goes live.'; }
+  $('waSub').textContent=WA_ON?'Connected · messages to the Bhaktivedanta Awards number':'Not connected yet: add the Meta secrets in Supabase, then this inbox goes live.';
+  if(WA_ON){ const t=await waCall({action:'templates'}); const L={bva_nomination_received:'Nomination received',bva_selected_v2:'Selected + payment link',bva_honour_ready:'Honour ready'};
+    const rows=(t.templates||[]).filter(x=>L[x.name]); const icon=st=>st==='APPROVED'?'✓ approved':st==='PENDING'?'⏳ waiting for Meta':'✕ '+st.toLowerCase();
+    $('waSub').innerHTML=esc($('waSub').textContent)+(rows.length?'<br>Automatic messages: '+rows.map(x=>`${L[x.name]} <b>${icon(x.status)}</b>`).join(' · '):''); } }
 $('waBot').addEventListener('change',async e=>{ if(DEMO) return; const j=await waCall({action:'bot',on:e.target.checked}); if(!j.ok){alert('Could not change: '+(j.error||'error'));e.target.checked=!e.target.checked;} });
 async function loadWa(){ if(DEMO) return drawWa();
   const {data,error}=await sb.from('wa_messages').select('*').order('created_at',{ascending:true}).limit(2000);
