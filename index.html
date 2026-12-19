@@ -187,7 +187,7 @@ html.hs-open,html.hs-open body{overflow:hidden}
 /* phone menu sheet (Āroha-style): circle wipe from the button, cascading rows, one gold action */
 :root{--ease-ui:cubic-bezier(.4,0,.2,1);--ease-spring:cubic-bezier(.16,1,.3,1)}
 .menu-btn .mb-l{display:none}
-@media (max-width:960px){.menu-btn{width:auto;height:40px;gap:8px;padding:0 12px 0 16px;border:1px solid var(--hair-2);border-radius:999px;font:500 14px Inter,sans-serif;color:var(--ivory);transition:transform .2s var(--ease-spring),border-color .2s}.menu-btn .mb-l{display:inline}.menu-btn svg{width:18px;height:18px}.menu-btn:active{transform:scale(.95)}}
+@media (max-width:960px){.menu-btn{width:44px;height:44px;border-radius:12px;color:var(--ivory);transition:transform .2s var(--ease-spring),background-color .2s}.menu-btn svg{width:26px;height:26px;stroke-width:1.7}.menu-btn:active{transform:scale(.9);background:rgba(232,200,119,.12)}}
 html.ms-open,html.ms-open body{overflow:hidden}
 .ms{position:fixed;inset:0;z-index:96;overflow-y:auto;overscroll-behavior:contain;padding:14px clamp(18px,5vw,40px) 40px;
   background:radial-gradient(120% 70% at 85% 0%,#6a1620 0%,#3a0b11 45%,#1e0508 100%);color:var(--ivory)}
@@ -731,7 +731,7 @@ body.paying #wa-fab{display:none}
       <a href="account.html" id="navAcct" class="acct">Sign in</a>
       <a href="#nominate" class="btn btn-sm">Nominate</a>
     </div>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="msheet"><span class="mb-l">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="msheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
   </div>
 </nav>
 
@@ -1128,7 +1128,7 @@ function snd(kind){ if(!SND.on) return; try{ const C=SND.C||(SND.C=new (window.A
     ng.gain.setValueAtTime(vol*.45,t); ng.gain.exponentialRampToValueAtTime(.0001,t+.025); n.connect(lp).connect(ng).connect(out); n.start(t); };
   const warm=(t,f,vol,len)=>{ const o=C.createOscillator(), g=C.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+len); o.connect(g).connect(out); o.start(t); o.stop(t+len+.02); };
   if(kind==='tap') tock(t0,240,120,.16,.07);
-  else if(kind==='chime'){ tock(t0,260,130,.18,.09); warm(t0+.01,392,.025,.32); }
+  else if(kind==='chime'){ [[880,.9,.07],[1318.5,1.1,.05],[1760,1.2,.025]].forEach(([fq,len,vol],i)=>warm(t0+i*.07,fq,vol,len)); }
   else if(kind==='success'){ tock(t0,240,120,.14,.07); warm(t0+.06,523.25,.035,.28); warm(t0+.15,659.25,.035,.42); }
   if(navigator.vibrate&&kind!=='chime') navigator.vibrate(kind==='success'?[8,40,10]:5); }catch(_){} }
 document.addEventListener('click',e=>{ if(e.target.closest('.hon')) return; if(e.target.closest('.btn,.qk,.co-btn,.co-opt,.co-app,.who label,.cx-s button,.cx-c button,.hs-nav button,#chat-fab,#wa-fab,.hc,details>summary')) snd('tap'); },{capture:true});
