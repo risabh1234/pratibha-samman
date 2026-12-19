@@ -1076,11 +1076,18 @@ document.getElementById('honPickX').onclick=()=>pickHonour('');
 /* sound: a soft tap, a chime, a little fanfare (made in the browser; no files). Off with the footer switch. */
 const SND={on:localStorage.getItem('bva_sound')!=='off',C:null};
 function snd(kind){ if(!SND.on) return; try{ const C=SND.C||(SND.C=new (window.AudioContext||window.webkitAudioContext)()); if(C.state==='suspended') C.resume();
-  const now=C.currentTime, N={tap:[[1250,.05,.045,'triangle']],chime:[[880,.9,.07,'sine'],[1318.5,1.1,.05,'sine'],[1760,1.2,.025,'sine']],success:[[659.3,.35,.07,'sine'],[880,.4,.07,'sine'],[1318.5,.9,.06,'sine']]}[kind]||[];
-  N.forEach(([fq,dur,vol,type],i)=>{ const o=C.createOscillator(), g=C.createGain(), t=now+i*(kind==='success'?.11:kind==='chime'?.07:0);
-    o.type=type; o.frequency.value=fq; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    o.connect(g).connect(C.destination); o.start(t); o.stop(t+dur+.05); });
-  if(navigator.vibrate&&kind!=='chime') navigator.vibrate(kind==='success'?[10,50,14]:6); }catch(_){} }
+  const t0=C.currentTime+.005, out=C.createGain(); out.gain.value=1; out.connect(C.destination);
+  /* a soft, closed "tock": a low thump that drops in pitch, plus a breath of filtered noise for the click */
+  const tock=(t,f0,f1,vol,len)=>{ const o=C.createOscillator(), g=C.createGain(); o.type='sine'; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+len*.8);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.003); g.gain.exponentialRampToValueAtTime(.0001,t+len); o.connect(g).connect(out); o.start(t); o.stop(t+len+.02);
+    if(!SND.nb){ SND.nb=C.createBuffer(1,Math.round(C.sampleRate*.03),C.sampleRate); const d=SND.nb.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length); }
+    const n=C.createBufferSource(), lp=C.createBiquadFilter(), ng=C.createGain(); n.buffer=SND.nb; lp.type='lowpass'; lp.frequency.value=1600; lp.Q.value=.7;
+    ng.gain.setValueAtTime(vol*.45,t); ng.gain.exponentialRampToValueAtTime(.0001,t+.025); n.connect(lp).connect(ng).connect(out); n.start(t); };
+  const warm=(t,f,vol,len)=>{ const o=C.createOscillator(), g=C.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+len); o.connect(g).connect(out); o.start(t); o.stop(t+len+.02); };
+  if(kind==='tap') tock(t0,240,120,.16,.07);
+  else if(kind==='chime'){ tock(t0,260,130,.18,.09); warm(t0+.01,392,.025,.32); }
+  else if(kind==='success'){ tock(t0,240,120,.14,.07); warm(t0+.06,523.25,.035,.28); warm(t0+.15,659.25,.035,.42); }
+  if(navigator.vibrate&&kind!=='chime') navigator.vibrate(kind==='success'?[8,40,10]:5); }catch(_){} }
 document.addEventListener('click',e=>{ if(e.target.closest('.hon')) return; if(e.target.closest('.btn,.qk,.co-btn,.co-opt,.co-app,.who label,.cx-s button,.cx-c button,.hs-nav button,#chat-fab,#wa-fab,.hc,details>summary')) snd('tap'); },{capture:true});
 const sw=document.getElementById('sndSw'), swT=()=>sw.textContent=SND.on?'Sounds: on':'Sounds: off'; swT(); sw.onclick=()=>{ SND.on=!SND.on; localStorage.setItem('bva_sound',SND.on?'on':'off'); swT(); snd('tap'); };
 document.getElementById('yr').textContent = new Date().getFullYear();
