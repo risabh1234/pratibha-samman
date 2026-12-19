@@ -382,7 +382,7 @@ function drawBoard(){
     :'<p class="nc-empty">Nothing new. All caught up ✓</p>';
   $('lPay').innerHTML=pay.length?pay.map(n=>`<div class="nc${n.paid_claimed_at?' claim':''}" data-ref="${esc(n.ref)}"><div class="nc-h"><b>${esc(n.name)}</b><span class="muted">${n.package?esc(pkgLabel(n))+' · ₹'+Number(n.amount).toLocaleString('en-IN'):'Choosing a package'}</span><span class="nc-d">${esc(n.ref)}</span></div>
     ${n.paid_claimed_at?`<span class="nc-claim">Says paid ✓ ${ago(n.paid_claimed_at)}${n.paid_utr?' · UTR '+esc(n.paid_utr):''}</span>`:'<div class="small muted" style="margin-top:6px">Link sent. Waiting for them to choose and pay.</div>'}
-    <div class="nc-a">${n.package?`<button class="btn btn-gold btn-sm" data-bpaid="${esc(n.ref)}">✓ Payment received</button>`:''}<button class="btn btn-ghost btn-sm" data-resend="${esc(n.ref)}">Send link again</button></div></div>`).join('')
+    <div class="nc-a">${n.paid_proof?`<button class="btn btn-ghost btn-sm" data-proof="${esc(n.paid_proof)}">📎 View screenshot</button>`:''}${n.package?`<button class="btn btn-gold btn-sm" data-bpaid="${esc(n.ref)}">✓ Payment received</button>`:''}<button class="btn btn-ghost btn-sm" data-resend="${esc(n.ref)}">Send link again</button></div></div>`).join('')
     :'<p class="nc-empty">No one is waiting to pay.</p>';
   $('lDone').innerHTML=done.length?done.slice(0,12).map(n=>`<div class="nc"><div class="nc-h"><b>${esc(n.name)}</b><span class="muted">${esc(pkgLabel(n))}</span></div><div class="small muted">${esc((n.category||'').replace(/^Bhaktivedanta /,''))} · <a href="./?pay=${encodeURIComponent(n.ref)}" target="_blank" rel="noopener">Honoree's view ↗</a></div></div>`).join('')
     :'<p class="nc-empty">The first honoree will appear here.</p>';
@@ -390,6 +390,11 @@ function drawBoard(){
 $('board').addEventListener('click',async e=>{
   const st=e.target.closest('.nc-s'); if(st){st.classList.toggle('open');return;}
   const rs=e.target.closest('[data-resend]'); if(rs){notify(rs.dataset.resend,'selected');return;}
+  const pf=e.target.closest('[data-proof]');
+  if(pf){ if(DEMO) return alert('Sample mode: no real screenshot.'); const w=window.open('','_blank');   // opened now, so no pop-up blocker
+    const {data,error}=await sb.storage.from('payments').createSignedUrl(pf.dataset.proof,600);
+    if(error||!data){ if(w) w.close(); return alert('Could not open the screenshot: '+(error&&error.message||'error')); }
+    if(w) w.location=data.signedUrl; else location.href=data.signedUrl; return; }
   const sel=e.target.closest('[data-bsel]'), dec=e.target.closest('[data-bdec]'), pd=e.target.closest('[data-bpaid]');
   const ref=(sel||dec||pd||{}).dataset?.bsel||(dec&&dec.dataset.bdec)||(pd&&pd.dataset.bpaid); if(!ref) return;
   const n=NOMS.find(x=>x.ref===ref); if(!n) return;

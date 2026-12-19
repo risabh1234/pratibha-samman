@@ -88,6 +88,11 @@ html.co-open,html.co-open body{overflow:hidden}
 .co-app:active{transform:scale(.97)}.co-app:focus-visible{outline:2px solid #7a1d26;outline-offset:2px}
 .co-app i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;font:700 12px/34px Inter,sans-serif;font-style:normal;text-align:center;letter-spacing:.02em}
 .co-or{display:flex;align-items:center;gap:10px;margin:18px 0 10px;color:#9a8678;font-size:13px}.co-or:before,.co-or:after{content:"";flex:1;height:1px;background:#eadcbf}
+.co-drop{position:relative;display:flex;align-items:center;justify-content:center;min-height:150px;border:2px dashed #d9c6a2;border-radius:16px;background:#fffaf0;cursor:pointer;text-align:center;padding:14px;overflow:hidden}
+.co-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.co-drop b{display:block;font-size:16px;color:#7a1d26}.co-drop small{display:block;font-size:13px;color:#8a7768;margin-top:4px}
+.co-drop img{max-height:260px;max-width:100%;border-radius:10px;display:block}
+.co-drop:focus-within{border-color:#7a1d26}
 .co-note{font-size:13px;color:#8a7768;text-align:center;line-height:1.55;margin:10px 0 0}
 .co-trust{font-size:13px;color:#5f4a40;text-align:center;margin:14px 0 0}
 .co-err{color:#a3262f;font-size:14px;margin:6px 0 0}
@@ -1084,7 +1089,32 @@ function coPay(r){ const b=document.getElementById('coBody'), phone=matchMedia('
   b.querySelectorAll('.co-app').forEach(a=>a.addEventListener('click',()=>{CO.tapped=1;}));
   const back=()=>{ if(document.visibilityState!=='visible'||!CO.tapped||!document.body.contains(paid)) return; paid.classList.add('co-pulse'); paid.textContent='Done? Tap here: I\'ve paid ✓'; document.removeEventListener('visibilitychange',back); };
   document.addEventListener('visibilitychange',back);
-  paid.onclick=async()=>{ paid.disabled=true; paid.textContent='One moment…'; try{ if(!DEMO) await rpc('claim_paid',{p_ref:r.ref}); }catch(_){} r.paid_claimed=true; coClaimed(r); };
+  paid.onclick=()=>coProof(r);
+}
+/* after "I've paid": attach the payment screenshot (stored privately; only our team can open it) */
+async function shrink(file){ if(file.size<1.5e6&&/png|jpe?g|webp/.test(file.type)) return file;
+  try{ const bm=await createImageBitmap(file), k=Math.min(1,1600/Math.max(bm.width,bm.height)), c=document.createElement('canvas');
+    c.width=Math.round(bm.width*k); c.height=Math.round(bm.height*k); c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    return await new Promise(ok=>c.toBlob(x=>ok(x||file),'image/jpeg',.85)); }catch(_){ return file; } }
+function coProof(r){ const b=document.getElementById('coBody');
+  b.innerHTML=`${coSteps(3)}<h2 style="text-align:center">Attach your payment screenshot</h2><p class="sub" style="text-align:center">It helps us confirm your ${inr(r.amount)} faster.</p>
+   <label class="co-drop" id="coDrop"><input type="file" id="coFile" accept="image/*"><span id="coDropT"><b>📎 Tap to choose the screenshot</b><small>From your gallery or files</small></span><img id="coPrev" alt="Your payment screenshot" hidden></label>
+   <p class="co-err" id="coE" hidden></p>
+   <button class="co-btn gold" id="coSend" disabled>Send screenshot ✓</button>
+   <p class="co-note"><button type="button" class="co-link" id="coSkip">I'll send it later</button> · <button type="button" class="co-link" id="coBack">Back</button></p>`;
+  const inp=document.getElementById('coFile'), send=document.getElementById('coSend'), E=document.getElementById('coE'), prev=document.getElementById('coPrev');
+  inp.onchange=()=>{ const f=inp.files[0]; E.hidden=true; if(!f) return; if(!/^image\//.test(f.type)&&!/\.(heic|heif)$/i.test(f.name)){E.textContent='Please choose a picture (a screenshot).';E.hidden=false;return;}
+    prev.src=URL.createObjectURL(f); prev.hidden=false; document.getElementById('coDropT').hidden=true; send.disabled=false; };
+  const done=async(path)=>{ try{ if(!DEMO) await rpc('report_payment',{p_ref:r.ref,p_proof:path||null}); }catch(_){} r.paid_claimed=true; coClaimed(r); };
+  send.onclick=async()=>{ const f=inp.files[0]; if(!f) return; send.disabled=true; send.textContent='Sending…'; E.hidden=true;
+    if(DEMO) return done(null);
+    try{ const blob=await shrink(f), ext=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg').replace(/[^a-z]/g,'')||'jpg', path=`${r.ref}/${Date.now()}.${ext}`;
+      const res=await fetch(`${CONFIG.SUPABASE_URL}/storage/v1/object/payments/${path}`,{method:'POST',headers:{apikey:CONFIG.SUPABASE_KEY,Authorization:'Bearer '+CONFIG.SUPABASE_KEY,'Content-Type':blob.type||'image/jpeg'},body:blob});
+      if(!res.ok) throw new Error('upload '+res.status);
+      await done(path);
+    }catch(x){ E.textContent='The upload did not go through. Please try again, or tap "I\'ll send it later".'; E.hidden=false; send.disabled=false; send.textContent='Send screenshot ✓'; } };
+  document.getElementById('coSkip').onclick=()=>done(null);
+  document.getElementById('coBack').onclick=()=>coRender('pay');
 }
 function coClaimed(r){ const b=document.getElementById('coBody');
   b.innerHTML=`${coSteps(3)}<div class="co-ok">✓</div><h2 style="text-align:center">Thank you!</h2><p class="sub" style="text-align:center">We are confirming your payment of <b>${inr(r.amount)}</b> with the bank, usually within a few hours. Your e-certificate and award letter will appear right here, and we will message you as soon as they are ready.</p>
