@@ -252,6 +252,14 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
           <form id="waForm" class="wa-form"><textarea id="waText" rows="2" placeholder="Type a reply…"></textarea><button class="btn btn-gold btn-sm" type="submit">Send</button></form>
           <div class="muted small" id="waNote"></div></div>
       </div>
+      <div class="card" id="igCard" style="margin-top:22px">
+        <div class="toolbar" style="margin:0 0 6px"><div><h2 style="margin:0">Instagram comment replies</h2><div class="muted small" id="igSub">Not connected yet</div></div>
+          <div style="display:flex;gap:10px;align-items:center"><label class="check" style="margin:0"><input type="checkbox" id="igBot" checked> Reply automatically</label><button class="btn btn-line btn-sm" type="button" id="igRun">Check now</button></div></div>
+        <p class="muted small">Every 5 minutes it reads new comments on our posts and answers each one with a short, warm public reply. It never sends DMs. Spam is ignored; angry or doubtful comments are left for a person and shown below.</p>
+        <form id="igForm" style="display:flex;gap:8px;margin:10px 0"><input id="igToken" type="password" placeholder="Paste the Instagram access token" autocomplete="off" style="flex:1"><button class="btn btn-gold btn-sm" type="submit">Connect</button></form>
+        <div class="msg" id="igMsg"></div>
+        <div id="igList" class="small"></div>
+      </div>
     </div>
 
     <div id="tRep" class="hide">
@@ -325,7 +333,7 @@ async function boot(){
   const {data:isAdmin,error}=await sb.rpc('is_admin');
   if(error||!isAdmin){$('deniedEmail').textContent=email;show('vDenied');return;}
   show('vApp');
-  loadNoms(); loadHonorees(); loadReportData(); waStatus();
+  loadNoms(); loadHonorees(); loadReportData(); waStatus(); igStatus();
 }
 async function signOut(){await sb.auth.signOut();location.reload();}
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')boot();if(ev==='PASSWORD_RECOVERY')setNewPassword();});
@@ -598,6 +606,23 @@ $('oBody').addEventListener('click',async e=>{
   const tr=e.target.closest('tr.row'); if(tr) $('o-'+tr.dataset.oref).classList.toggle('hide');
 });
 
+/* ---------- Instagram comment replies (the 'ig-replies' function) ---------- */
+const IG_FN=SUPABASE_URL+'/functions/v1/ig-replies';
+async function igCall(body){const {data:{session}}=await sb.auth.getSession();
+  const r=await fetch(IG_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+(session?session.access_token:'')},body:JSON.stringify(body)});
+  return r.json().catch(()=>({ok:false,error:'HTTP '+r.status}));}
+async function igStatus(){ if(DEMO) return; const j=await igCall({action:'status'}); if(!j.ok) return;
+  $('igBot').checked=!!j.bot; $('igForm').style.display=j.connected?'none':'flex';
+  const r=j.last_result||{}; const when=j.last_run?new Date(j.last_run).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'never';
+  $('igSub').textContent=j.connected?`Connected as @${j.username} · last check ${when}`+(r.ok===false&&r.error?` · problem: ${r.error}`:'')+(j.token_expires?` · key renews itself (valid to ${new Date(j.token_expires).toLocaleDateString('en-IN')})`:''):'Not connected yet: paste the token from Meta to switch it on.';
+  const {data}=await sb.from('ig_comments').select('*').neq('status','skipped').order('created_at',{ascending:false}).limit(40);
+  $('igList').innerHTML=(data||[]).length?'<table><tbody>'+data.map(c=>`<tr><td>${c.status==='needs_person'?'<b style="color:#b3261e">Needs you</b>':c.status==='failed'?'Failed':'Replied'}</td><td><b>@${esc(c.username||'')}</b>: ${esc(c.body||'')}${c.reply?`<br><span class="muted">↳ ${esc(c.reply)}</span>`:''}${c.error?`<br><span class="muted">${esc(c.error)}</span>`:''}</td><td><a href="${esc(c.permalink||'#')}" target="_blank" rel="noopener">Open</a></td></tr>`).join('')+'</tbody></table>':'<p class="muted">No comments answered yet.</p>'; }
+$('igForm').addEventListener('submit',async e=>{e.preventDefault(); if(DEMO) return; const token=$('igToken').value.trim(); if(!token) return;
+  const j=await igCall({action:'connect',token}); $('igToken').value='';
+  if(!j.ok){say('igMsg','Could not connect: '+(j.error||'error'),'err');return;} say('igMsg','Connected as @'+j.username+'. Replies start within 5 minutes.','ok'); igStatus(); });
+$('igBot').addEventListener('change',async e=>{ if(DEMO) return; const j=await igCall({action:'bot',on:e.target.checked}); if(!j.ok){alert('Could not change');e.target.checked=!e.target.checked;} });
+$('igRun').addEventListener('click',async()=>{ if(DEMO) return; say('igMsg','Checking comments…','info'); const j=await igCall({action:'run'});
+  say('igMsg',j.ok?`Done: ${j.replied||0} replied, ${j.needs_person||0} need you.`:'Problem: '+(j.error||j.reason||'error'),j.ok?'ok':'err'); igStatus(); });
 /* ---------- WhatsApp inbox (Meta Cloud API via the 'whatsapp' function) ---------- */
 const WA_FN=SUPABASE_URL+'/functions/v1/whatsapp'; let WA=[], WA_SEL=null, WA_ON=false, waTimer=null, waBg=null;
 async function waCall(body){const {data:{session}}=await sb.auth.getSession();
