@@ -252,11 +252,17 @@ tr.row{cursor:pointer} tr.row:hover td{background:#fdf7ea}
           <form id="waForm" class="wa-form"><textarea id="waText" rows="2" placeholder="Type a reply…"></textarea><button class="btn btn-gold btn-sm" type="submit">Send</button></form>
           <div class="muted small" id="waNote"></div></div>
       </div>
+      <div class="card" id="ipCard" style="margin-top:22px">
+        <div class="toolbar" style="margin:0 0 6px"><div><h2 style="margin:0">Instagram posts</h2><div class="muted small" id="ipSub">Loading…</div></div><button class="btn btn-line btn-sm" type="button" id="ipRefresh">Refresh</button></div>
+        <p class="muted small">Posts, reels and stories go out by themselves at the time shown (India time). "Post now" sends one within a minute.</p>
+        <form id="igForm" style="display:flex;gap:8px;margin:10px 0"><input id="igToken" type="password" placeholder="Paste the Instagram access token" autocomplete="off" style="flex:1"><button class="btn btn-gold btn-sm" type="submit">Connect</button></form>
+        <div class="msg" id="ipMsg"></div>
+        <div id="ipList" class="small"></div>
+      </div>
       <div class="card" id="igCard" style="margin-top:22px">
         <div class="toolbar" style="margin:0 0 6px"><div><h2 style="margin:0">Instagram comment replies</h2><div class="muted small" id="igSub">Not connected yet</div></div>
           <div style="display:flex;gap:10px;align-items:center"><label class="check" style="margin:0"><input type="checkbox" id="igBot" checked> Reply automatically</label><button class="btn btn-line btn-sm" type="button" id="igRun">Check now</button></div></div>
         <p class="muted small">Every 5 minutes it reads new comments on our posts and answers each one with a short, warm public reply. It never sends DMs. Spam is ignored; angry or doubtful comments are left for a person and shown below.</p>
-        <form id="igForm" style="display:flex;gap:8px;margin:10px 0"><input id="igToken" type="password" placeholder="Paste the Instagram access token" autocomplete="off" style="flex:1"><button class="btn btn-gold btn-sm" type="submit">Connect</button></form>
         <div class="msg" id="igMsg"></div>
         <div id="igList" class="small"></div>
       </div>
@@ -333,7 +339,7 @@ async function boot(){
   const {data:isAdmin,error}=await sb.rpc('is_admin');
   if(error||!isAdmin){$('deniedEmail').textContent=email;show('vDenied');return;}
   show('vApp');
-  loadNoms(); loadHonorees(); loadReportData(); waStatus(); igStatus();
+  loadNoms(); loadHonorees(); loadReportData(); waStatus(); igStatus(); ipLoad();
 }
 async function signOut(){await sb.auth.signOut();location.reload();}
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')boot();if(ev==='PASSWORD_RECOVERY')setNewPassword();});
@@ -612,14 +618,28 @@ async function igCall(body){const {data:{session}}=await sb.auth.getSession();
   const r=await fetch(IG_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+(session?session.access_token:'')},body:JSON.stringify(body)});
   return r.json().catch(()=>({ok:false,error:'HTTP '+r.status}));}
 async function igStatus(){ if(DEMO) return; const j=await igCall({action:'status'}); if(!j.ok) return;
-  $('igBot').checked=!!j.bot; $('igForm').style.display=j.connected?'none':'flex';
+  $('igBot').checked=!!j.bot;
   const r=j.last_result||{}; const when=j.last_run?new Date(j.last_run).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'never';
-  $('igSub').textContent=j.connected?`Connected as @${j.username} · last check ${when}`+(r.ok===false&&r.error?` · problem: ${r.error}`:'')+(j.token_expires?` · key renews itself (valid to ${new Date(j.token_expires).toLocaleDateString('en-IN')})`:''):'Not connected yet: paste the token from Meta to switch it on.';
+  $('igSub').textContent=j.connected?`Connected as @${j.username} · last check ${when}`+(r.ok===false&&r.error?` · problem: ${r.error}`:'')+(j.token_expires?` · key renews itself (valid to ${new Date(j.token_expires).toLocaleDateString('en-IN')})`:''):'Not connected yet: connect Instagram in the box above.';
   const {data}=await sb.from('ig_comments').select('*').neq('status','skipped').order('created_at',{ascending:false}).limit(40);
   $('igList').innerHTML=(data||[]).length?'<table><tbody>'+data.map(c=>`<tr><td>${c.status==='needs_person'?'<b style="color:#b3261e">Needs you</b>':c.status==='failed'?'Failed':'Replied'}</td><td><b>@${esc(c.username||'')}</b>: ${esc(c.body||'')}${c.reply?`<br><span class="muted">↳ ${esc(c.reply)}</span>`:''}${c.error?`<br><span class="muted">${esc(c.error)}</span>`:''}</td><td><a href="${esc(c.permalink||'#')}" target="_blank" rel="noopener">Open</a></td></tr>`).join('')+'</tbody></table>':'<p class="muted">No comments answered yet.</p>'; }
 $('igForm').addEventListener('submit',async e=>{e.preventDefault(); if(DEMO) return; const token=$('igToken').value.trim(); if(!token) return;
-  const j=await igCall({action:'connect',token}); $('igToken').value='';
-  if(!j.ok){say('igMsg','Could not connect: '+(j.error||'error'),'err');return;} say('igMsg','Connected as @'+j.username+'. Replies start within 5 minutes.','ok'); igStatus(); });
+  say('ipMsg','Connecting…','info'); const j=await ipCall({action:'connect',token}); $('igToken').value='';
+  if(!j.ok){say('ipMsg','Could not connect: '+(j.error||'error'),'err');return;} say('ipMsg','Connected as @'+j.username+'. Posts and comment replies are now automatic.','ok'); igStatus(); ipLoad(); });
+/* ---------- Instagram posts (our own scheduler: table ig_posts + the 'ig-post' function) ---------- */
+async function ipCall(body){const {data:{session}}=await sb.auth.getSession();
+  const r=await fetch(SUPABASE_URL+'/functions/v1/ig-post',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+(session?session.access_token:'')},body:JSON.stringify(body)});
+  return r.json().catch(()=>({ok:false,error:'HTTP '+r.status}));}
+const IP_ST={queued:'Scheduled',working:'Posting…',publishing:'Posting…',published:'✓ Posted',failed:'Failed',missed:'Missed',cancelled:'Cancelled'}, IP_KIND={POST:'Post',REEL:'Reel',STORY:'Story'};
+async function ipLoad(){ if(DEMO){$('ipSub').textContent='Sample mode';return;} const st=await ipCall({action:'status'});
+  $('ipSub').textContent=!st.ok?'Could not check the connection: '+(st.error||'error'):st.connected?'Connected as @'+st.username:'Not connected yet: paste the token from Meta to switch it on.';
+  const {data,error}=await sb.from('ig_posts').select('*').order('publish_at',{ascending:false}).limit(40);
+  if(error){say('ipMsg','Could not load the posts: '+error.message,'err');return;}
+  $('ipList').innerHTML=(data||[]).length?'<table><tbody>'+data.map(p=>`<tr><td>${new Date(p.publish_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</td><td>${IP_KIND[p.kind]||''}</td><td><a href="${esc(p.permalink||(p.media[0]||{}).url||'#')}" target="_blank" rel="noopener">${esc(p.title||p.slug)}</a>${p.error?`<br><span class="muted">${esc(p.error)}</span>`:''}</td><td>${IP_ST[p.status]||esc(p.status)}</td><td style="white-space:nowrap">${['queued','failed','missed','cancelled'].includes(p.status)?`<button class="btn btn-line btn-sm" type="button" data-ipnow="${p.id}">Post now</button>`:''} ${['queued','failed','missed'].includes(p.status)?`<button class="btn btn-line btn-sm" type="button" data-ipcancel="${p.id}">Cancel</button>`:''}</td></tr>`).join('')+'</tbody></table>':'<p class="muted">Nothing scheduled.</p>'; }
+$('ipRefresh').addEventListener('click',ipLoad);
+$('ipList').addEventListener('click',async e=>{ const n=e.target.closest('[data-ipnow]'), c=e.target.closest('[data-ipcancel]'); if(!n&&!c) return;
+  if(!confirm(n?'Post this on Instagram now?':'Cancel this post?')) return;
+  const j=await ipCall(n?{action:'now',id:n.dataset.ipnow}:{action:'cancel',id:c.dataset.ipcancel}); say('ipMsg',j.ok?(n?'It will be on Instagram within a few minutes, once connected.':'Cancelled.'):'Could not do that: '+(j.error||'it may already be posted'),j.ok?'ok':'err'); ipLoad(); });
 $('igBot').addEventListener('change',async e=>{ if(DEMO) return; const j=await igCall({action:'bot',on:e.target.checked}); if(!j.ok){alert('Could not change');e.target.checked=!e.target.checked;} });
 $('igRun').addEventListener('click',async()=>{ if(DEMO) return; say('igMsg','Checking comments…','info'); const j=await igCall({action:'run'});
   say('igMsg',j.ok?`Done: ${j.replied||0} replied, ${j.needs_person||0} need you.`:'Problem: '+(j.error||j.reason||'error'),j.ok?'ok':'err'); igStatus(); });
